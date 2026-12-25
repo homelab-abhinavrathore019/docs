@@ -29,8 +29,8 @@ The image versions are changed **in the console**, under *Host & Ports*:
 `CHROMIUM_VERSION`, and for OpenClaw's own image `OPENCLAW_NODE_VERSION` (its
 Node base) and `OPENCLAW_VERSION` (the openclaw package). Set the value on this
 stack's page and apply. Compose has no fallback, so a stack missing one refuses
-to deploy and names it. Before changing OpenClaw's, read the OpenClaw runbook's
-*Image versions* section (`console/docs/openclaw-runbook.md`).
+to deploy and names it. Before changing OpenClaw's, read
+[OpenClaw's image versions](/docs/stacks/automation/openclaw/#image-versions).
 
 ## Depends on and deploy order
 

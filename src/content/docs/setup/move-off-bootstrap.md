@@ -307,8 +307,8 @@ the copy of its `.env` until then.
        'mkdir -p /data/upgraded-store && mv /data/console/* /data/upgraded-store/ && ls -A /data/console'
      ```
 
-     The last `ls` prints nothing when `/data/console` is empty. See *The
-     console's data volume* in the console's `README.md`.
+     The last `ls` prints nothing when `/data/console` is empty. See
+     [the data volume](/docs/console/backups/#the-data-volume).
   3. Start the stack. The older console opens empty, as on a new NAS: claim
      it, connect Portainer, then restore the backup from step 0 in
      *Settings* → *Backups*

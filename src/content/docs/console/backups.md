@@ -87,6 +87,22 @@ the last backup ran, or why it failed.
 instead, at once, with no passphrase. It never leaves the NAS and holds every
 secret, so treat it with care. The newest five are kept.
 
+## The data volume
+
+Everything the console holds is one database on the `console-data` volume,
+in `/data/console/`: `console.db` and, while the console is busy, two files
+beside it, `console.db-wal` (recent writes) and `console.db-shm`.
+
+- **Never copy `console.db` alone.** Recent writes can sit entirely in the
+  `-wal` file, so a copy of the main file opens cleanly and is missing them.
+  The only safe copy is a **Snapshot** (above), written by the console itself
+  to `/data/console/snapshots/`.
+- **A missing `console.db` is refused, not recreated**, unless the folder is
+  new (empty): the console stops and names the folder. To recover, put a
+  snapshot back as `console.db`, or empty the folder for a fresh start.
+- **To look inside it**, stop the console stack first (it then folds the
+  `-wal` file into `console.db`), or open a snapshot, which is one file.
+
 ## Restore
 
 Each backup is a commit in the repository, so each one is a restore point.

@@ -111,6 +111,35 @@ means signing in again.
 - The bot answers you in Telegram, and ignores any other account.
 - `/model status` in Telegram shows the model in use.
 
+## Image versions
+
+Everything OpenClaw's image installs that has a version is pinned, so a
+rebuild is repeatable:
+
+- `OPENCLAW_NODE_VERSION`, the Node base image tag, and `OPENCLAW_VERSION`, the
+  npm `openclaw` package, are automation values set **in the console**. Compose
+  has no fallback for either, so the stack refuses to deploy without them.
+  OpenClaw needs Node 24.16 or newer.
+- gogcli's version is pinned in `automation/openclaw/Dockerfile`, checked
+  against that release's checksums.
+
+To update OpenClaw or its Node base:
+
+1. Read the release notes, and the Node range OpenClaw asks for
+   (`npm view openclaw@<version> engines`).
+2. Build it locally with the new values
+   (`docker build --build-arg OPENCLAW_NODE_VERSION=<tag> --build-arg OPENCLAW_VERSION=<version> -t openclaw-check automation/openclaw`)
+   and run `automation/openclaw/skills/run-tests.sh` and
+   `automation/openclaw/tests/run-tests.sh`. Remove the test image after.
+3. In the console, open **automation**, set the new values and apply with
+   **Redeploy**.
+4. Check the version OpenClaw reports in its log. If it is still the old one,
+   the image was reused and the change has not shipped.
+
+To update gogcli, change its version in the Dockerfile, build and test as in
+step 2, and push to the automation repository. Check for a newer OpenClaw
+roughly monthly, or when a security advisory appears.
+
 ## Good to know
 
 - To renew the Claude token (about once a year, when the auth-sentinel warns you): run
