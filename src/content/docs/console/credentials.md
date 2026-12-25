@@ -18,7 +18,10 @@ so you can see that a replacement landed.
 ## Git credentials
 
 Portainer needs a username and token to clone a private repository, and never
-gives them back. The console keeps them as **credential sets**.
+gives them back. The console keeps them as **credential sets**. Git
+credentials are a required setting, with
+[Portainer](/docs/console/connect-portainer/): until one set works, the row is
+red, the top banner names them and the screens that need them are held.
 
 - A set is **one username and one token**, for example a GitHub fine-grained
   token that can read your stack repositories.
@@ -29,7 +32,8 @@ gives them back. The console keeps them as **credential sets**.
 - The list shows each set's username, fingerprint and the stacks using it.
 - **A refused token.** When GitHub last refused a set's token while the
   console read a stack's compose file with it, the *Git credentials* row in
-  Settings turns red and names the set and when. A later read that works, or
+  Settings names the set and when: amber while another set still works, red
+  when every set is refused. A later read that works, or
   replacing the token, clears it. A set the console has not used yet shows
   nothing: no record is not a green light.
 - **Cloned by N stacks**: the set's form lists the stacks created with the set,

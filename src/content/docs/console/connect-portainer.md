@@ -6,11 +6,19 @@ sidebar:
 ---
 
 The console deploys everything through Portainer, and Portainer's key is the
-one credential the console cannot make for itself. Right after you claim the
-console, an amber warning banner says Portainer is not connected, with a
-short description under it. Its **Connect** opens the
-**Connect to Portainer** dialog over the page you are on. Until then,
-**Create stack** waits for the connection.
+one credential the console cannot make for itself. It is one of the two
+required settings, with [Git credentials](/docs/console/credentials/). Right
+after you claim the console, one amber banner says *Finish the required
+settings.* and names what is still needed (*Portainer · Git credentials*).
+Its **Open Settings** opens Settings at the first red row. The **Portainer**
+row, under Connections, opens the **Connect to Portainer** dialog.
+
+Until every required setting is done, Settings marks the missing ones red,
+the sidebar's Settings has a red dot, and the screens that need them (Stacks,
+Variables, Networks, Updates, Apps, Homepages) and **Create stack** are held,
+saying *Finish the required settings first*. Overview, Activity, Users,
+Groups, Settings and Documentation stay open. When the last one is done,
+everything opens without a reload.
 
 ## Connect
 
@@ -39,8 +47,8 @@ encrypted backup; otherwise Connect fails with the reason and keeps nothing.
 Once saved, the console makes the lab's network, `homelab-net`, if it is
 missing; if it cannot, a toast says why.
 
-Until the console is connected, every page shows the banner with **Connect**.
-The Portainer row on **Updates** opens the same dialog.
+The Portainer row in Settings, and **Connect** on Networks and on a Portainer
+banner, open the same dialog.
 
 ## The Docker environment
 
@@ -68,10 +76,11 @@ notes: *Portainer 2.45.2 (2.45.6) What's new*. Hovering the dot says the state
 in words. *Portainer unreachable* means the console cannot
 reach it at all. *Key refused* means Portainer is up but will not accept the
 key. Before you connect, the top shows *Portainer not connected* beside a grey
-dot, and the Portainer row on **Updates** says *Not connected*.
+dot, and Settings' Portainer row says *Not connected* in red.
 
 ## When to connect again
 
 - **After restoring a backup.** The restored key belongs to the old Portainer.
-- **When Portainer refuses the key**, for example after it was revoked. The
-  console says so; **Connect** opens the dialog again.
+- **When Portainer refuses the key**, for example after it was revoked.
+  Portainer counts as missing again: the banner names it, and its Settings
+  row says *Key refused · replace it* and opens the dialog.
