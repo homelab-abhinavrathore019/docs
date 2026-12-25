@@ -125,3 +125,7 @@ deployed does not change until you apply or create stacks.
 On a new machine, also [connect Portainer](/docs/console/connect-portainer/)
 again after restoring. If the backup repository's token was changed after that
 backup was taken, enter the current one again under **Set up**.
+
+To take one stack's values from a backup without restoring the whole database,
+use **Import** on that stack's page: it fills only the empty fields (see
+[Import from a backup](/docs/console/stacks-and-values/#import-from-a-backup)).

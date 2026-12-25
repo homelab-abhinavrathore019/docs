@@ -194,9 +194,9 @@ kind.
   rolled out to. To keep one stack apart, choose
   **Type a value** there: that field is never linked by itself again, though
   it still offers the link, and linking it by hand lets it join again.
-- **A new stack takes the lab's value.** Importing or creating a stack, a key
-  the lab already keeps one value for takes that value, not the seed file's.
-  The import offer and the create message name those keys.
+- **A new stack takes the lab's value.** Creating a stack, a key the lab
+  already keeps one value for takes that value. The create message names
+  those keys.
 - **Not every field can.** A field the console sets, one a credential pick
   fills, or a password with its own action already has a source, so it offers
   no choice.
@@ -232,7 +232,9 @@ kind.
   a fresh code from your authenticator; adding and changing do not.
 - **Putting back** a field that now uses a shared value is refused in
   History: change the shared value, or type a value on the field.
-- **Importing a seed file** leaves a field using a shared value alone.
+- **[Import from a backup](#import-from-a-backup)** goes by the value alone, not by links: a field
+  that holds a value is left alone, and an empty field is filled whether it
+  is linked to a shared value or not.
 - **Not covered yet:** automation's settings form does not offer shared
   values.
 
@@ -651,17 +653,24 @@ When required values are missing, a note at the top of the form names them
 before anything is deployed; each name takes you to its field, and so does
 the button in the stack's alert, to the first value it names. **Redeploy** is
 not held back by it: the compose file read may be older than the branch. The note
-appears once the stack has a draft or stored values; a stack with nothing
-stored shows the **Import** offer first, and the missing values are named
-after the import fills the form.
+appears once the stack has a draft or stored values.
 
-**Importing a stack for the first time.** A stack with nothing stored offers
-**Import N values** from its seed file. On these eight stacks the import fills
-the form and stores nothing, and a toast says how many values it loaded;
-review or change the values, then choose **Save**. On a stack whose import
-stores the values straight away, a toast says how many it imported. A
-refused import is a red toast. Leaving without saving stores nothing. While Portainer is
-unreachable the import is held, with the reason on the button.
+**A stack with nothing stored** shows its form with every key its compose
+file reads, each one empty. A key that matches a shared value offers it, or
+links to it, as on any other stack. Type the values, then choose **Save**.
+
+### Import from a backup
+
+When a backup repository is set up (see [Backups](/docs/console/backups/)),
+**Import** sits beside the values. It opens a panel, *Import `<stack>` values
+from a backup*, named for the stack: pick a backup and type the passphrase it
+was made with. The passphrase is used once and never stored.
+
+- It fills only the fields that are empty; anything already in a field stays.
+- Nothing is stored until you choose **Save**; leaving the page stores nothing.
+- A toast says what happened: *Filled N values from the backup · review, then
+  Save*; *Nothing filled*, when every field it had a value for already held
+  one; or *This backup has no values for `<stack>`*.
 
 ## Change values and apply (automation)
 

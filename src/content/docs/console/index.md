@@ -125,7 +125,7 @@ with a dot that needs you.
   NAS IP is networking's `HOST_IP`, else the IP this page was opened on,
   else Portainer's IP, over http, with the note "Direct to each app's own
   port, no sign-in." Networking's values
-  come from its stored values, else its seed file. An option nothing was
+  come from its stored values, else its compose defaults. An option nothing was
   detected for is not shown, and with nothing detected there is no group.
   Picking one fills the box and unselects the other; picking the chosen one
   again unselects it and clears the box; typing your own address unselects
