@@ -232,9 +232,9 @@ kind.
   a fresh code from your authenticator; adding and changing do not.
 - **Putting back** a field that now uses a shared value is refused in
   History: change the shared value, or type a value on the field.
-- **[Import from a backup](#import-from-a-backup)** goes by the value alone, not by links: a field
-  that holds a value is left alone, and an empty field is filled whether it
-  is linked to a shared value or not.
+- **[Import from a backup](#import-from-a-backup)** never fills a field that
+  uses a shared value, even an empty one: the shared value owns it. It fills
+  only empty fields that use none.
 - **Not covered yet:** automation's settings form does not offer shared
   values.
 
@@ -661,12 +661,15 @@ links to it, as on any other stack. Type the values, then choose **Save**.
 
 ### Import from a backup
 
-When a backup repository is set up (see [Backups](/docs/console/backups/)),
-**Import** sits beside the values. It opens a panel, *Import `<stack>` values
-from a backup*, named for the stack: pick a backup and type the passphrase it
-was made with. The passphrase is used once and never stored.
+When the backup repository holds at least one backup (see
+[Backups](/docs/console/backups/)), **Import** sits beside the values; with no
+backup yet, it is not shown. It opens a panel, *Import `<stack>` values from a
+backup*, named for the stack: pick a backup, then type the passphrase it was
+made with in the passphrase box, which takes focus as the panel opens; Enter
+imports. The passphrase is used once and never stored.
 
-- It fills only the fields that are empty; anything already in a field stays.
+- It fills only the fields that are empty; anything already in a field stays,
+  and a field using a shared value is left alone even when empty.
 - Nothing is stored until you choose **Save**; leaving the page stores nothing.
 - A toast says what happened: *Filled N values from the backup · review, then
   Save*; *Nothing filled*, when every field it had a value for already held
