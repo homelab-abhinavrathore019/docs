@@ -132,8 +132,9 @@ with a dot that needs you.
   both. **Save** stores the panel, and a toast at the bottom of the screen
   says so; a value refused is said under its own box, any other refusal in a
   red toast. **Test**, beside the
-  box, checks from your browser whether the address answers on the homepage
-  port (`HOMEPAGE_HTTPS_PORT` on https, a homepage's own port under the saved IP): it
+  box, checks from your browser whether the console itself answers at that
+  address (`CONSOLE_HTTPS_PORT` on https, `CONSOLE_HOST_PORT` under an IP), so
+  it needs no homepage: it
   turns into a tick when it does, or a cross with
   the address asked and the reason in a toast when it does not, and is plain
   **Test** again once the address changes. It saves nothing. On https every homepage sits behind
@@ -163,12 +164,14 @@ address before you save it.
 
 | Address | Test asks |
 |---|---|
-| `http://` and an IP | A homepage's own port on that IP, for example `http://192.168.1.20:<HOMEPAGE_FIRST_HOST_PORT>` for the first homepage. With no homepage deployed it says so. |
-| `https://` and a name or IP | The one homepage address through Caddy (networking's `HOMEPAGE_HTTPS_PORT`), so it answers once networking is deployed. When that port is known to neither networking nor its compose file, Test asks nothing and a red toast names `HOMEPAGE_HTTPS_PORT`. |
+| `http://` and an IP | The console's own port on that IP, for example `http://192.168.1.20:<CONSOLE_HOST_PORT>`. It works on a fresh install, before any homepage or networking. |
+| `https://` and a name or IP | The console through Caddy (`CONSOLE_HTTPS_PORT`), so it answers once networking is deployed; a failed test says so. |
 
-A failed Test names the address and port it asked and whether it timed out
-or failed at once (refused, unreachable or a certificate error: a browser
-does not tell these apart).
+When the port Test would ask is known to neither networking nor its compose
+file, Test asks nothing and a red toast names that key. A failed Test names
+the address and port it asked and whether it timed out or failed at once
+(refused, unreachable or a certificate error: a browser does not tell these
+apart).
 
 The console's own ports and the homepage address's port
 (`CONSOLE_HTTPS_PORT`, `CONSOLE_HOST_PORT`, `HOMEPAGE_HTTPS_PORT`) come
