@@ -97,7 +97,9 @@ Do these in order, over the LAN at `http://<your-nas>:<CONSOLE_HOST_PORT>`:
    the super admin, and the default key stops working. Do this straight away:
    setup is open only for the first 30 minutes after the console starts
    (restart the stack in Portainer to open it again).
-2. **Connect to Portainer.** The banner's **Connect** opens the dialog. Enter
+2. **Connect to Portainer.** The amber *Finish the required settings.*
+   banner's **Open Settings** goes to Settings' **Portainer** row, which opens
+   the dialog; add Git credentials there next, as both are required. Enter
    Portainer's admin username and password once (the console creates its own
    Portainer API key and keeps only that), or paste an access token
    ([Portainer's access-token docs](https://docs.portainer.io/api/access)).

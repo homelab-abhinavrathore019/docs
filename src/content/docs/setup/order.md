@@ -59,13 +59,21 @@ thing you type into Portainer.
    and write down the recovery code. You are now the super admin, and the
    default key stops working. See
    [first launch and sign-in](/docs/console/first-launch-and-sign-in/).
-3. **Connect Portainer.** A banner says Portainer is not connected; its
-   **Connect** opens the *Connect to Portainer* dialog, its address filled with
+3. **Connect Portainer.** One amber banner says *Finish the required
+   settings.* (*Still needed: Portainer · Git credentials*); Stacks and the
+   other lab screens are held until both are done. Its **Open Settings** opens
+   Settings at the first red row: the **Portainer** row opens the *Connect to
+   Portainer* dialog, its address filled with
    `host.docker.internal:<PORTAINER_HOST_PORT>`. Log in with the Portainer
    admin from step 1 (the console makes its own key and forgets the password),
    or paste an access token. **Test** checks it before **Connect** stores it.
    See [connect Portainer](/docs/console/connect-portainer/).
-4. **Optional: name the console and pick the branch.** In *Settings* →
+4. **Add Git credentials.** In *Settings* → *Git credentials*, add a set (a
+   GitHub token that can read your stack repositories). It is required
+   whatever the repositories' visibility: the console reads each stack's
+   compose file from GitHub. When it is saved the banner goes and Stacks
+   opens. See [Git credentials](/docs/console/credentials/).
+5. **Optional: name the console and pick the branch.** In *Settings* →
    *General*, the **Console name** is what the sidebar, the browser tab and the
    sign-in screens show. The **Default deploy branch** is the branch *Create a
    stack* fills in. See [general settings](/docs/console/#general-settings).

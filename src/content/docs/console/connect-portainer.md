@@ -47,8 +47,9 @@ encrypted backup; otherwise Connect fails with the reason and keeps nothing.
 Once saved, the console makes the lab's network, `homelab-net`, if it is
 missing; if it cannot, a toast says why.
 
-The Portainer row in Settings, and **Connect** on Networks and on a Portainer
-banner, open the same dialog.
+The Portainer row in Settings, **Connect** on Networks, and **Connect** on the
+*Portainer unreachable* banner (the only banner that still has one) open the
+same dialog.
 
 ## The Docker environment
 

@@ -159,8 +159,10 @@ deploy makes `homelab-net` and `automation-net`.
 
 ## Connect the console
 
-Once you are the console's super admin, a banner says Portainer is not
-connected. Its **Connect** opens the **Connect to Portainer** dialog:
+Once you are the console's super admin, an amber banner says *Finish the
+required settings.* Its **Open Settings** opens Settings at the **Portainer**
+row, which opens the **Connect to Portainer** dialog (add
+[Git credentials](/docs/console/credentials/) next; both are required):
 
 - **Address**: filled with `host.docker.internal:<PORTAINER_HOST_PORT>`, the
   port Portainer publishes on the NAS as the console's container sees it (the
