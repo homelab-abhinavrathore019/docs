@@ -36,7 +36,7 @@ the model for the current conversation.
 
 Core:
 
-- `OPENCLAW_HOST_PORT` (optional, default `59789`): the gateway's port. A shared value,
+- `OPENCLAW_HOST_PORT` (required, for example `59789`): the gateway's port. A shared value,
   used by `networking` too.
 - `OPENCLAW_GATEWAY_TOKEN` (generated): a long random secret the console makes. It
   locks the gateway and the web interface; reveal it in the console when the web
@@ -66,9 +66,10 @@ each `*_CONTAINER_PORT` is a shared value with downloaders):
 - `SEERR_HOST`, `SEERR_CONTAINER_PORT`, `SEERR_API_KEY`
 - `QBITTORRENT_HOST`, `QBITTORRENT_CONTAINER_PORT`, `QBITTORRENT_WEBUI_USER`, `QBITTORRENT_WEBUI_PASSWORD`
 
-None of these is typed by hand. The hosts default to the container names
-(`sonarr`, `radarr`, `prowlarr`, `bazarr`, `seerr`, `qbittorrent`) and
-the ports to the same `*_CONTAINER_PORT` value downloaders holds for each app.
+None of these is typed by hand, though each is required. The hosts are the
+container names (`sonarr`, `radarr`, `prowlarr`, `bazarr`, `seerr`,
+`qbittorrent`) and the ports the same `*_CONTAINER_PORT` value downloaders
+holds for each app, all shared values downloaders holds too.
 The five API keys, Seerr's included, and qBittorrent's user name and password are
 shared values the downloaders stack uses too, generated once. On this stack they
 read **Shared value** and link to it.
@@ -85,7 +86,7 @@ For the `coder` agent:
 - `GITHUB_PAT`: a fine-grained GitHub token, limited to the repositories the agent may
   work in, with access to contents and pull requests only. Type it, or have the stack
   pick a Git credential kept in **Settings** → **Git credentials**.
-- `GIT_AUTHOR_EMAIL`: optional. The email on the agent's commits.
+- `GIT_AUTHOR_EMAIL`: required · may be saved blank. The email on the agent's commits.
 
 ## First-time setup
 

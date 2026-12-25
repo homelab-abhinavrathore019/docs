@@ -18,12 +18,12 @@ Sonarr is not reachable on the LAN: its port only listens for Caddy.
 
 ## Before you deploy
 
-- `SONARR_LIBRARIES` (required, default `TV Shows`): which of media's libraries
+- `SONARR_LIBRARIES` (required, for example `TV Shows`): which of media's libraries
   (`MEDIA_LIBRARIES` names, separated by `;`) Sonarr files shows into. Each becomes a
   root folder, `/media/<Name>`.
 - `DOWNLOADS_ROOT` (required): where qBittorrent puts downloads. Sonarr picks them
   up from here.
-- `SONARR_HOST_PORT` (optional, default `19989`): the port Caddy forwards to. A shared
+- `SONARR_HOST_PORT` (required, for example `19989`): the port Caddy forwards to. A shared
   value, used by `networking` too.
 - `SONARR_VERSION` (required): the image tag to run. Change it in the console.
 - `SONARR_API_KEY` (generated): Sonarr's API key, written into its config before its

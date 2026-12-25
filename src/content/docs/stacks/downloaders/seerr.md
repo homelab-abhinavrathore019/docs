@@ -24,7 +24,7 @@ LAN at `http://<your-nas>:<SEERR_HOST_PORT>`.
   name in two parts, for example `nas` and `example.ts.net`. Shared values, held by
   `networking` too.
 - `HOST_IP` (required): your NAS's LAN address, for example `192.168.1.20`.
-- `SEERR_HOST_PORT` (optional, default `13055`): the port Seerr is published on. A
+- `SEERR_HOST_PORT` (required, for example `13055`): the port Seerr is published on. A
   shared value, used by `networking` too.
 - `SEERR_VERSION` (required): the image tag to run. Change it in the console.
 - `SEERR_API_KEY` (generated): Seerr's API key. The console fills it in.

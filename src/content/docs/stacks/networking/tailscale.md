@@ -27,7 +27,7 @@ Set these on the networking stack's page in the console:
 | `HOMELAB_ROOT` | The folder on the NAS that holds the lab's data. Tailscale keeps the node's identity in `tailscale/state` under it. |
 | `TAILSCALE_MACHINE_NAME` | The name the NAS gets on your tailnet. This is `<your-nas>` in every address in these docs. Caddy's certificates use the same value (see [caddy](/docs/stacks/networking/caddy/)). |
 | `TAILSCALE_VERSION` | The image tag, shared with the certificate helper. |
-| `TAILSCALE_HEALTH_HOST_PORT` | Optional. Where the node answers `/healthz` on the NAS; defaults to `47002`. |
+| `TAILSCALE_HEALTH_HOST_PORT` | Required. Where the node answers `/healthz` on the NAS, for example `47002`. |
 
 No auth key is needed here.
 

@@ -32,7 +32,7 @@ Not reachable: it runs once and exits.
 | Variable | Required? | Meaning |
 |---|---|---|
 | `HOMELAB_ROOT` | required | Folder on the NAS where the lab keeps each stack's config and data. |
-| `PGID` | optional, `1000` | Group ID on the NAS that will own the media servers' folders. |
+| `PGID` | required | Group ID on the NAS that will own the media servers' folders, for example `1000`. |
 
 ### First-time setup
 
@@ -87,17 +87,17 @@ Not reachable: internal only.
 |---|---|---|
 | `HOMELAB_ROOT` | required | The libraries are mounted under `HOMELAB_ROOT/media-libraries`. |
 | `MEDIA_LIBRARIES` | required | Your media folders, as `Name=/path` entries separated by `;`. See [media libraries](/docs/stacks/media/#media-libraries). |
-| `MEDIA_LIBRARY_ROOTS` | optional, `/volume1:/volume2:/volume3:/volume4` | The folders a library path must sit inside, separated by `:`. |
-| `REMOTE_SHARE_ROOT` | optional, empty | The folder the remote shares are bound into, each as `<root>/<name>`, for example `/volume1/remote`. It must sit inside `MEDIA_LIBRARY_ROOTS` but not be a whole root, and outside `HOMELAB_ROOT`, checked again with symlinks followed. Empty skips shares. |
-| `REMOTE_SHARES` | optional, empty | One `name=user@host/share` entry per share, separated by `;` or newlines: the username, tailnet address and share name the NAS used to connect it, for example `madhur=madhur@100.x.x.x/media server`. Each appears at `REMOTE_SHARE_ROOT/<name>`. Empty skips shares. |
-| `PUID` | optional, `1000` | User ID on the NAS that owns the connected shares. |
+| `MEDIA_LIBRARY_ROOTS` | required | The folders a library path must sit inside, separated by `:`, for example `/volume1:/volume2:/volume3:/volume4`. |
+| `REMOTE_SHARE_ROOT` | required · may be saved blank | The folder the remote shares are bound into, each as `<root>/<name>`, for example `/volume1/remote`. It must sit inside `MEDIA_LIBRARY_ROOTS` but not be a whole root, and outside `HOMELAB_ROOT`, checked again with symlinks followed. Blank skips shares. |
+| `REMOTE_SHARES` | required · may be saved blank | One `name=user@host/share` entry per share, separated by `;` or newlines: the username, tailnet address and share name the NAS used to connect it, for example `family=user@100.x.x.x/media server`. Each appears at `REMOTE_SHARE_ROOT/<name>`. Blank skips shares. |
+| `PUID` | required | User ID on the NAS that owns the connected shares, for example `1000`. |
 
 ### First-time setup
 
 If you use remote shares, connect each one in your NAS's own system first,
 then list it in `REMOTE_SHARES` and deploy. To see a share, or a folder inside
 it, as a library, add a `MEDIA_LIBRARIES` entry for it, for example
-`Madhurs Movies=/volume1/remote/madhur/Movies`. Your NAS keeps the connections
+`Family Movies=/volume1/remote/family/Movies`. Your NAS keeps the connections
 and their passwords; the list only says which connections to bind. Otherwise
 nothing to do.
 

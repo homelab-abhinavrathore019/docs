@@ -279,7 +279,7 @@ services:
 networks:
   homelab-net:
     external: true
-    name: ${HOMELAB_NETWORK:-homelab-net}
+    name: ${HOMELAB_NETWORK:?HOMELAB_NETWORK is required}
 ```
 
 ### Widget keys

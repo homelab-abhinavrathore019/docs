@@ -31,11 +31,11 @@ the stack.
 |---|---|---|
 | `HOMELAB_ROOT` | required | Folder on the NAS where the lab keeps each stack's config and data. |
 | `MEDIA_LIBRARIES` | required | Your media folders, each with a name. See [media libraries](/docs/stacks/media/#media-libraries). |
-| `PUID`, `PGID` | optional, `1000` | User and group ID on the NAS that Emby runs as. It needs to read and write your media folders. |
-| `TZ` | optional, `Etc/UTC` | Your time zone, for example `Europe/London`. |
+| `PUID`, `PGID` | required | User and group ID on the NAS that Emby runs as, for example `1000`. It needs to read and write your media folders. |
+| `TZ` | required | Your time zone, for example `Etc/UTC` or `Europe/London`. |
 | `EMBY_VERSION` | required | Emby image version to run (`4.10.1.0` today). Change it in the console. |
-| `EMBY_HOST_PORT` | optional, `40096` | Host port for the web UI. A shared value, used by `networking` too, so Caddy follows. |
-| `EMBY_ADMIN_USER` | optional, `admin` | The admin the provisioner creates on a fresh Emby and signs in as. On an Emby set up before, an existing admin. |
+| `EMBY_HOST_PORT` | required | Host port for the web UI, for example `40096`. A shared value, used by `networking` too, so Caddy follows. |
+| `EMBY_ADMIN_USER` | required | For example `admin`: the admin the provisioner creates on a fresh Emby and signs in as. On an Emby set up before, an existing admin. |
 | `EMBY_ADMIN_PASSWORD` | generated | That admin's password. |
 
 ## First-time setup

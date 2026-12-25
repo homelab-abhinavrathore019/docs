@@ -24,11 +24,11 @@ clients need to reach it.
 
 - `DOWNLOADS_ROOT` (required): where downloads are saved. Unfinished ones go in its
   `incomplete` folder.
-- `QBITTORRENT_HOST_PORT` (optional, default `16080`): the web port Caddy forwards to. A
+- `QBITTORRENT_HOST_PORT` (required, for example `16080`): the web port Caddy forwards to. A
   shared value, used by `networking` too.
-- `QBITTORRENT_TORRENTING_HOST_PORT` (optional, default `16881`): the port other peers connect to.
+- `QBITTORRENT_TORRENTING_HOST_PORT` (required, for example `16881`): the port other peers connect to.
   Forward it on your router if you want incoming connections.
-- `QBITTORRENT_WEBUI_USER` (optional, default `qbitadmin`) and `QBITTORRENT_WEBUI_PASSWORD`
+- `QBITTORRENT_WEBUI_USER` (required, for example `qbitadmin`) and `QBITTORRENT_WEBUI_PASSWORD`
   (generated): the web interface login, written into qBittorrent's settings on every
   deploy.
 - `QBITTORRENT_VERSION` (required): the image tag to run. Change it in the console.

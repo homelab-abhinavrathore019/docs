@@ -42,9 +42,10 @@ of making one Compose would refuse later:
 ## Leftovers
 
 Below the lab's networks, every other network Docker has (bar Docker's own
-`bridge`, `host` and `none`) that no lab key names. While the console stores
-nothing for a key, the key names the network its compose files default to,
-so a fresh console's `automation-net` is the key's row, not a leftover.
+`bridge`, `host` and `none`) that no lab key names. While no stack stores a
+value for a key, the key names the network the console stack itself was given
+for it (no compose file has a default), so a fresh console's `automation-net`
+is the key's row, not a leftover.
 
 A leftover is the lab's when no Compose project made it, the console made it,
 or a lab stack's project made it; every stack Portainer runs on the lab's
@@ -74,7 +75,9 @@ value, and its row is locked. It is picked in the shared value's editor on
 makes it*: after the usual preview, the console makes that network first, as
 the stack declaring the key would (internal or not), then rolls the value
 out. While the list cannot be read, a changed name cannot be saved yet.
-Clearing the value is allowed; the compose file's default fills it.
+Clearing the value is allowed, but nothing fills it: the key is required, so
+the next deploy of a stack holding it stops and names the key until a name is
+set again.
 
 ## Rename
 

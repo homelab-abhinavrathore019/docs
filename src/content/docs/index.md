@@ -44,10 +44,12 @@ Listed in the order you deploy them.
 
 - **Nothing is public.** Every app is reached over Tailscale, through Caddy.
   See [ports and access](/docs/setup/ports-and-access/).
-- **Defaults everywhere.** Every port, image version and user ID has a
-  default, and the port defaults follow one scheme where each stack owns a
-  range. You type only what is yours (folders, addresses, a few tokens), and
-  the console generates the secrets.
+- **Every value is required, and the console holds it.** No compose file has
+  a default: every port, image version and user ID is a value you set on the
+  stack's page, take from Portainer or import from a backup, and a missing one
+  stops the deploy and names the key. Each stack's `.env.example` lists the
+  lab's values, and the ports follow one scheme where each stack owns a range.
+  The console generates the secrets.
 - **Settings live in the console.** No stack keeps a `.env` file in Git. Each
   stack's repository has an `.env.example` listing its variables; the console
   holds the values and sends them to Portainer. The one thing outside any

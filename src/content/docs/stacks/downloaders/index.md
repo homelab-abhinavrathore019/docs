@@ -28,7 +28,7 @@ the library that Jellyfin reads. Bazarr then adds subtitles.
 | [Helper containers](/docs/stacks/downloaders/helpers/) | `repo-sync`, `arr-auth-patcher` and the `provisioner`, which links the apps: run once at deploy, then stop | Not reachable: internal only |
 
 The addresses above name each app's HTTPS port, set in `networking`. Each
-app's own port (for example `SONARR_HOST_PORT`, default `19989`) is a shared value
+app's own port (for example `SONARR_HOST_PORT` `19989`) is a shared value
 `networking` uses too, so Caddy follows. See
 [ports and access](/docs/setup/ports-and-access/).
 
@@ -81,7 +81,8 @@ as part of the **Deploy missing** run. You set only the required values:
 | `DOWNLOADS_ROOT` | required | Where downloads are saved. |
 | `SONARR_LIBRARIES`, `RADARR_LIBRARIES` | required | Which of media's libraries Sonarr and Radarr file into, by name, separated by `;`. |
 
-The rest is filled in for you:
+The rest are required too, but filled in for you or taken from the lab's
+values:
 
 - **Generated**: qBittorrent's web password and the API keys of Sonarr, Radarr,
   Prowlarr, Bazarr and Seerr. Each key is written into its app's config before the
@@ -89,7 +90,9 @@ The rest is filled in for you:
   qBittorrent's login are shared values the automation stack uses too.
 - **Shared with media**: Jellyfin's admin user and password, shared values the
   provisioner uses to link Seerr to Jellyfin.
-- **Defaults**: ports, image versions, `PUID`/`PGID` (`1000`) and the time zone.
+- **The lab's values**: ports, image versions, `PUID`/`PGID` (for example
+  `1000`) and the time zone. No compose file has a default; the stack's
+  `.env.example` lists them, and a missing one stops the deploy and names it.
 
 After the apps start, the [provisioner](/docs/stacks/downloaders/helpers/#provisioner)
 links them to each other. What is left for you is what only you know: indexers in

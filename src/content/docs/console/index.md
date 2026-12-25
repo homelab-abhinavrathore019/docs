@@ -26,7 +26,7 @@ once [networking](/docs/stacks/networking/) is up.
   [Deploy missing](/docs/setup/order/#steps-4-to-11-in-one-run-deploy-missing).
 - **Generates the lab's secrets**: database and admin passwords, signing keys
   and API keys, once, when a stack is first created. See
-  [stacks and values](/docs/console/stacks-and-values/#required-optional-generated).
+  [stacks and values](/docs/console/stacks-and-values/#required-generated).
 - **Decides who can open what.** People sign in with an authenticator. Each
   group keeps its own list of the apps its people may open. See
   [users, groups and personas](/docs/console/users-groups-personas/).
@@ -175,11 +175,10 @@ apart).
 
 The console's own ports and the homepage address's port
 (`CONSOLE_HTTPS_PORT`, `CONSOLE_HOST_PORT`, `HOMEPAGE_HTTPS_PORT`) come
-from networking's values, else from the defaults in networking's compose
-file. When neither gives one, the console names the key wherever it is
-needed, for example "HOMEPAGE_HTTPS_PORT is not known: networking holds no
-value for it and its compose file gave no default. Set it on networking’s
-page." Signing in to guarded apps keeps working; only the redirect to the
+from networking's values; no compose file has a default. When networking
+holds none, the console names the key wherever it is needed, for example
+"HOMEPAGE_HTTPS_PORT is not known: networking holds no value for it. Set it
+on networking’s page." Signing in to guarded apps keeps working; only the redirect to the
 console's sign-in waits for `CONSOLE_HTTPS_PORT`.
 
 The two suggestions under the box come from networking's stored values:

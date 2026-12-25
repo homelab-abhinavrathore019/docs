@@ -25,12 +25,16 @@ Immich has its own login; it is not behind Authentik.
 |---|---|
 | `HOMELAB_ROOT` | Folder on the NAS where the lab keeps each stack's config and data. Photos and videos are stored under it. |
 | `IMMICH_VERSION` | Immich image version, used for both Immich containers. |
-| `IMMICH_HOST_PORT` | Host port for the web app. Optional, default `33283`; a shared value, used by `networking` too. |
-| `DB_URL` | How Immich connects to its database. Built from the database values on [Helper containers](/docs/stacks/media-sync/helpers/); leave it as in `.env.example`. |
+| `IMMICH_HOST_PORT` | Host port for the web app. Required, for example `33283`; a shared value, used by `networking` too. |
 | `REDIS_HOST` | Name of the shared Redis, `redis`. Immich reads it as `REDIS_HOSTNAME`, its own name. |
 | `IMMICH_HOST` | Immich's container name, `immich_server`. A shared value: the console's homepages reach Immich by it. |
 | `TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN` | Your NAS's tailnet name in two parts, `<your-nas>` and `<your-tailnet>.ts.net`. Shared values, held by `networking` too. |
 | `HOST_IP` | Your NAS's LAN address, so Immich can reach other apps through Caddy on the NAS. |
+
+How Immich connects to its database is not a value: compose builds it from
+the database values on [Helper containers](/docs/stacks/media-sync/helpers/)
+(`IMMICH_DB_USERNAME`, `IMMICH_DB_PASSWORD`, `POSTGRES_HOST`,
+`POSTGRES_CONTAINER_PORT`, `IMMICH_DB_NAME`).
 
 ## First-time setup
 

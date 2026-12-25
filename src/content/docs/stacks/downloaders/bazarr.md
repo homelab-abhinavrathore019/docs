@@ -18,10 +18,10 @@ console account. Bazarr is not reachable on the LAN: its port only listens for C
 
 ## Before you deploy
 
-- `MEDIA_LIBRARIES_DIR` (optional, default `media-libraries`): the folder under
+- `MEDIA_LIBRARIES_DIR` (required, for example `media-libraries`): the folder under
   `HOMELAB_ROOT` where media's mount helper mounts your libraries. Bazarr writes
   subtitles next to the files in them. A shared value, used by `media` too.
-- `BAZARR_HOST_PORT` (optional, default `10767`): the port Caddy forwards to. A shared
+- `BAZARR_HOST_PORT` (required, for example `10767`): the port Caddy forwards to. A shared
   value, used by `networking` too.
 - `BAZARR_VERSION` (required): the image tag to run. Change it in the console.
 - `BAZARR_API_KEY` (generated): Bazarr's API key, written into its config before its

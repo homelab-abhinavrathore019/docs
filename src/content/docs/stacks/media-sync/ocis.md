@@ -25,11 +25,16 @@ desktop client can show files without downloading them until you open them.
 | `PUID`, `PGID` | User and group ID on the NAS that oCIS runs as. |
 | `TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN` | Your NAS's tailnet name in two parts, `<your-nas>` and `<your-tailnet>.ts.net`. Shared values, held by `networking` too. |
 | `HOST_IP` | Your NAS's LAN address, so oCIS can reach Authentik through Caddy on the NAS. |
-| `OCIS_HOST_PORT` | Host port. Optional, default `34200`; a shared value, used by `networking` too. |
-| `OCIS_URL` | The address you open oCIS at: `https://<your-nas>.<your-tailnet>.ts.net:<OCIS_HTTPS_PORT>/`, built from the tailnet pair. It must match the Caddy address. |
+| `OCIS_HOST_PORT` | Host port. Required, for example `34200`; a shared value, used by `networking` too. |
+| `OCIS_HTTPS_PORT` | The port Caddy serves oCIS on, for example `34243`; a shared value held by `networking` too. |
 | `OCIS_ADMIN_PASSWORD` | Password for oCIS's built-in admin account. |
-| `OCIS_OIDC_ISSUER` | Authentik's address: `https://<your-nas>.<your-tailnet>.ts.net/`, built from the tailnet pair. |
-| `OCIS_OIDC_CLIENT_ID_WEB` | Client ID of the oCIS web application in Authentik. |
+| `OCIS_OIDC_CLIENT_ID_WEB` | Client ID of the oCIS web application in Authentik. Required · may be saved blank until that application exists. |
+
+oCIS's own address and Authentik's address are not values: compose builds
+them from the tailnet name, the address you open oCIS at
+(`https://<your-nas>.<your-tailnet>.ts.net:<OCIS_HTTPS_PORT>/`, matching the
+Caddy address) and Authentik's issuer
+(`https://<your-nas>.<your-tailnet>.ts.net/`).
 
 ## First-time setup
 

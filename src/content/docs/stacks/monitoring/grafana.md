@@ -25,12 +25,12 @@ memory running low, a metrics target down, and a temperature sensor above 80 °C
 | `HOMELAB_ROOT` | Folder on the NAS where the lab keeps each stack's config and data. |
 | `PUID`, `PGID` | User and group ID on the NAS that owns Grafana's data folder. |
 | `TZ` | Your time zone, for example `Europe/London`. |
-| `GRAFANA_HOST_PORT` | Host port for the web UI. Optional, default `20000`. |
+| `GRAFANA_HOST_PORT` | Host port for the web UI. Required, for example `20000`. |
 | `GRAFANA_ADMIN_USER` | Username of Grafana's admin account. |
 | `GRAFANA_ADMIN_PASSWORD` | Password of that account. |
-| `TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`, `GRAFANA_HTTPS_PORT` | Your NAS's tailnet name in two parts and Grafana's Caddy port (default `20043`), all shared values held by `networking` too. Compose builds the address you open Grafana at from them, such as `https://<your-nas>.<your-tailnet>.ts.net:<GRAFANA_HTTPS_PORT>/`, and Grafana builds its links from it. |
-| `TELEGRAM_BOT_TOKEN` | Token of the Telegram bot that sends alerts. Optional. |
-| `TELEGRAM_ALERT_CHAT_ID` | The Telegram chat the bot sends alerts to. Optional. |
+| `TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`, `GRAFANA_HTTPS_PORT` | Your NAS's tailnet name in two parts and Grafana's Caddy port (for example `20043`), all required shared values held by `networking` too. Compose builds the address you open Grafana at from them, such as `https://<your-nas>.<your-tailnet>.ts.net:<GRAFANA_HTTPS_PORT>/`, and Grafana builds its links from it. |
+| `TELEGRAM_BOT_TOKEN` | Token of the Telegram bot that sends alerts. Required · may be saved blank: blank, alerts are not sent to Telegram. |
+| `TELEGRAM_ALERT_CHAT_ID` | The Telegram chat the bot sends alerts to. Required. |
 
 ## First-time setup
 

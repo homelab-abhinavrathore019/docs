@@ -19,7 +19,7 @@ It is not reachable on the LAN: its port only listens for Caddy.
 
 ## Before you deploy
 
-- `CHROMIUM_HOST_PORT`: the port Caddy forwards to. Optional, default `58000`; a shared value, used by `networking` too.
+- `CHROMIUM_HOST_PORT`: the port Caddy forwards to. Required, for example `58000`; a shared value, used by `networking` too.
 - `CHROMIUM_VERSION` (required): the image tag to run. Change it in the console.
 - `CHROMIUM_ROOT`: a folder on the NAS for the browser's Desktop and Downloads, so
   files you save in it are easy to find.

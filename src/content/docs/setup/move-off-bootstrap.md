@@ -62,12 +62,13 @@ drop with it.
    harmless. It matters later: as soon as the new networking lands in git
    (step 4.2), Portainer redeploys it with the values Portainer holds, and
    Tailscale must not start with stale ones.
-5. **Check the console stack's three start-up values** on the console's own
-   stack page: `HOMELAB_ROOT`, `CONSOLE_HOST_PORT` (`9321`) and
-   `CONSOLE_CONTAINER_PORT` (`4321`). Add any that is missing and save. Saving
-   redeploys the console on its current version, which is harmless.
+5. **Check the console stack's four start-up values** on the console's own
+   stack page: `HOMELAB_ROOT`, `CONSOLE_HOST_PORT` `9321`,
+   `CONSOLE_CONTAINER_PORT` `4321` and `CONSOLE_HOST` (`console`). Add any
+   that is missing and save. Saving redeploys the console on its current
+   version, which is harmless.
 
-**Check:** the backup is listed in *Backups*; the three values show in
+**Check:** the backup is listed in *Backups*; the four values show in
 Portainer's `console` stack under *Environment variables*.
 
 ## 1. Make `homelab-net` and connect Portainer to it

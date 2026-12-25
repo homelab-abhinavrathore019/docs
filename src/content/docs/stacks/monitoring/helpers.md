@@ -28,7 +28,7 @@ Not reachable: it runs once on each deploy and exits.
 | `HOMELAB_ROOT` | Folder on the NAS where the lab keeps each stack's config and data. |
 | `PUID`, `PGID` | User and group ID on the NAS that will own the stack's folders. |
 | `HOST_IP` | Your NAS's LAN address, written into Prometheus's settings. |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALERT_CHAT_ID` | If both are set, it turns on alert delivery to Telegram. Typed, or filled by a Telegram bot the stack picks in the console's Settings. See [grafana](/docs/stacks/monitoring/grafana/). |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALERT_CHAT_ID` | Both required; the token may be saved blank. When the token is set, it turns on alert delivery to Telegram. Typed, or filled by a Telegram bot the stack picks in the console's Settings. See [grafana](/docs/stacks/monitoring/grafana/). |
 
 ### First-time setup
 

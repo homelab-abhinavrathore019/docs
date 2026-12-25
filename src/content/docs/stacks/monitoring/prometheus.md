@@ -28,7 +28,7 @@ Most of the time you use Grafana instead.
 | `HOMELAB_ROOT` | Folder on the NAS where the lab keeps each stack's config and data. |
 | `PUID`, `PGID` | User and group ID on the NAS that owns Prometheus's data folder. |
 | `HOST_IP` | Your NAS's LAN address. Prometheus reads Caddy's metrics there. |
-| `PROMETHEUS_HOST_PORT` | Host port for the web UI, on `127.0.0.1` for Caddy. Optional, default `21090`. |
+| `PROMETHEUS_HOST_PORT` | Host port for the web UI, on `127.0.0.1` for Caddy. Required, for example `21090`. |
 | `PROMETHEUS_RETENTION_TIME` | How long to keep metrics, as a duration such as `30d`. |
 | `PROMETHEUS_RETENTION_SIZE` | The most disk space metrics may use, such as `10GB`. Oldest data is dropped first. |
 

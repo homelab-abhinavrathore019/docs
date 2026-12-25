@@ -11,7 +11,7 @@ Portainer as the stack's environment. Compose fills them into the compose file,
 so a value can set a port, an image tag or a folder path as well as a
 container's own settings.
 
-## Required, optional, generated
+## Required, generated
 
 A field marks only what is unusual about its value, with small marks beside
 its name. Each mark explains itself: hover it, focus it with the keyboard, or
@@ -62,11 +62,10 @@ tap it (it stays open until you tap away or press Escape).
 - **no format check**, an ⓘ: the console has no rule for this value and
   stores it as typed. A value that also has help says both in its one ⓘ.
 
-Required and optional are read from the stack's compose file as it is now (its
-branch first, Portainer's copy when the branch cannot be read), so a fallback
-changed in the file shows the next time the page reads it. Until the file is
-read, or when it cannot be, a field claims neither: no asterisk and no
-placeholder. Generated and set-by-the-console are the console's own, and show
+Which values are required is read from the stack's compose file as it is now
+(its branch first, Portainer's copy when the branch cannot be read), so a key
+added to the file shows the next time the page reads it. Until the file is
+read, or when it cannot be, a field claims nothing: no asterisk. Generated and set-by-the-console are the console's own, and show
 either way. The **Deploy missing** run reads each stack's file the same way, and
 names no missing value for a stack whose file it could not read.
 
@@ -80,7 +79,8 @@ kept in Settings. See
 [stacks pick a credential](/docs/console/credentials/#stacks-pick-a-credential).
 
 The same marks are in each repository's `.env.example`: `# required` and
-`# generated` at the end of a line, and every other line shows the default.
+`# generated` on the line above a key, and every other key shows the lab's
+value, to enter in the console (compose has no default).
 
 ## Shared values
 
@@ -214,7 +214,7 @@ kind.
   stack at a time: each is pulled and redeployed (a git stack from its
   branch), then waited on until its containers are running and healthy,
   before the next starts. Stacks another one reaches go first (from its
-  `*_HOST` values, or its compose file's defaults), then by name; the
+  `*_HOST` values), then by name; the
   console's own stack goes last, and the page waits for the console to come
   back. **Rollout**, on the Variables page and on each stack it reaches, opens
   a side panel showing each stack waiting, redeploying, completed, online or
@@ -645,8 +645,10 @@ picked, or a password with its own action) is listed below the
 sections with the reason and has no field.
 
 - `${VAR}`, `$VAR`, `${VAR:?…}` and `${VAR?…}` are marked *required* (**\***).
-- `${VAR:-x}` and `${VAR-x}` are *optional*: no mark, and the empty box shows
-  compose's default; so is `${VAR:+x}`, which is empty when unset.
+  The lab's compose files use only `${VAR:?…}` (a value must be set and not
+  blank) and `${VAR?…}` (a value must be saved, but a blank one is allowed, for
+  a token or sign-in client not made yet). There is no optional kind: no
+  compose file has a default.
 - `$$` is a literal dollar, and a variable in a comment is not read.
 - What you fill in goes on **Save**, filed in the section the field is in; a
   field left empty stores nothing. Its **⋯** menu's **Move to** puts it in

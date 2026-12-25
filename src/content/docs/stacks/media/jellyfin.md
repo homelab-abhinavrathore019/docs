@@ -31,15 +31,18 @@ the stack.
 | `TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN` | required | Your NAS's tailnet name in two parts, for example `nas` and `example.ts.net`. Shared values, held by `networking` too. |
 | `HOST_IP` | required | Your NAS's LAN address, for example `192.168.1.20`, so Jellyfin can reach Authentik through Caddy on the NAS. |
 | `MEDIA_LIBRARIES` | required | Your media folders, each with a name. See [media libraries](/docs/stacks/media/#media-libraries). |
-| `PUID`, `PGID` | optional, `1000` | User and group ID on the NAS that Jellyfin runs as. It needs to read and write your media folders. |
-| `TZ` | optional, `Etc/UTC` | Your time zone, for example `Europe/London`. |
+| `PUID`, `PGID` | required | User and group ID on the NAS that Jellyfin runs as, for example `1000`. It needs to read and write your media folders. |
+| `TZ` | required | Your time zone, for example `Etc/UTC` or `Europe/London`. |
 | `JELLYFIN_VERSION` | required | Jellyfin image version to run (`12.2` today). Change it in the console. |
-| `JELLYFIN_HOST_PORT` | optional, `41096` | Host port for the web UI. A shared value, used by `networking` too, so Caddy follows. |
-| `JELLYFIN_ADMIN_USER` | optional, `admin` | The admin the provisioner creates on a fresh Jellyfin and signs in as. On a Jellyfin set up before, an existing admin. A shared value, used by `downloaders` too, for Seerr. |
+| `JELLYFIN_HOST_PORT` | required | Host port for the web UI, for example `41096`. A shared value, used by `networking` too, so Caddy follows. |
+| `JELLYFIN_ADMIN_USER` | required | For example `admin`: the admin the provisioner creates on a fresh Jellyfin and signs in as. On a Jellyfin set up before, an existing admin. A shared value, used by `downloaders` too, for Seerr. |
 | `JELLYFIN_ADMIN_PASSWORD` | generated | That admin's password. A shared value, used by `downloaders` too. |
-| `JELLYFIN_OIDC_ISSUER` | optional, `https://<your-nas>.<your-tailnet>.ts.net/application/o/jellyfin/` | Authentik's address for the Jellyfin application. |
-| `JELLYFIN_OIDC_CLIENT_ID` | optional, empty | Client ID of the Jellyfin application in Authentik. Leave empty until that application exists. |
-| `JELLYFIN_OIDC_CLIENT_SECRET` | optional, empty | Client secret of that application. Leave empty with the client ID. |
+| `JELLYFIN_OIDC_CLIENT_ID` | required · may be saved blank | Client ID of the Jellyfin application in Authentik. Save it blank until that application exists. |
+| `JELLYFIN_OIDC_CLIENT_SECRET` | required · may be saved blank | Client secret of that application. Save it blank with the client ID. |
+
+Authentik's address for the Jellyfin application is not a value: compose
+builds it from the tailnet name,
+`https://<your-nas>.<your-tailnet>.ts.net/application/o/jellyfin/`.
 
 ## First-time setup
 

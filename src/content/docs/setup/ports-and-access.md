@@ -23,19 +23,21 @@ networking's Tailscale is registered
 ([deploy order, step 6](/docs/setup/order/#6-networking)). Nothing is reachable from the
 internet at any point.
 
-## The default ports follow a formula
+## The lab's ports follow a formula
 
-Every port in the lab is a value with a default, so you set none of them to get
-started. The defaults come from one scheme: each stack owns a two-digit prefix,
-and inside it every app's ports are worked out from the app's usual port:
+Every port in the lab is a required value: no compose file has a default, the
+console holds each one, and a missing one stops the deploy and names the key.
+Each stack's `.env.example` lists the lab's ports, and they come from one
+scheme: each stack owns a two-digit prefix, and inside it every app's ports
+are worked out from the app's usual port:
 
 - **HTTP port** = the prefix, then the last three digits of the app's usual
   port (padded with zeros).
 - **HTTPS port (Caddy)** = the first three digits of the HTTP port, then `43`.
 
 Example: Prowlarr's usual port is 9696 and its stack's prefix is 15, so its
-HTTP port, `PROWLARR_HOST_PORT`, defaults to `15696`, and Caddy serves it on
-`PROWLARR_HTTPS_PORT`, which defaults to `15643`.
+HTTP port is `PROWLARR_HOST_PORT` `15696`, and Caddy serves it on
+`PROWLARR_HTTPS_PORT` `15643`.
 
 | Prefix range | Stack |
 |---|---|
@@ -52,9 +54,8 @@ HTTP port, `PROWLARR_HOST_PORT`, defaults to `15696`, and Caddy serves it on
 | 64 | homepages (served at `HOMEPAGE_HTTPS_PORT`) |
 
 So Portainer (usual port 9000, prefix 63) is on `PORTAINER_HOST_PORT`
-(default `63000`), and the console (usual port 4321, prefix 09) is on
-`CONSOLE_HOST_PORT` (default `9321`), with HTTPS on `CONSOLE_HTTPS_PORT`
-(default `9343`).
+`63000`, and the console (usual port 4321, prefix 09) is on
+`CONSOLE_HOST_PORT` `9321`, with HTTPS on `CONSOLE_HTTPS_PORT` `9343`.
 
 Homepages break the formula on purpose. The console runs one container per
 homepage, and each gets the lowest free port from the console stack's
@@ -76,7 +77,7 @@ and it decides how you reach them:
 
 A group that picks no homepage is sent to your persona page in the console instead.
 
-Each stack's page lists the addresses of its apps at these defaults.
+Each stack's page lists the addresses of its apps at the lab's values.
 
 ## Ports in use
 
@@ -135,7 +136,7 @@ monitoring stack's own network.
 
 ## Changing a port
 
-Change a port only when the default is already taken on your machine. You
+Change a port only when the lab's value is already taken on your machine. You
 change it once, in the console, and Caddy follows:
 
 - **An app's own port** (for example `JELLYFIN_HOST_PORT`) is a shared value used
@@ -148,8 +149,8 @@ change it once, in the console, and Caddy follows:
 - **A container port** (for example `SONARR_CONTAINER_PORT`) is the port the
   app listens on inside its container, which other containers on a shared
   network reach it at. When another stack calls the app, it is a shared value
-  between the two (Sonarr's is used by `automation` too). Leave it at its
-  default. Some apps set this port themselves, in their own settings (the arr
+  between the two (Sonarr's is used by `automation` too). Leave it at the
+  lab's value. Some apps set this port themselves, in their own settings (the arr
   apps, Jellyfin, Emby): change it there first, then in the console to match.
   The field's ⓘ says where the app keeps it. A linked one is changed on its
   shared value on the **Variables** page, as its lock says; one used by its
@@ -158,7 +159,9 @@ change it once, in the console, and Caddy follows:
 Each port value carries a tag naming its door: **HTTPS port**, **Host port** or
 **Container port**. Hover, focus or tap the tag for who reaches the app there.
 
-Two values hold a port inside an address and must follow an HTTPS port change
-by hand: Qui's sign-in address (`QUI_OIDC_REDIRECT_URL` in `downloaders`) and
-oCIS's address (`OCIS_URL` in `media-sync`). If you change Jellyfin's HTTPS
-port, update the redirect address of the Jellyfin application in Authentik too.
+Addresses that hold an HTTPS port (Qui's sign-in address, oCIS's address,
+the sign-in issuers) are not values: each stack's compose file builds them
+from the tailnet name and the app's `*_HTTPS_PORT`, so they follow a port
+change on the next deploy. The redirect addresses inside Authentik's
+applications do not: if you change Jellyfin's HTTPS port, update the redirect
+address of the Jellyfin application in Authentik too.

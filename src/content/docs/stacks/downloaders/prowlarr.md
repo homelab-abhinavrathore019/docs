@@ -19,14 +19,14 @@ Prowlarr is not reachable on the LAN: its port only listens for Caddy.
 ## Before you deploy
 
 - `HOMELAB_ROOT` (required): the folder on the NAS that holds every app's settings.
-- `PROWLARR_HOST_PORT` (optional, default `15696`): the port Caddy forwards to. A shared
+- `PROWLARR_HOST_PORT` (required, for example `15696`): the port Caddy forwards to. A shared
   value, used by `networking` too.
 - `PROWLARR_VERSION` (required): the image tag to run. Change it in the console.
 - `PROWLARR_API_KEY` (generated): Prowlarr's API key, written into its config before
   its first start.
-- `PUID`, `PGID` (optional, default `1000`): the NAS user and group that own the app's
+- `PUID`, `PGID` (required, for example `1000`): the NAS user and group that own the app's
   files.
-- `TZ` (optional): your time zone, for example `Europe/London`.
+- `TZ` (required): your time zone, for example `Europe/London`.
 
 ## First-time setup
 

@@ -23,7 +23,7 @@ your network. To look inside, use
 
 | Variable | Meaning |
 |---|---|
-| `REDIS_HOST_PORT` | Host port, open on the NAS itself only. Optional, default `26379`. |
+| `REDIS_HOST_PORT` | Host port, open on the NAS itself only. Required, for example `26379`. |
 | `REDIS_HOST` | Redis's container name, `redis`. A shared value media-sync connects to. |
 | `REDIS_CONTAINER_PORT` | The port Redis listens on inside its network, `6379`. A shared value media-sync connects on. |
 

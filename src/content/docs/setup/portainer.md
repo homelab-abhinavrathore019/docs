@@ -168,8 +168,9 @@ row, which opens the **Connect to Portainer** dialog (add
 
 - **Address**: filled with `host.docker.internal:<PORTAINER_HOST_PORT>`, the
   port Portainer publishes on the NAS as the console's container sees it (the
-  console stack maps `host.docker.internal` to the NAS; its
-  `PORTAINER_HOST_PORT` defaults to `63000`). It is the console's way in, not
+  console stack maps `host.docker.internal` to the NAS). Connecting saves the
+  port as the console stack's `PORTAINER_HOST_PORT`, for example
+  `PORTAINER_HOST_PORT` `63000`; it has no default. It is the console's way in, not
   the address in your browser.
 - **How to connect**: *Log in to Portainer* (the username and password, used
   once to mint the console's own key; the password is not kept), or *I have a

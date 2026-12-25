@@ -45,13 +45,14 @@ console and reloads once it answers):
 | `HOMELAB_ROOT` | The folder on the NAS that holds the lab's data, for example `/volume1/docker`. Under it, `homepage` holds one folder per homepage, named by the homepage's id; custom icons go in `homepage/icons` and uploaded backgrounds in `homepage/backgrounds`. |
 | `CONSOLE_HOST_PORT` | The port the console is published on: `9321` in the lab's port scheme. |
 | `CONSOLE_CONTAINER_PORT` | The port the console listens on inside its container: `4321`. |
+| `CONSOLE_HOST` | The console's container name, for example `console`. Homepages check their *Console* and *Switch persona* tiles at it, over the lab's shared network, and the console knows its own stack by it. Not the retired `CONSOLE_HOSTS` list, which is now **Settings → Console addresses**. |
 
-Two more values say where Portainer is. Each has a default, so you need not
-type them; change them only if your Portainer container differs:
+One more value says where Portainer is. It has no default; **Connect to
+Portainer** saves it, and you change it only if your Portainer moves:
 
 | Variable | Meaning |
 |---|---|
-| `PORTAINER_HOST_PORT` | The port Portainer publishes on the NAS, chosen when it was installed: `63000` in the lab. The same key networking holds. |
+| `PORTAINER_HOST_PORT` | The port Portainer publishes on the NAS, chosen when it was installed: `PORTAINER_HOST_PORT` `63000` in the lab. The same key networking holds. |
 
 It makes the address **Connect to Portainer** starts filled with,
 `http://host.docker.internal:<PORTAINER_HOST_PORT>`: the console's way into
@@ -59,21 +60,17 @@ Portainer, not your browser's. The console stack maps `host.docker.internal` to
 the NAS (`extra_hosts: host.docker.internal:host-gateway`, which needs Docker
 20.10 or newer on Linux), so Portainer joins no lab network.
 
-One more names the console's own container, also with a default:
+The rest are required too, filled on the console stack's own page; the
+console's `.env.example` lists the lab's values:
 
 | Variable | Meaning |
 |---|---|
-| `CONSOLE_HOST` | The console's container name, `console` by default. Homepages check their *Console* and *Switch persona* tiles at it, over the lab's shared network, and the console knows its own stack by it. Not the retired `CONSOLE_HOSTS` list, which is now **Settings → Console addresses**. |
-
-The rest have defaults too, and need changing only if your lab differs:
-
-| Variable | Meaning |
-|---|---|
-| `HOMEPAGE_FIRST_HOST_PORT` | The first port a new homepage publishes on; each next one takes the lowest free port from there up. |
-| `HOMEPAGE_CONTAINER_PORT` | The port gethomepage listens on inside each homepage's container. |
-| `PUID`, `PGID` | The user and group every homepage runs as. |
-| `HOMELAB_NETWORK` | The lab's shared network's name, `homelab-net` by default; a shared value every stack holds. |
-| `AUTOMATION_NETWORK` | The automation link's name, `automation-net` by default; a shared value `automation` holds too. |
+| `HOMEPAGE_FIRST_HOST_PORT` | The first port a new homepage publishes on; each next one takes the lowest free port from there up. For example `HOMEPAGE_FIRST_HOST_PORT` `64100`. |
+| `HOMEPAGE_CONTAINER_PORT` | The port gethomepage listens on inside each homepage's container, for example `HOMEPAGE_CONTAINER_PORT` `3000`. |
+| `PUID`, `PGID` | The user and group every homepage runs as, for example `1000`. |
+| `HOMELAB_NETWORK` | The lab's shared network's name, for example `homelab-net`; a shared value every stack holds. |
+| `AUTOMATION_NETWORK` | The automation link's name, for example `automation-net`; a shared value `automation` holds too. |
+| `DOCS_URL` | Where these docs are published; the console's Docs row and help links go there. |
 
 Nothing else goes on this stack. The console keeps its proxy secret in its own
 store and gives it to `networking` itself, and reads OpenClaw's sign-in helper

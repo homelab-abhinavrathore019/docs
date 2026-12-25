@@ -37,9 +37,9 @@ Not reachable: internal only.
 |---|---|---|
 | `HOMELAB_ROOT` | required | The folder on the NAS that holds every app's settings. |
 | `DOWNLOADS_ROOT` | required | Your downloads folder. |
-| `MEDIA_LIBRARIES_DIR` | optional, `media-libraries` | The folder under `HOMELAB_ROOT` where media's mount helper mounts your libraries. |
-| `PUID`, `PGID` | optional, `1000` | The NAS user and group that should own them. |
-| `QBITTORRENT_WEBUI_USER` | optional, `qbitadmin` | Written into qBittorrent's settings. |
+| `MEDIA_LIBRARIES_DIR` | required | The folder under `HOMELAB_ROOT` where media's mount helper mounts your libraries, for example `media-libraries`. |
+| `PUID`, `PGID` | required | The NAS user and group that should own them, for example `1000`. |
+| `QBITTORRENT_WEBUI_USER` | required | Written into qBittorrent's settings, for example `qbitadmin`. |
 | `QBITTORRENT_WEBUI_PASSWORD` | generated | Written into qBittorrent's settings. |
 | `SONARR_API_KEY`, `RADARR_API_KEY`, `PROWLARR_API_KEY`, `BAZARR_API_KEY` | generated | Each app's API key, seeded once. A shared value, used by the automation stack too. |
 | `SEERR_API_KEY` | generated | Seerr's API key, seeded once into its `settings.json`. A shared value, used by the automation stack too. |

@@ -18,11 +18,11 @@ Radarr is not reachable on the LAN: its port only listens for Caddy.
 
 ## Before you deploy
 
-- `RADARR_LIBRARIES` (required, default `Movies`): which of media's libraries
+- `RADARR_LIBRARIES` (required, for example `Movies`): which of media's libraries
   (`MEDIA_LIBRARIES` names, separated by `;`) Radarr files films into. Each becomes a
   root folder, `/media/<Name>`.
 - `DOWNLOADS_ROOT` (required): where qBittorrent puts downloads.
-- `RADARR_HOST_PORT` (optional, default `18878`): the port Caddy forwards to. A shared
+- `RADARR_HOST_PORT` (required, for example `18878`): the port Caddy forwards to. A shared
   value, used by `networking` too.
 - `RADARR_VERSION` (required): the image tag to run. Change it in the console.
 - `RADARR_API_KEY` (generated): Radarr's API key, written into its config before its

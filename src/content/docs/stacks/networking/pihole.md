@@ -29,9 +29,9 @@ home-network address.
 | `HOMELAB_ROOT` | The folder on the NAS that holds the lab's data. Pi-hole's settings live under it. |
 | `TZ` | Your time zone, for example `Europe/London`. |
 | `HOST_IP` | The NAS's address on your home network. Pi-hole answers DNS only there. A shared value other stacks use too. |
-| `PIHOLE_HOST` | Pi-hole's container name, `pihole` by default. The console's homepage widget reaches Pi-hole by it. |
-| `PIHOLE_PASSWORD` | The password for Pi-hole's admin page. Optional: empty, Pi-hole asks for none, since the console's sign-in guards its site. |
-| `PIHOLE_HOST_PORT` | The port the admin page is published on, on `127.0.0.1` for Caddy. Optional, default `47080`. |
+| `PIHOLE_HOST` | Pi-hole's container name, for example `pihole`. Required. The console's homepage widget reaches Pi-hole by it. |
+| `PIHOLE_PASSWORD` | The password for Pi-hole's admin page. Required · may be saved blank: blank, Pi-hole asks for none, since the console's sign-in guards its site. |
+| `PIHOLE_HOST_PORT` | The port the admin page is published on, on `127.0.0.1` for Caddy. Required, for example `47080`. |
 
 ## First-time setup
 

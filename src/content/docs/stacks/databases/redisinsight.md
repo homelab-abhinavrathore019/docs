@@ -20,7 +20,7 @@ on the NAS itself only, not on your network.
 
 | Variable | Meaning |
 |---|---|
-| `REDISINSIGHT_HOST_PORT` | Host port, open on the NAS itself only. Optional, default `27540`; a shared value, used by `networking` too. |
+| `REDISINSIGHT_HOST_PORT` | Host port, open on the NAS itself only. Required, for example `27540`; a shared value, used by `networking` too. |
 
 ## First-time setup
 
