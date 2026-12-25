@@ -7,8 +7,10 @@ sidebar:
 
 The console deploys everything through Portainer, and Portainer's key is the
 one credential the console cannot make for itself. Right after you claim the
-console, a one-line banner says Portainer is not connected; its **Connect**
-opens the **Connect to Portainer** dialog over the page you are on.
+console, an amber warning banner says Portainer is not connected, with a
+short description under it. Its **Connect** opens the
+**Connect to Portainer** dialog over the page you are on. Until then,
+**Create stack** waits for the connection.
 
 ## Connect
 
@@ -65,7 +67,8 @@ newer version follows in brackets, with a *What's new* link to its release
 notes: *Portainer 2.45.2 (2.45.6) What's new*. Hovering the dot says the state
 in words. *Portainer unreachable* means the console cannot
 reach it at all. *Key refused* means Portainer is up but will not accept the
-key.
+key. Before you connect, the top shows *Portainer not connected* beside a grey
+dot, and the Portainer row on **Updates** says *Not connected*.
 
 ## When to connect again
 

@@ -158,10 +158,8 @@ people's devices, and a container cannot always reach its own host's LAN IP
 port to ask; any reply counts as an answer. It stores nothing, and **Save**
 works whether Test answered or not.
 
-Test asks only the saved lab address: the console's pages may fetch only
-that address's homepage door, so an address typed but not saved gets *Save
-first* instead of an ask. Saving a new address reloads the page so Test can
-ask it; a page loaded before the save says *Reload the page, then Test*.
+Test asks the address typed in the box, saved or not, so you can test an
+address before you save it.
 
 | Address | Test asks |
 |---|---|
