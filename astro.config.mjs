@@ -13,7 +13,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     starlight({
-      title: 'Console',
+      title: 'Home lab',
       favicon: '/logo.svg',
       description: 'Home lab documentation',
       customCss: ['./src/styles/theme.css'],

@@ -30,3 +30,6 @@ npm run preview  # serve the built site
 
 Every push to `main` runs `.github/workflows/deploy.yml`: the guard, the build
 (with the link check), then GitHub Pages.
+
+The repo's Pages source must be **GitHub Actions** (Settings, Pages, Build and
+deployment; set once when the repo was created).
