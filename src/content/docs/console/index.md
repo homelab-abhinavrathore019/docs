@@ -124,8 +124,8 @@ with a dot that needs you.
   and its address in mono. Tailnet is networking's tailnet name over https;
   NAS IP is networking's `HOST_IP`, else the IP this page was opened on,
   else Portainer's IP, over http, with the note "Direct to each app's own
-  port, no sign-in." Networking's values
-  come from its stored values, else its compose defaults. An option nothing was
+  port, no sign-in." Networking's tailnet
+  name and IP come from its stored values only. An option nothing was
   detected for is not shown, and with nothing detected there is no group.
   Picking one fills the box and unselects the other; picking the chosen one
   again unselects it and clears the box; typing your own address unselects

@@ -184,8 +184,8 @@ kind.
   locked stack is linked in the store but not redeployed. When no value
   changes, Link links at once. To undo it on one stack, choose
   **Type a value** there.
-- **Same keys link by themselves.** When the console starts, and after an
-  import, a create, a save or an apply, the stacks already holding a key's
+- **Same keys link by themselves.** When the console starts, and after a
+  create, a save or an apply, the stacks already holding a key's
   value are linked without asking: the shared value's for the key when one
   exists, else the one (non-blank) value they all hold. Only stacks in
   Portainer count, nothing is sent to them, and no stack's value changes this
@@ -476,8 +476,9 @@ shared value can be removed; its link goes with it.
 
 ## Change values and save (every stack except automation)
 
-On the eight stacks other than `automation`, every value is an editable field
-and the stack has **Save**, **Redeploy** and **Pull & redeploy**:
+On every stack other than `automation`, the lab's eight and any stack the
+console has no form schema for, every value is an editable field and the stack
+has **Save**, **Redeploy** and **Pull & redeploy**:
 
 1. Edit the values. **Save** becomes available once something has changed;
    **Discard changes** puts the form back to what the console holds.
@@ -620,9 +621,10 @@ the form and is filed there when **Save** stores its value; until it has one,
 its move stays marked and Save says it needs a value first.
 
 **Not validated.** A value the stack's draft schema does not know (added by
-hand, filled in for the compose file, or adopted from Portainer) carries the ⓘ
-*no format check* mark, before and after saving: the console stores it as
-typed.
+hand, filled in for the compose file, adopted from Portainer, or any value of
+a stack with no form schema) carries the ⓘ *no format check* mark, before and
+after saving: the console stores it as typed. Such a stack is saved, redeployed,
+reverted in History and laid out in sections like any other.
 
 **Values the compose file uses.** The console reads the stack's compose file
 from its Git repository and branch, using the stack's credential set (or the
@@ -653,7 +655,7 @@ When required values are missing, a note at the top of the form names them
 before anything is deployed; each name takes you to its field, and so does
 the button in the stack's alert, to the first value it names. **Redeploy** is
 not held back by it: the compose file read may be older than the branch. The note
-appears once the stack has a draft or stored values.
+appears on every stack's form, stored values or not.
 
 **A stack with nothing stored** shows its form with every key its compose
 file reads, each one empty. A key that matches a shared value offers it, or
@@ -672,8 +674,8 @@ imports. The passphrase is used once and never stored.
   and a field using a shared value is left alone even when empty.
 - Nothing is stored until you choose **Save**; leaving the page stores nothing.
 - A toast says what happened: *Filled N values from the backup · review, then
-  Save*; *Nothing filled*, when every field it had a value for already held
-  one; or *This backup has no values for `<stack>`*.
+  Save*; *Nothing filled · no empty field this backup can fill*, when every
+  field it had a value for already holds one or uses a shared value; or *This backup has no values for `<stack>`*.
 
 ## Change values and apply (automation)
 
