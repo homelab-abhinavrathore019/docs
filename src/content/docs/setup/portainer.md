@@ -122,18 +122,29 @@ Portainer has its own login.
 
 ## First-time setup
 
-1. Open `http://<your-nas>:<PORTAINER_HOST_PORT>`.
-2. **Do this within 5 minutes of Portainer starting.** After that it refuses
-   to create the admin user, for safety; restart the container
-   (`docker restart portainer`) and open it again.
-3. Portainer asks for a one-time **setup token** on its first start. It
-   prints it in its own log; read it on the NAS (or the Mac) with
-   `docker logs portainer 2>&1 | grep setup_token=` and paste the value after
-   `setup_token=` into the form.
-4. Create the admin user. Keep the username and password: you type them once
-   into the console's **Connect to Portainer** dialog. Or make an access token
-   for the console instead (*My account* → *Access tokens*; see
+1. Open `http://<your-nas>:<PORTAINER_HOST_PORT>`, for example
+   `http://192.168.1.20:<PORTAINER_HOST_PORT>`.
+2. **Do steps 3 and 4 within about 5 minutes of Portainer starting.** After
+   that Portainer locks the setup, for safety. Restart it
+   (`docker restart portainer`, or *Restart* in the UGREEN Docker app),
+   read the new token (step 3) and open the page again.
+3. Find the one-time **setup token** (new in Portainer 2.45). Portainer prints
+   it in its own log at each start:
+   - over SSH on the NAS (or in Terminal on the Mac):
+     `docker logs portainer 2>&1 | grep setup_token=`;
+   - in the UGREEN Docker app: open the `portainer` container, then its
+     **Log**, and find the line with `setup_token=`.
+
+   Copy the part after `setup_token=` into the **Setup token** box. It works
+   once; a restart prints a new one.
+4. Create the admin user. The password needs at least 12 characters;
+   Portainer refuses shorter ones. Keep the username and password: you type
+   them once into the console's **Connect to Portainer** dialog. Or make an
+   access token for the console instead (*My account* → *Access tokens*; see
    [Portainer's access-token docs](https://docs.portainer.io/api/access)).
+
+   **You'll know it worked when** Portainer shows its home page with your
+   NAS's local environment.
 5. Create the `console` stack from its git repository with its three start-up
    values: *Stacks* → *Add stack* → *Repository*, then under *Environment
    variables* add `HOMELAB_ROOT`, `CONSOLE_HOST_PORT` (the lab uses `9321`)

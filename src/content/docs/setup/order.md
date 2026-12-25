@@ -26,11 +26,13 @@ There is no stack and no `.env` for it.
    Docker app's screens: [Install Portainer](/docs/setup/portainer/) has both.
    The lab publishes it on `PORTAINER_HOST_PORT` (`63000`); pick another only if that port is taken
    (see [ports](/docs/setup/ports-and-access/)).
-2. Open Portainer at `http://<your-nas>:<PORTAINER_HOST_PORT>` and create its admin user. If
-   the form asks for a setup token, Portainer prints one in its own log:
-   `docker logs portainer 2>&1 | grep setup_token=`. Do it within 5 minutes
-   of Portainer starting, or restart it. Keep the admin username and password; the console
-   asks for them once in step 2.
+2. Open Portainer at `http://<your-nas>:<PORTAINER_HOST_PORT>` and create its admin user
+   (password at least 12 characters). The form asks for a one-time setup token, which
+   Portainer prints in its own log: `docker logs portainer 2>&1 | grep setup_token=`, or the
+   container's log in the UGREEN Docker app; paste the part after `=`. Do it within about
+   5 minutes of Portainer starting, or restart it and read the new token. Keep the admin
+   username and password; the console asks for them once in step 2. Details:
+   [install Portainer](/docs/setup/portainer/#first-time-setup).
 
 **You'll know it worked when** Portainer's page opens over your home network
 and you can sign in to it.

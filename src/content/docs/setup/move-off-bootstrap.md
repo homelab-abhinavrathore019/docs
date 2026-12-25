@@ -224,7 +224,7 @@ Portainer still runs as part of bootstrap's Compose project. Start it again
 from its image, on the same data folder, so it keeps every stack, user and the
 console's key. On the NAS, with `<root>`, `<PORTAINER_HOST_PORT>` and
 `<PORTAINER_VERSION>` read from the copy of bootstrap's `.env` (step 0.2; the
-lab uses `/volume1/docker`, `63000` and `2.45.2`):
+lab uses `/volume1/docker`, `63000` and `2.45.6`):
 
 ```bash
 docker stop portainer && docker rm portainer
