@@ -80,7 +80,8 @@ Each stack's page lists the addresses of its apps at these defaults.
 
 ## Ports in use
 
-The one table of the lab's ports. Each is a key, shown with its default; a
+The one table of the lab's ports. Each is a key, shown with the lab's value
+(the console holds it; no compose file has a default); a
 new service's ports are added here when the service is added. "On the NAS
 only" means bound to `127.0.0.1`: reached through Caddy, never directly.
 

@@ -30,12 +30,14 @@ Under *How to connect*, pick one:
 - **I have a key.** Paste an access token. Make one in Portainer under
   My account → Access tokens ([Portainer's guide](https://docs.portainer.io/api/access)).
 
-**Address the console reaches Portainer at** starts filled in. Leave it as it
-is. It is `http://host.docker.internal:<PORTAINER_HOST_PORT>`: the port
-Portainer publishes on the NAS, at the NAS as the console's container sees it.
-It is not the address in your browser's address bar. Change it only if
-Portainer publishes another port, and then better on the console stack's page,
-so the default stays true.
+**Address the console reaches Portainer at** is yours to type the first time:
+`http://host.docker.internal:<port>`, with the port Portainer publishes on the
+NAS, at the NAS as the console's container sees it. It is not the address in
+your browser's address bar. It starts filled in only when a port is already
+saved. **Connect** saves that port as the console stack's
+`PORTAINER_HOST_PORT`, linked to networking's by the same key; Portainer stays
+on the required-settings banner ("Port not saved · connect again") until it is
+saved. No compose file gives it a default.
 
 **Test** asks three things from the console's server and saves nothing: the
 address answers, it is Portainer, and Portainer accepts the login or key. Each

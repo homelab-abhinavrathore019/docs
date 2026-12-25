@@ -30,9 +30,13 @@ only the console and `automation`'s OpenClaw join; deploy the other stacks
 after it. Portainer joins neither: the console reaches it at its published
 port (below).
 
-Create the stack with **three start-up values**, typed in or loaded with *Load
-variables from .env file* from the console's `.env.example`. Each is required:
-without one, the deploy fails and names it. Change them later on the console
+Create the stack with its **four start-up values** (`HOMELAB_ROOT`,
+`CONSOLE_HOST_PORT`, `CONSOLE_CONTAINER_PORT`, `CONSOLE_HOST`), typed in or
+loaded with *Load variables from .env file* from the console's `.env.example`.
+Each is required: without one, the deploy fails and names it. Its other values
+have no default: the console starts with them empty, shows them *Missing* on
+its own stack page, and refuses its own redeploy until they are filled there;
+**Connect to Portainer** saves `PORTAINER_HOST_PORT`. Change them later on the console
 stack's own page in the console (saving there asks first, then redeploys the
 console and reloads once it answers):
 

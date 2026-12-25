@@ -22,8 +22,10 @@ Emby has its own login; it is not behind Authentik.
 
 ## Before you deploy
 
-Only the required values need setting. Optional ones fall back to the default
-shown; generated ones are made by the console when it first creates the stack.
+Every value comes from the console: no compose file has a default, and a
+missing one stops the deploy and names it. The lab's values are in the stack's
+`.env.example`; generated ones are made by the console when it first creates
+the stack.
 
 | Variable | Required? | Meaning |
 |---|---|---|

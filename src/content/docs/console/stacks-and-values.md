@@ -17,14 +17,16 @@ A field marks only what is unusual about its value, with small marks beside
 its name. Each mark explains itself: hover it, focus it with the keyboard, or
 tap it (it stays open until you tap away or press Escape).
 
-- **required**, a red **\***: the compose file has no fallback, so the stack
-  needs it set. These are what is yours alone: folders, addresses, admin
-  emails, outside tokens. The asterisk says why it is required, for example
-  when a service needs a value the stack could deploy without.
-- **optional**: no mark. Left unset, the compose file uses its default, which
-  an empty box shows as its placeholder (an empty `JELLYFIN_HOST_PORT` box reads
-  *41096*). A default of empty shows nothing. Ports, image versions, user IDs
-  and the time zone are all optional.
+- **required**, a red **\***: every value the compose file reads. No compose
+  file has a default, so every value comes from the console: folders,
+  addresses, admin emails, outside tokens, and every port, image version, user
+  ID and time zone (each stack's `.env.example` lists the lab's). The asterisk
+  says why it is required, for example when a service needs a value the stack
+  could deploy without.
+- **Missing**, an amber mark: a value the compose file reads that the console
+  has not saved. Apply, Redeploy and Deploy missing stop, naming it, until it
+  is saved. A value saved blank is empty on purpose and goes, where the
+  compose file allows it; where it does not, the deploy stops naming it.
 - **generated**: no mark of its own. A secret the console makes once, when the
   stack is first created, from a cryptographic source. It carries the secret
   mark, is masked on screen, never written to the activity record, and never

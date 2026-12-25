@@ -25,7 +25,8 @@ started by hand with `docker compose` from the `bootstrap` repository, on its
   no lab network). See [Install Portainer](/docs/setup/portainer/).
 - Tailscale runs in `networking`, deployed by the console, with the same
   identity, so the NAS stays the same machine on your tailnet.
-- The console stack reads only its three start-up values.
+- The console stack is created with only its start-up values; the rest are
+  filled on its own stack page (no compose file has a default).
 - There is no `bootstrap` stack.
 
 Do the steps in order. Each one ends with a check; **stop at a failed check**
@@ -168,9 +169,10 @@ OpenClaw's helper port from automation's values. Saving redeploys the console
 (it warns first). Portainer keeps its own copy of the old entries; delete them
 in Portainer's stack editor if you want them gone.
 
-**Check:** the console's stack page needs only the three start-up values; every
-other value it lists (where Portainer is, the first homepage port, the
-homepages' container port, `PUID` and `PGID`, the networks) has a default. And
+**Check:** the console's stack page lists its start-up values and every other
+value it reads (where Portainer is, the first homepage port, the homepages'
+container port, `PUID` and `PGID`, the networks), none with a default: any
+not saved yet shows *Missing* and is filled there. And
 **Save** from `http://192.168.1.20:<CONSOLE_HOST_PORT>` works.
 
 ## 4. Move Tailscale into networking

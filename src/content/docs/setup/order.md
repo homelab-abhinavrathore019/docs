@@ -48,10 +48,13 @@ thing you type into Portainer.
 1. **Create the stack.** In Portainer: *Stacks* → *Add stack* → *Repository*.
    Use `https://github.com/<your-org>/console`, branch `<deploy-branch>`,
    compose path `docker-compose.yml`. Add Git credentials if the repository is
-   private. **Add its three start-up values**: `HOMELAB_ROOT`,
-   `CONSOLE_HOST_PORT` and `CONSOLE_CONTAINER_PORT` (or *Load variables from
-   .env file* with the console's `.env.example`). Each is required; without
-   one, Portainer's deploy fails and names it. Deploy it. Its deploy makes the
+   private. **Add its four start-up values**: `HOMELAB_ROOT`,
+   `CONSOLE_HOST_PORT`, `CONSOLE_CONTAINER_PORT` and `CONSOLE_HOST` (or *Load
+   variables from .env file* with the console's `.env.example`). Each is
+   required; without one, Portainer's deploy fails and names it. Deploy it.
+   The console stack's other values have no default: the console starts with
+   them empty, and you fill them on its own stack page once you are signed in
+   (its redeploy is refused, naming them, until then). That redeploy makes the
    lab's networks, `homelab-net` and `automation-net`.
 2. **Claim the console.** Open `http://<your-nas>:<CONSOLE_HOST_PORT>` from your home network
    within **30 minutes** of the stack starting. Sign in with the default key
@@ -63,8 +66,11 @@ thing you type into Portainer.
    settings.* (*Still needed: Portainer · Git credentials*); Stacks and the
    other lab screens are held until both are done. Its **Open Settings** opens
    Settings at the first red row: the **Portainer** row opens the *Connect to
-   Portainer* dialog, its address filled with
-   `host.docker.internal:<PORTAINER_HOST_PORT>`. Log in with the Portainer
+   Portainer* dialog. Type its address, `host.docker.internal:<port>` with the
+   port you published Portainer on (it is filled in only when a port is
+   already saved); **Connect** saves that port as the console stack's
+   `PORTAINER_HOST_PORT`, and Portainer stays on the banner until it is saved.
+   Log in with the Portainer
    admin from step 1 (the console makes its own key and forgets the password),
    or paste an access token. **Test** checks it before **Connect** stores it.
    See [connect Portainer](/docs/console/connect-portainer/).
@@ -100,12 +106,17 @@ More: [console stack](/docs/stacks/console/).
 in Portainer is taken in on the first lab read; you enter only the values that
 are yours alone, and the console fills in the rest:
 
-- **Required** values have no default, so you type them: your data folder
-  (`HOMELAB_ROOT`), the NAS's tailnet name and LAN address, your media and
-  download folders, an admin email for pgAdmin and Authentik, and the outside
-  tokens a stack needs (Telegram, Claude).
-- **Optional** values fall back to the default in the compose file when left
-  empty: every port, image version, user ID and time zone.
+- **Every value comes from the console.** No compose file has a default: a
+  stack whose compose file reads a value the console has not saved shows it
+  as *Missing* on its page, and Apply, Redeploy and Deploy missing stop,
+  naming it. Each stack's `.env.example` lists the lab's values: your data
+  folder (`HOMELAB_ROOT`), the NAS's tailnet name and LAN address, your media
+  and download folders, admin emails, every port, image version, user ID and
+  time zone, and the outside tokens a stack needs (Telegram, Claude). It is a
+  one-time effort: an empty form, filled once.
+- **A value saved blank** is empty on purpose and goes, where the compose
+  file allows it (an optional token, a sign-on client not made yet); where
+  it does not, the deploy stops naming it.
 - **Generated** values are secrets the console makes the first time it creates
   the stack: database and admin passwords, signing keys, API keys.
 - **Shared** values, such as the database password or the arr apps' API keys,

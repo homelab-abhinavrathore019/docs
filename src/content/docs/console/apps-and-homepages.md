@@ -261,8 +261,8 @@ lab's shared network `homelab-net`, and checks the app's tile there too
 (`http://<APP>_HOST:<APP>_CONTAINER_PORT`, from the app's stack) once the
 stack joins it. `<APP>` is the app's widget, else its container's name, else
 the `*_HOST` key that holds the container's name (Authentik's
-`authentik_server`, a renamed app); a value not stored yet comes from the
-stack's compose default. Until then the tile is checked at its lab address. A
+`authentik_server`, a renamed app), from the stack's stored values. Until they
+are stored the tile is checked at its lab address. A
 homepage itself is reached only by its own `homepage-<id>` name, never by
 `app`, which every homepage shares. Every app
 in the lab's stacks that other stacks reach joins it in its compose file, and
