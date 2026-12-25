@@ -1,0 +1,82 @@
+/*
+ * Starlight, wearing the console's design tokens.
+ *
+ * Everything here maps Starlight's own custom properties onto the console's.
+ * No hex values: the palette lives in `src/theme/tokens.ts` and is emitted
+ * into the document head.
+ */
+
+:root {
+  --sl-font: var(--sans);
+  --sl-font-mono: var(--mono);
+
+  --sl-color-accent-low: var(--accent-soft);
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: var(--accent);
+
+  --sl-color-text: var(--ink2);
+  --sl-color-text-accent: var(--accent);
+  /* What Starlight writes on top of the accent — the selected sidebar row,
+     which is a solid accent block. Left unmapped it inherited a colour close
+     enough to the accent to render the current page's label invisible. This
+     is the same pairing the console's accent buttons already use. */
+  --sl-color-text-invert: var(--accent-ink);
+  --sl-color-white: var(--ink);
+  --sl-color-black: var(--app);
+
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: var(--ink2);
+  --sl-color-gray-3: var(--ink3);
+  --sl-color-gray-4: var(--ink3);
+  --sl-color-gray-5: var(--line);
+  --sl-color-gray-6: var(--soft);
+  --sl-color-gray-7: var(--card);
+
+  --sl-color-bg: var(--app);
+  --sl-color-bg-nav: var(--card);
+  --sl-color-bg-sidebar: var(--card);
+  --sl-color-bg-inline-code: var(--soft);
+  --sl-color-hairline: var(--line);
+  --sl-color-hairline-light: var(--line);
+  --sl-color-hairline-shade: var(--line);
+
+  --sl-line-height: 1.7;
+  --sl-text-code: 0.875rem;
+}
+
+/* Starlight owns the mode switch and writes data-theme on <html>; the token
+   block in the head defines both palettes against the same attribute, so the
+   two controls drive one state rather than fighting. */
+
+/* Wider measure than the default — the tables in these docs need it. */
+.sl-markdown-content {
+  max-width: 54rem;
+}
+
+.sl-markdown-content table {
+  font-size: 0.875rem;
+}
+
+.sl-markdown-content th {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Identifiers are monospace everywhere else in this product; make the docs
+   agree rather than rendering variable names as prose. */
+.sl-markdown-content code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
+/* The console's one corner radius (--radius-corner, not in scope here), so a
+   docs panel and a console box are the same shape rather than nearly the same. */
+.sl-markdown-content pre {
+  border-radius: 10px;
+}
+
+/* Match the console's chrome: the site header is a surface, not a rule. */
+header.header {
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}

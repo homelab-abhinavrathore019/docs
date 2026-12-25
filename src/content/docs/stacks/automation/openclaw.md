@@ -1,0 +1,125 @@
+---
+title: openclaw
+description: The AI agent gateway. You talk to its agents in Telegram or in its web interface.
+sidebar:
+  order: 1
+---
+
+## What it does
+
+OpenClaw runs AI agents on your NAS and connects them to a Telegram bot that only you
+can message. It signs in with your Claude subscription, and can also use your ChatGPT
+subscription. It has a web interface too, for chatting with the agents and checking
+their state.
+
+### The agents
+
+| Agent | What it does for you |
+|---|---|
+| `arr` | Answers "what's downloading?" and "is that film in yet?" by reading Sonarr, Radarr, Prowlarr, Bazarr, qBittorrent and Seerr. It only looks; it never changes anything. |
+| `mail` | Reads your Gmail accounts and gives you a digest of what matters. It can read but never send. |
+| `storyboard` | Turns your ideas into images and short videos with Kling. |
+| `coder` | Writes code in your repositories, runs the tests and opens pull requests. It can use the shared [Chromium](/docs/stacks/automation/chromium/) browser. |
+
+Claude is the default model for every agent. In Telegram, `/model` shows or switches
+the model for the current conversation.
+
+## Reach it
+
+- Web interface: `https://<your-nas>.<your-tailnet>.ts.net:<OPENCLAW_HTTPS_PORT>`, after signing in
+  with Authentik. It asks for the gateway token (`OPENCLAW_GATEWAY_TOKEN`) the first
+  time.
+- Telegram: message your bot from the account set in `TELEGRAM_ALLOWED_USER_ID`.
+- The gateway is also published on the LAN at `http://<your-nas>:<OPENCLAW_HOST_PORT>`.
+
+## Before you deploy
+
+Core:
+
+- `OPENCLAW_HOST_PORT` (optional, default `59789`): the gateway's port. A shared value,
+  used by `networking` too.
+- `OPENCLAW_GATEWAY_TOKEN` (generated): a long random secret the console makes. It
+  locks the gateway and the web interface; reveal it in the console when the web
+  interface asks for it.
+- `CLAUDE_CODE_OAUTH_TOKEN`: your Claude subscription token. Run `claude setup-token`
+  on a computer with a browser (it needs a Pro, Max, Team or Enterprise plan) and paste
+  the result. It lasts about a year.
+- `OPENCLAW_TOKEN_MINTED_DATE`: the date you made that token, as `YYYY-MM-DD`. The
+  [auth-sentinel](/docs/stacks/automation/auth-sentinel/) uses it to warn you before the
+  token expires.
+- `TELEGRAM_BOT_TOKEN`: your bot's token, from @BotFather in Telegram. Instead of
+  typing it, the stack can pick a Telegram bot kept in **Settings** → **Telegram
+  bots**: the bot fills this and `TELEGRAM_ALERT_CHAT_ID` together. See
+  [Credentials](/docs/console/credentials/).
+- `TELEGRAM_ALLOWED_USER_ID`: your numeric Telegram user ID (ask @userinfobot). Only
+  this account can talk to the bot.
+- `PUID`, `PGID`: the NAS user and group the container runs as.
+- `TZ`: your time zone. `HOMELAB_ROOT`: the folder on the NAS that holds app data.
+
+For the `arr` agent (the downloaders apps, by container name and container port;
+each `*_CONTAINER_PORT` is a shared value with downloaders):
+
+- `SONARR_HOST`, `SONARR_CONTAINER_PORT`, `SONARR_API_KEY`
+- `RADARR_HOST`, `RADARR_CONTAINER_PORT`, `RADARR_API_KEY`
+- `PROWLARR_HOST`, `PROWLARR_CONTAINER_PORT`, `PROWLARR_API_KEY`
+- `BAZARR_HOST`, `BAZARR_CONTAINER_PORT`, `BAZARR_API_KEY`
+- `SEERR_HOST`, `SEERR_CONTAINER_PORT`, `SEERR_API_KEY`
+- `QBITTORRENT_HOST`, `QBITTORRENT_CONTAINER_PORT`, `QBITTORRENT_WEBUI_USER`, `QBITTORRENT_WEBUI_PASSWORD`
+
+None of these is typed by hand. The hosts default to the container names
+(`sonarr`, `radarr`, `prowlarr`, `bazarr`, `seerr`, `qbittorrent`) and
+the ports to the same `*_CONTAINER_PORT` value downloaders holds for each app.
+The five API keys, Seerr's included, and qBittorrent's user name and password are
+shared values the downloaders stack uses too, generated once. On this stack they
+read **Shared value** and link to it.
+
+For the `mail` agent:
+
+- `GOG_CLIENT_SECRET_JSON`: an OAuth client of your own from the Google Cloud console
+  (a Desktop app with only the Gmail API turned on), pasted as one line. Publish its
+  consent screen to "In production", or the sign-in expires every week.
+- `GMAIL_ACCOUNTS`: the Gmail addresses to summarise, separated by commas.
+
+For the `coder` agent:
+
+- `GITHUB_PAT`: a fine-grained GitHub token, limited to the repositories the agent may
+  work in, with access to contents and pull requests only. Type it, or have the stack
+  pick a Git credential kept in **Settings** → **Git credentials**.
+- `GIT_AUTHOR_EMAIL`: optional. The email on the agent's commits.
+
+## First-time setup
+
+1. Deploy the stack and wait for the container to show **healthy**. The first start
+   takes several minutes.
+2. Message your bot in Telegram. It should answer.
+3. **ChatGPT, if OpenClaw should use it:** in the console, open the automation stack and find the
+   **ChatGPT sign-in** card. Click **Connect ChatGPT**, open the link it shows on any
+   device, sign in to ChatGPT and enter the code. The card turns **Connected** once
+   OpenClaw can use it.
+4. **mail agent:** each Gmail address needs a one-time browser sign-in before the
+   digest can read it.
+5. **storyboard agent:** Kling needs a one-time browser sign-in.
+
+The ChatGPT, Gmail and Kling sign-ins are kept in OpenClaw's own data folder on the NAS.
+They are not in git and not in the console backup, so a rebuild without that folder
+means signing in again.
+
+## Check it works
+
+- In Portainer, `openclaw` shows **healthy**.
+- The web interface loads after the Authentik sign-in.
+- The bot answers you in Telegram, and ignores any other account.
+- `/model status` in Telegram shows the model in use.
+
+## Good to know
+
+- To renew the Claude token (about once a year, when the auth-sentinel warns you): run
+  `claude setup-token` again, update `CLAUDE_CODE_OAUTH_TOKEN` and
+  `OPENCLAW_TOKEN_MINTED_DATE` in the console, and apply.
+- OpenClaw's own image is built from `OPENCLAW_NODE_VERSION` (its Node base) and
+  `OPENCLAW_VERSION` (the openclaw package), both set in the console. Changing one
+  may not rebuild the image: a redeploy can start the image already built. After
+  changing either and applying with **Redeploy**, check the version OpenClaw
+  reports in its log; if it is still the old one, the change has not shipped.
+- Which model each agent uses is set in the automation repository. To move an agent to
+  ChatGPT, connect ChatGPT first, then change that agent's model there and push.

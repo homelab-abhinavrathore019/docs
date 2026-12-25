@@ -1,0 +1,98 @@
+---
+title: Networks
+description: The lab's Docker networks as Docker has them, making a missing one, removing leftovers, and picking a network for a stack.
+sidebar:
+  order: 10
+---
+
+The lab's stacks reach each other over Docker networks named by lab keys, the
+keys ending `_NETWORK` (`HOMELAB_NETWORK`, `AUTOMATION_NETWORK`). The console
+stack makes them when it is first deployed, and the console makes the shared
+one again before any deploy should it be missing. **Networks**, in the
+sidebar, shows them as Docker has them now. Which services join a network
+stays in each stack's compose file in git.
+
+Until Portainer is connected, the screen says so and offers **Connect**.
+
+## The lab's networks
+
+One row per network key:
+
+- the network's name, from the stacks' values;
+- whether it is **internal** (no route out through it);
+- its state: *exists*, *missing*, *no name* (no stack holds a value for the
+  key), or *differs* — the stacks hold different names for the key, or Docker
+  has it with another internal setting than the stack that makes it asks for;
+- the stack that makes it and the stacks that join it;
+- the containers on it, running and stopped. A stopped container still holds
+  its place on the network.
+
+### Create
+
+A **missing** network has **Create**. The console makes it as the stack that
+declares it would (internal or not), with the console's label, so that
+stack's next deploy takes it as its own. Create says why it will not, instead
+of making one Compose would refuse later:
+
+- no stack holds a name for the key;
+- the stacks hold different names: give them one first;
+- a stack holding the key has a compose file the console could not read, so
+  it cannot tell how that stack makes it.
+
+## Leftovers
+
+Below the lab's networks, every other network Docker has (bar Docker's own
+`bridge`, `host` and `none`). One is the lab's when no Compose project made it,
+a lab stack's project made it, or the console made it; any other belongs to
+something else and is listed only.
+
+An empty lab leftover has **Remove**, which asks first. The console refuses to
+remove a network a lab key names, one with containers on it (stopped ones
+count), and one another project made.
+
+Create and Remove are for admins.
+
+## Picking a network for a stack
+
+On a stack's page, a network key is a box that offers the lab's networks
+Docker has, plus the value held now; it still takes any name typed. A name
+Docker has no network for says so on its row. While the list is read the row
+says it is reading, and if it cannot be read it says that; it never says a
+name is missing before the list has answered.
+
+A network key two stacks hold alike is linked by the console to a shared
+value, and its row is locked. It is picked in the shared value's editor on
+**Variables**, with the same box. A name Docker has no network for says *Save
+makes it*: after the usual preview, the console makes that network first, as
+the stack declaring the key would (internal or not), then rolls the value
+out. While the list cannot be read, a changed name cannot be saved yet.
+Clearing the value is allowed; the compose file's default fills it.
+
+## Rename
+
+A network Docker has, named by a shared value, has **Rename**. Type the new
+name and press Enter (or **Rename**). The console then:
+
+1. makes the new network, as the stack declaring the key would make it;
+2. changes the shared value to the new name and rolls it out: every stack
+   using it is redeployed onto the new network one after another, the console
+   last, exactly as a shared value changed on **Variables**. The rollout panel
+   opens over this screen and shows each stack's progress;
+3. leaves the old network alone. Once the stacks have moved, it shows under
+   **Leftovers**, empty, and you remove it with **Remove**. Nothing is removed
+   for you.
+
+If a stack's redeploy fails, the rollout stops there, as it does on
+**Variables**: the new network stays, nothing is removed, and the rollout
+panel offers retry and roll back. If Docker will not make the new network,
+nothing is changed and a toast gives Docker's own words.
+
+Rename is held, with the reason, on a key no shared value holds (a key only
+one stack has): change it on that stack's page. It is held too on a row that
+differs from what its stack declares, whose stacks hold different names, or
+that has no name. Rename is for admins, as
+every change to a shared value is.
+
+The server checks too: a change to a shared network value naming a network
+Docker does not have is refused unless the change asks the console to make
+it, whatever the browser showed.

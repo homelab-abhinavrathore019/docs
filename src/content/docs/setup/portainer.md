@@ -1,0 +1,171 @@
+---
+title: Install Portainer
+description: The one thing installed by hand. Portainer deploys every stack from git.
+---
+
+## What it does
+
+Portainer runs and redeploys every stack in the lab. Each stack is a Portainer
+stack that pulls its compose file from its git repository and redeploys when
+the branch changes. You create one stack in Portainer by hand (the console);
+the console creates all the others through Portainer for you.
+
+Portainer is not part of any stack. You install it once, by hand, from its
+image, and upgrade it by hand the same way.
+
+## Install it
+
+Whichever way you install it, the result is the same: a container named
+`portainer`, from the `portainer/portainer-ce` image, on Docker's default
+network, with:
+  - the Docker socket `/var/run/docker.sock` mounted read-only at the same path,
+  - the NAS clock, `/etc/localtime`, mounted read-only at the same path,
+  - its data in `<root>/portainer/data` mounted at `/data`, where `<root>` is
+    the lab's data folder (`HOMELAB_ROOT`; the lab uses `/volume1/docker`),
+  - its port `9000` published on `<PORTAINER_HOST_PORT>`, the port you choose
+    (the lab uses `63000`),
+  - *no new privileges* set,
+  - restart policy *unless stopped*.
+
+There is no network to make first. Portainer joins no lab network: the
+console reaches it only through the port it publishes, at
+`host.docker.internal:<PORTAINER_HOST_PORT>`, with its key. The lab's shared
+network, `homelab-net`, is made by the console stack when it is first
+deployed.
+
+`<PORTAINER_VERSION>` is the image tag, the Portainer version you run (the
+lab runs `2.45.2`). You upgrade Portainer the same way: remove the container
+and start it again with the new tag. Its data folder keeps every stack, user
+and key.
+
+The port you publish is typed once more, into networking's
+`PORTAINER_HOST_PORT`, so Caddy can serve Portainer on your tailnet.
+
+### On the NAS, from the command line
+
+Over SSH on the NAS:
+
+```bash
+docker run -d --name portainer --restart unless-stopped \
+  --security-opt no-new-privileges:true \
+  -p <PORTAINER_HOST_PORT>:9000 \
+  -v /etc/localtime:/etc/localtime:ro \
+  -v /var/run/docker.sock:/var/run/docker.sock:ro \
+  -v <root>/portainer/data:/data \
+  portainer/portainer-ce:<PORTAINER_VERSION>
+```
+
+**You'll know it worked when** `docker ps` shows `portainer` running with
+`0.0.0.0:<PORTAINER_HOST_PORT>->9000/tcp`.
+
+### On the NAS, from the UGREEN Docker app
+
+In UGOS Pro's **Docker** app (screen names can differ slightly between UGOS
+versions):
+
+1. **Image.** Search for `portainer/portainer-ce` and pull the tag you chose.
+2. **Container → Create**, from that image:
+   - name: `portainer`;
+   - restart policy: *unless stopped* (or *always*);
+   - network: leave it as the app sets it; Portainer needs only its port;
+   - port: local `<PORTAINER_HOST_PORT>` to container `9000`, TCP;
+   - storage: the NAS folder `<root>/portainer/data` to `/data`, read-write;
+     `/var/run/docker.sock` to `/var/run/docker.sock`, read-only if the app
+     allows; `/etc/localtime` to `/etc/localtime`, read-only;
+   - *no new privileges*, if the app offers it.
+3. Start it.
+
+If the app does not let you mount `/var/run/docker.sock`, use the command line
+above instead: Portainer cannot work without the socket. The command line is
+also the way to get every setting above when the app lacks one.
+
+**You'll know it worked when** the app shows `portainer` running with port
+`<PORTAINER_HOST_PORT>` mapped to `9000`.
+
+### On a Mac, for a local sandbox
+
+Docker Desktop on a Mac works the same way, from Terminal. Use a folder
+Docker Desktop shares (anything under your home folder or `/tmp`) as the root,
+and make sure first that `DOCKER_HOST` is unset and `docker context show` says
+`default`, `desktop` or `desktop-linux`, never a remote context, so nothing
+reaches the NAS:
+
+```bash
+mkdir -p ~/homelab-sandbox/portainer/data
+docker run -d --name portainer --restart unless-stopped \
+  --security-opt no-new-privileges:true \
+  -p <PORTAINER_HOST_PORT>:9000 \
+  -v /etc/localtime:/etc/localtime:ro \
+  -v /var/run/docker.sock:/var/run/docker.sock:ro \
+  -v ~/homelab-sandbox/portainer/data:/data \
+  portainer/portainer-ce:<PORTAINER_VERSION>
+```
+
+Then create the console stack as below with `HOMELAB_ROOT=$HOME/homelab-sandbox`
+(the full path). The NAS's user ID is `1000`, a Mac account's is usually
+`501`, so folders the lab's helpers `chown` may need their owner changed for a
+local test. Docker Desktop has `host.docker.internal` built in, so the console
+reaches this Portainer the same way it does on the NAS. To remove the sandbox:
+`docker rm -f portainer`, remove the console stack (which takes `homelab-net`
+and `automation-net` with it), and delete the folder.
+
+The console's own integration tests make their own sandbox
+(`site/test/sandbox/portainer.sh up`, with a git server for its stacks); that
+one is for the tests, not for trying the lab by hand.
+
+## Reach it
+
+- LAN: `http://<your-nas>:<PORTAINER_HOST_PORT>`
+- Tailnet, once `networking` is up: `https://<your-nas>.<your-tailnet>.ts.net:<PORTAINER_HTTPS_PORT>`
+
+Portainer has its own login.
+
+## First-time setup
+
+1. Open `http://<your-nas>:<PORTAINER_HOST_PORT>`.
+2. If the form asks for a setup token, read it from Portainer's log on the NAS
+   (`docker logs portainer`) and paste it in.
+3. Create the admin user. Keep the username and password: you type them once
+   into the console's **Connect to Portainer** dialog. Or make an access token
+   for the console instead (*My account* → *Access tokens*; see
+   [Portainer's access-token docs](https://docs.portainer.io/api/access)).
+4. Create the `console` stack from its git repository with its three start-up
+   values: *Stacks* → *Add stack* → *Repository*, then under *Environment
+   variables* add `HOMELAB_ROOT`, `CONSOLE_HOST_PORT` (the lab uses `9321`)
+   and `CONSOLE_CONTAINER_PORT` (the lab uses `4321`), or choose *Load
+   variables from .env file* with the console's `.env.example`. Each is
+   required: without one, the deploy fails and names it. See the
+   [deploy order](/docs/setup/order/#2-console-once-in-portainer) and the
+   [console container](/docs/stacks/console/console/).
+
+That is the last thing you do in Portainer's own screens. The console stack's
+deploy makes `homelab-net` and `automation-net`.
+
+## Connect the console
+
+Once you are the console's super admin, a banner says Portainer is not
+connected. Its **Connect** opens the **Connect to Portainer** dialog:
+
+- **Address**: filled with `host.docker.internal:<PORTAINER_HOST_PORT>`, the
+  port Portainer publishes on the NAS as the console's container sees it (the
+  console stack maps `host.docker.internal` to the NAS; its
+  `PORTAINER_HOST_PORT` defaults to `63000`). It is the console's way in, not
+  the address in your browser.
+- **How to connect**: *Log in to Portainer* (the username and password, used
+  once to mint the console's own key; the password is not kept), or *I have a
+  key* (an access token you made in Portainer).
+- **Test** checks, without saving, that the address answers, that it is
+  Portainer, and that Portainer accepts the login or key. Each check shows
+  passed, failed with the reason, or not checked.
+- **Connect** runs the same checks, stores the key in the console's store and
+  makes sure the lab's network is there.
+
+The old `bootstrap` stack's move is kept as a record in
+[moving off bootstrap](/docs/setup/move-off-bootstrap/).
+
+## Good to know
+
+- The console's store is the source of truth for every stack's settings;
+  Portainer holds a copy, which the console pushes again after a rebuild. Keep
+  the console's backup current. Portainer's own folder under `HOMELAB_ROOT`
+  holds only its users, keys and that copy.

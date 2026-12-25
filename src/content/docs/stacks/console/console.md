@@ -1,0 +1,131 @@
+---
+title: console
+description: Deploying and reaching the console web app.
+sidebar:
+  order: 1
+---
+
+## What it does
+
+The console is the web app you run the lab from. It holds every stack's
+settings in its own store, sends them to Portainer when it creates or updates a
+stack, and takes encrypted backups of that store. What each screen does is in
+[The console](/docs/console/).
+
+## Reach it
+
+- LAN (and tailnet, once the NAS is registered): `http://<your-nas>:<CONSOLE_HOST_PORT>`
+- Tailnet, once `networking` is up: `https://<your-nas>.<your-tailnet>.ts.net:<CONSOLE_HTTPS_PORT>`
+
+The direct address on `CONSOLE_HOST_PORT` keeps working after Caddy is up. It is your way
+back in if the proxy or sign-in services are down.
+
+## Before you deploy
+
+Nothing: this stack makes the lab's networks itself when it is first deployed.
+It creates the shared network `homelab-net` (named by `HOMELAB_NETWORK`), where
+the console reaches each homepage and each app by name, and the automation
+link, `automation-net` (named by `AUTOMATION_NETWORK`), an internal network
+only the console and `automation`'s OpenClaw join; deploy the other stacks
+after it. Portainer joins neither: the console reaches it at its published
+port (below).
+
+Create the stack with **three start-up values**, typed in or loaded with *Load
+variables from .env file* from the console's `.env.example`. Each is required:
+without one, the deploy fails and names it. Change them later on the console
+stack's own page in the console (saving there asks first, then redeploys the
+console and reloads once it answers):
+
+| Variable | Meaning |
+|---|---|
+| `HOMELAB_ROOT` | The folder on the NAS that holds the lab's data, for example `/volume1/docker`. Under it, `homepage` holds one folder per homepage, named by the homepage's id; custom icons go in `homepage/icons` and uploaded backgrounds in `homepage/backgrounds`. |
+| `CONSOLE_HOST_PORT` | The port the console is published on: `9321` in the lab's port scheme. |
+| `CONSOLE_CONTAINER_PORT` | The port the console listens on inside its container: `4321`. |
+
+Two more values say where Portainer is. Each has a default, so you need not
+type them; change them only if your Portainer container differs:
+
+| Variable | Meaning |
+|---|---|
+| `PORTAINER_HOST_PORT` | The port Portainer publishes on the NAS, chosen when it was installed: `63000` in the lab. The same key networking holds. |
+
+It makes the address **Connect to Portainer** starts filled with,
+`http://host.docker.internal:<PORTAINER_HOST_PORT>`: the console's way into
+Portainer, not your browser's. The console stack maps `host.docker.internal` to
+the NAS (`extra_hosts: host.docker.internal:host-gateway`, which needs Docker
+20.10 or newer on Linux), so Portainer joins no lab network.
+
+One more names the console's own container, also with a default:
+
+| Variable | Meaning |
+|---|---|
+| `CONSOLE_HOST` | The console's container name, `console` by default. Homepages check their *Console* and *Switch persona* tiles at it, over the lab's shared network, and the console knows its own stack by it. Not the retired `CONSOLE_HOSTS` list, which is now **Settings → Console addresses**. |
+
+The rest have defaults too, and need changing only if your lab differs:
+
+| Variable | Meaning |
+|---|---|
+| `HOMEPAGE_FIRST_HOST_PORT` | The first port a new homepage publishes on; each next one takes the lowest free port from there up. |
+| `HOMEPAGE_CONTAINER_PORT` | The port gethomepage listens on inside each homepage's container. |
+| `PUID`, `PGID` | The user and group every homepage runs as. |
+| `HOMELAB_NETWORK` | The lab's shared network's name, `homelab-net` by default; a shared value every stack holds. |
+| `AUTOMATION_NETWORK` | The automation link's name, `automation-net` by default; a shared value `automation` holds too. |
+
+Nothing else goes on this stack. The console keeps its proxy secret in its own
+store and gives it to `networking` itself, and reads OpenClaw's sign-in helper
+address from `automation`'s values. The addresses the console takes changes at
+are a list in **Settings → Console addresses**, not a value of this stack.
+
+## Create the stack
+
+In Portainer, add a stack from a git repository:
+
+1. **Repository:** `https://github.com/<your-org>/console`, branch `<deploy-branch>`.
+2. **Compose path:** `docker-compose.yml`.
+3. **Environment variables:** the three above (or *Load variables from .env
+   file* with `.env.example`).
+4. Turn on automatic updates if you want pushes to redeploy it.
+5. Deploy.
+
+## First-time setup
+
+Do these in order, over the LAN at `http://<your-nas>:<CONSOLE_HOST_PORT>`:
+
+1. **Claim the console.** A new console opens in setup mode. Sign in with the
+   default key `admin` / `admin`, choose your username and email, scan the
+   authenticator code, and write down the recovery code shown once. You are now
+   the super admin, and the default key stops working. Do this straight away:
+   setup is open only for the first 30 minutes after the console starts
+   (restart the stack in Portainer to open it again).
+2. **Connect to Portainer.** The banner's **Connect** opens the dialog. Enter
+   Portainer's admin username and password once (the console creates its own
+   Portainer API key and keeps only that), or paste an access token
+   ([Portainer's access-token docs](https://docs.portainer.io/api/access)).
+   **Test** checks it first. See
+   [connect Portainer](/docs/console/connect-portainer/).
+3. **Register the NAS on your tailnet** from **Settings**, **Tailnet**, once the
+   networking stack is up. See [tailscale](/docs/stacks/networking/tailscale/).
+4. **Restore a backup or start fresh.** See [The console](/docs/console/) and
+   the [setup order](/docs/setup/order/).
+
+Sign-in at the HTTPS address works as soon as the console has created
+`networking`: it writes its proxy secret into networking, and Caddy sends it.
+
+## Check it works
+
+- `http://<your-nas>:<CONSOLE_HOST_PORT>` shows the setup screen on a new console, or the
+  sign-in screen once claimed.
+- After connecting Portainer, the console lists your stacks without an error.
+- Once `networking` is up, `https://<your-nas>.<your-tailnet>.ts.net:<CONSOLE_HTTPS_PORT>`
+  opens the same sign-in screen with a valid certificate, and you can sign in
+  there.
+
+## Good to know
+
+- Signing in is a username and a 6-digit code from your authenticator app;
+  there is no password. Keep the recovery code somewhere safe.
+- The console's store is the only copy of every value in the lab. Set up its
+  encrypted backup and take the first backup as soon as the store has values in
+  it.
+- The console is protected by its own sign-in, not by Authentik, because it is
+  what creates Authentik.

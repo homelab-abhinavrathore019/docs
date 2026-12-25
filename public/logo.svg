@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.3 -2.3 36.6 36.6" fill="none" role="img" aria-label="Console">
+  <!--
+    The lab's mark: three layers that are one shape. Read from the inside
+    out — you, the automation around you, the private network around that.
+
+      core       a filled circle: the only solid form, and the only part
+                 with intent
+      mechanism  a rounded square turned 18° off its axis: engineered, and
+                 mid-turn. Not a cog, which only ever reads as "settings"
+      orbit      a circle with one gap, the gap placed where a corner of the
+                 mechanism points at it: a closed network with one door
+      node       a dot just outside that gap: you again, arriving from
+                 somewhere else. It carries the accent, the same colour as
+                 the core, because it is the same person — one of you is
+                 inside the boundary and one is at the door
+
+    The mechanism is sized to leave ~2.5 units of clear ground inside the
+    orbit. Tighter than that and the two rings read as one thick band at
+    small sizes, which was the first version's mistake.
+
+    Deliberately not a picture of a NAS, a person, a cog and a padlock. A
+    mark that has to be decoded element by element is an infographic, and an
+    infographic dies at 16px — the size this spends most of its life at.
+
+    THIS FILE IS THE ONLY COPY. The drawer, the docs masthead and the
+    favicon all point at it, so the mark cannot drift between them.
+
+    Its palette is written out rather than taken from tokens.ts because an
+    <img> and a favicon are fetched as their own documents: no stylesheet
+    reaches them, so `currentColor` and custom properties are not available.
+    The accent holds on both grounds; only the orbit, which is meant to sit
+    behind the accent rather than compete with it, needs a value per scheme.
+  -->
+  <style>
+    .orbit { stroke: #6E7482 }
+    @media (prefers-color-scheme: dark) { .orbit { stroke: #9CA3B2 } }
+  </style>
+  <circle class="orbit" cx="16" cy="16" r="14" stroke-width="2.2"
+          stroke-linecap="round" stroke-dasharray="74.51 13.44"
+          transform="rotate(-52 16 16)"/>
+  <rect x="8.25" y="8.25" width="15.5" height="15.5" rx="4.6" stroke="#7C6BFF"
+        stroke-width="2.8" stroke-linejoin="round" transform="rotate(18 16 16)"/>
+  <circle cx="16" cy="16" r="3.3" fill="#7C6BFF"/>
+  <!-- On the gap's own axis: 55° open, centred 280.5° round the rotated ring. -->
+  <circle cx="18.97" cy="-0.03" r="2.1" fill="#7C6BFF"/>
+</svg>

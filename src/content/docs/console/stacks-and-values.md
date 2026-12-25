@@ -1,0 +1,718 @@
+---
+title: Stacks and values
+description: Creating stacks from their repositories, setting their values, and applying changes.
+sidebar:
+  order: 3
+---
+
+Every stack's settings are **values**: the variables listed in its
+repository's `.env.example`. The console holds them and sends them to
+Portainer as the stack's environment. Compose fills them into the compose file,
+so a value can set a port, an image tag or a folder path as well as a
+container's own settings.
+
+## Required, optional, generated
+
+A field marks only what is unusual about its value, with small marks beside
+its name. Each mark explains itself: hover it, focus it with the keyboard, or
+tap it (it stays open until you tap away or press Escape).
+
+- **required**, a red **\***: the compose file has no fallback, so the stack
+  needs it set. These are what is yours alone: folders, addresses, admin
+  emails, outside tokens. The asterisk says why it is required, for example
+  when a service needs a value the stack could deploy without.
+- **optional**: no mark. Left unset, the compose file uses its default, which
+  an empty box shows as its placeholder (an empty `JELLYFIN_HOST_PORT` box reads
+  *41096*). A default of empty shows nothing. Ports, image versions, user IDs
+  and the time zone are all optional.
+- **generated**: no mark of its own. A secret the console makes once, when the
+  stack is first created, from a cryptographic source. It carries the secret
+  mark, is masked on screen, never written to the activity record, and never
+  replaced: a value already stored, typed or restored, always wins. **Reveal**
+  shows it when you need it outside the lab.
+- **set by the console**, a robot icon: a value the console writes itself on
+  every create and apply, such as networking's proxy secret. There is nothing
+  to set.
+- **secret**, a key icon: masked until revealed, and never written to the
+  activity record. A value is secret only when you mark it so, or when the
+  lab declares it (a generated value, one the console sets, a picked
+  credential, a category kept secret, or a value the stack's schema declares
+  secret, such as a database password or an OIDC client secret). A name that
+  sounds secret, such as `API_KEY`, is not enough; a new value starts not
+  secret. Values the console hid by their name before keep that mark. A saved
+  value's ⋯ menu has **Make secret** or **Make plain**, which change only the
+  mark, and a toast says which; a value the lab declares secret, or one using
+  a secret shared value, offers **Make plain** disabled, saying why.
+- **shared**, a link icon: the field uses a shared value, kept once in the
+  console. It reads **Shared value** and links to it, naming the shared value
+  only when its name is not the field's own. See
+  [shared values](#shared-values).
+- **HTTPS port**, **Host port** or **Container port**, a tag on a port value:
+  which door it is (Caddy's on the tailnet, the NAS side of the mapping, or
+  what the app listens on). Hover, focus or tap it for who reaches the app
+  there.
+- **set by the app**, said in the ⓘ: a port the app keeps in its own settings
+  (the arr apps, Jellyfin, Emby). Change it there first, then here to match.
+  A linked one keeps the shared-value lock and is changed on its shared value;
+  an unlinked one stays editable here.
+- **what it is for**, an ⓘ: hover, focus or tap it to read the value's help.
+  Nothing is printed under the name, so the boxes stay in line.
+- **no format check**, an ⓘ: the console has no rule for this value and
+  stores it as typed. A value that also has help says both in its one ⓘ.
+
+Required and optional are read from the stack's compose file as it is now (its
+branch first, Portainer's copy when the branch cannot be read), so a fallback
+changed in the file shows the next time the page reads it. Until the file is
+read, or when it cannot be, a field claims neither: no asterisk and no
+placeholder. Generated and set-by-the-console are the console's own, and show
+either way. The **Deploy missing** run reads each stack's file the same way, and
+names no missing value for a stack whose file it could not read.
+
+States you should notice, such as *unset*, *changed* or *changes deployment*,
+are still written out as badges.
+
+A few values are **picked** rather than typed: a stack picks a Git credential
+for `GITHUB_PAT`, and a Telegram bot for `TELEGRAM_BOT_TOKEN` and
+`TELEGRAM_ALERT_CHAT_ID`. Those fields give way to a dropdown of the entries
+kept in Settings. See
+[stacks pick a credential](/docs/console/credentials/#stacks-pick-a-credential).
+
+The same marks are in each repository's `.env.example`: `# required` and
+`# generated` at the end of a line, and every other line shows the default.
+
+## Shared values
+
+A value used by more than one stack is a **shared value**: kept once in the
+console, under one name, and used by a field of each stack through a link. No
+stack keeps a copy. Every shared value is listed on the **Variables** page with
+Kind *Shared*: its name in capital letters, its value (masked when secret) and
+the stacks using it, 25 a page. **Add value**, beside the page title, adds one
+(its name formats itself as you type, as on a stack, and the form checks that
+a new name starts with a letter); a row opens it in a side panel to change or delete. A secret one is masked
+until you show it, is listed under Kind *Secrets* too, and never appears in
+History.
+
+The lab's own shared values include each app's port (used by its stack and by
+`networking` for Caddy), `CADDY_METRICS_HOST_PORT` (`networking`, `monitoring`),
+the arr apps' API keys and qBittorrent's login (`downloaders`, `automation`),
+Jellyfin's admin user and password (`media`, `downloaders`), and
+`POSTGRES_USER` and `POSTGRES_PASSWORD` (`databases`, `auth`, `media-sync`).
+A value has the same name in every stack that uses it.
+
+A field using a shared value reads **Shared value** on the stack's page and
+in the create-stack dialog (**Shared value `<name>`** when the shared value has
+another name than the field). It is read-only and links to the shared value. A field that holds its own value
+under the name of a shared value, with a different value, is marked
+**Differs from its shared value** with a **Link** action that makes it
+use the shared value, which stays as it is; Link first lists the change for
+**Confirm**, then redeploys the stack. A field you kept apart (by choosing **Type a value**)
+is not marked.
+
+**Create-only** shared values, `POSTGRES_USER` and `POSTGRES_PASSWORD`, are
+read by Postgres only at its first start. They are set when a stack using them
+is first created; while a stack using them runs (or Portainer cannot say), a
+change to the value or to a field's link is refused, with the reason, on every
+path. Only the guided password change on the databases screen gets through.
+
+On the Variables page every variable is one list with *Variable*, *Stack*,
+*Value* and *State* columns. **Kind** picks what it lists:
+
+- *All*: every variable of every stack, secrets first. A secret's value is
+  masked; a plain one is shown.
+- *Secrets*: only the secret ones, set or not. The count beside **Variables**
+  in the menu is the secrets not set yet.
+- *Shared*: one row per shared value, secret or not, with the stacks using it
+  in its *Stack* cell (*not used yet* when none does); add a **Stack** filter to see only the shared values that stack
+  uses.
+
+A shared variable carries a link icon after its name; hover it for
+the other stacks sharing it (*Shared with media-sync, databases*). A variable
+that differs from its shared value carries a broken-link icon instead
+(*Differs from its shared value*). A variable that is not shared has no icon. The copy icon at
+a row's end opens a menu: **Key** copies the name, **Value** the value (a
+secret shown masked; disabled when the console holds no value). The search box
+(*Search variables*) matches a variable's name, in every kind; its × empties
+it. While any filter is in use, the search included, **Clear filters**
+empties them all. When the filters hide
+everything, the list names them and offers **Clear filters**. A stack
+variable's row opens a side panel on the same page, where its value is
+changed and saved as on the stack's page: a secret stays masked until you
+reveal it, the stack then needs a redeploy (a foundation stack's save is only
+kept by the console, and says so; the console's own save there is only kept
+too, and says to redeploy the console from its stack page, where the guarded
+save and redeploy are), closing with unsaved changes asks first,
+and a value the stack's page would not edit (picked, changed through its own
+action, using a shared value, set by the console, or anything while Portainer
+is unreachable) is shown read-only, saying why. A shared value's row opens its own side panel. The arrow icon at
+the end of a row opens the stack; for a shared value several stacks use, it
+lists them to pick from.
+When Portainer cannot be read (it does not answer, or refuses the key) and the
+console has no stacks from an earlier read, *Overview*, *Stacks* and the stack
+variables say they could not be read, with **Try again**, never that there
+are none (or zero counts, or nothing needing attention); the notice at the
+top says why, and the Stack filter says it could not read its options. Kind
+*Shared* still lists and edits the shared values, which the console holds
+itself; each names the stacks the console records as using it, and one with
+none recorded says *usage not known* rather than *not used yet*. Stacks already read stay on screen.
+The kind is part of the address (`#variables?kind=shared`), so it survives a
+reload; the old `#secrets` and `#shared-values` addresses open the matching
+kind.
+
+- **Use one on a stack.** Beside any field you can edit, the link icon
+  (*Shared value*) opens a short menu: **Type a value**, then each shared
+  value by name under *Shared values*; a tick marks the one in use. A field
+  using a shared value is read-only, shows the shared value, and links to it.
+  Choosing **Type a value** again puts back what the field held before you
+  picked (your unsaved edit, else the saved value). A field whose value or
+  shared value you changed is marked **changed**, with an accent edge, until
+  you **Save** or **Discard changes**, or put it back by hand. **Save** stores the
+  link, not a copy, so the field always has the shared value's current value.
+  **Redeploy** and creating the stack send that current value. History records
+  that the field started or stopped using it, and hides a secret one's value.
+- **Link a key other stacks hold too.** A field whose key other stacks in the
+  lab also hold shows **In N stacks** (N counts every stack holding it, this
+  one included) and **Link**. When a shared value for the key already exists
+  (one a holder uses, or one named after the key), it always wins as it is:
+  there is nothing to pick, and Link never changes it. Otherwise, when they
+  all hold the same value, Link makes one shared value named after the key.
+  When they differ, Link lists each value with the stacks holding it (a
+  secret's hidden) and the one you pick wins for all. Before any stack's
+  value changes, Link lists each one, old value → new (a secret's stacks
+  named, its values never shown), and says they are redeployed one after
+  another; **Confirm** links them and starts a rollout of the stacks whose
+  value moved (see **Rollout** below), and **Cancel** changes nothing. A
+  locked stack is linked in the store but not redeployed. When no value
+  changes, Link links at once. To undo it on one stack, choose
+  **Type a value** there.
+- **Same keys link by themselves.** When the console starts, and after an
+  import, a create, a save or an apply, the stacks already holding a key's
+  value are linked without asking: the shared value's for the key when one
+  exists, else the one (non-blank) value they all hold. Only stacks in
+  Portainer count, nothing is sent to them, and no stack's value changes this
+  way. A stack holding a different value keeps **In N stacks**; **Link** there
+  lists what changes for you to confirm, and the stacks it changes are
+  rolled out to. To keep one stack apart, choose
+  **Type a value** there: that field is never linked by itself again, though
+  it still offers the link, and linking it by hand lets it join again.
+- **A new stack takes the lab's value.** Importing or creating a stack, a key
+  the lab already keeps one value for takes that value, not the seed file's.
+  The import offer and the create message name those keys.
+- **Not every field can.** A field the console sets, one a credential pick
+  fills, or a password with its own action already has a source, so it offers
+  no choice.
+- **Change one.** **Edit** a shared value and **Save**. When stacks use it
+  and the value changed, the console first lists each of them and whether
+  Portainer runs it, in a panel on top of the form
+  (`#variables/<id>/edit/preview`); nothing is sent yet, and × or the
+  browser's Back returns to the form as you typed it. **Update stacks** stores
+  the value and starts a rollout. A stack Portainer does not run keeps the
+  value and gets it when it is next created or applied. Each stack's History
+  records the change, naming the shared value.
+- **Rollout.** The console rolls a changed value out itself, one running
+  stack at a time: each is pulled and redeployed (a git stack from its
+  branch), then waited on until its containers are running and healthy,
+  before the next starts. Stacks another one reaches go first (from its
+  `*_HOST` values, or its compose file's defaults), then by name; the
+  console's own stack goes last, and the page waits for the console to come
+  back. **Rollout**, on the Variables page and on each stack it reaches, opens
+  a side panel showing each stack waiting, redeploying, completed, online or
+  failed, with the time and the reason. Closing the panel does not stop the
+  rollout, and it carries on if the console restarts.
+  - **It halts at the first stack that fails**; the stacks after it wait. The
+    failed stack's fields go back to its old value, showing as differing.
+    **Retry** carries on from that stack.
+  - **Roll back** is offered beside Retry when an admin password change
+    halted (see below).
+  - **One at a time.** While a rollout runs, any change that would start
+    another (a shared value, the admin password, Link, Finish updating) is
+    refused before anything is stored, in a red toast naming the one running.
+  - Each outcome is a toast, and History records the rollout.
+- **Delete one** only when no field uses it. While fields do, Delete says
+  which stacks; choose **Type a value** on those fields first. Deleting asks
+  a fresh code from your authenticator; adding and changing do not.
+- **Putting back** a field that now uses a shared value is refused in
+  History: change the shared value, or type a value on the field.
+- **Importing a seed file** leaves a field using a shared value alone.
+- **Not covered yet:** automation's settings form does not offer shared
+  values.
+
+## The database password
+
+`POSTGRES_PASSWORD` is a create-only shared value, used by `databases`, `auth`
+and `media-sync`. It is generated once, the first time a stack using it is
+created, so you never paste it. Postgres reads it only at its first start, so:
+
+- **Once `databases` is deployed, the value is locked.** A typed value would
+  not reach Postgres.
+- **Change password**, in the field's **⋯** menu on the databases
+  screen, changes it safely.
+  Type a new password or generate one; the next step lists the stacks it will
+  update. Postgres is changed in place and keeps running, the new password is
+  checked by logging in with it, then it is stored and the stacks using it
+  are rolled out to, shown in the **Rollout** panel, which opens by itself.
+  The apps keep running on their own database accounts. If the rollout halts
+  at a stack, **Retry** it, or **Roll back**: the old password goes back into
+  Postgres, then the stacks already updated are rolled back to it.
+- **Reset password**, in the same menu, does the same without the
+  current password, for a forgotten password or a stored copy that is wrong.
+  It offers no Roll back, as the old password is not trusted.
+- If a change could not reach every stack, **Finish updating …** shows under
+  the field until it has; it starts a rollout to those stacks.
+- pgAdmin keeps its own copy of any server connection you saved there; update
+  it by hand.
+
+`auth` and `media-sync` also have their own database account, with its own
+password (`AUTHENTIK_DB_PASSWORD`, `IMMICH_DB_PASSWORD`). **Generate new**, in
+that field's **⋯** menu, stores a new one and applies the stack; the containers
+that log in with it restart, so the app is briefly unavailable. If it is
+refused, a red toast says why.
+
+## Create a stack
+
+For a first setup, **Deploy missing**, in the Stacks list's header, creates
+every missing stack in order for you.
+See [Deploy missing](/docs/setup/order/#steps-4-to-11-in-one-run-deploy-missing).
+To create one stack on its own, use the **Create a stack** button, on every
+screen.
+
+- **Name**: type it as you would say it; a faint line under the label shows
+  the stack name it makes (*Media Archive* makes `media-archive`), by the same
+  rule as a group's id; an underscore becomes a dash too, so `media_sync`
+  makes `media-sync`. Portainer keeps that name for the stack's life. Use
+  the repository's name, for example `databases`. A name already taken is
+  caught before anything is cloned.
+- **Repository (HTTPS)**: `https://github.com/<your-org>/<stack>`.
+- **Branch or tag**: filled in from the **Default deploy branch** in
+  [general settings](/docs/console/#general-settings); usually
+  `<deploy-branch>`.
+- **Credential set**: which [Git credential set](/docs/console/credentials/)
+  clones it. *None* works only for a public repository. The set in
+  *Settings* (Git credentials) then lists this stack.
+
+Portainer clones the repository and starts the services. In the same step the
+console generates any missing secret and sends every value it holds for that
+stack, each shared value as it is now, so containers never start on blank
+settings.
+After a create, **Open stack** closes the dialog and opens the new stack's page.
+
+## A stack's page
+
+Pick a stack under *Stacks* in the menu. Its page shows:
+
+- **Services**, each with its state and image, and where the stack was deployed
+  from (repository, branch and commit).
+- **Configuration**: every value, grouped. Unset values carry an *unset* badge.
+  Secret values are masked, with a button to show them. A picked credential
+  shows its dropdown here, marked **changed, not applied** until the stack is
+  applied. On every stack except `automation`, each section (for example
+  *Postgres* or *Redis*) is its own bordered card with a heading.
+- **Copy**: hovering or focusing a field shows a copy icon beside its key and
+  beside its value, taking no room while hidden; on the *Variables* list, a
+  row's copy button opens a menu of its **Key** and **Value** instead. A secret copies without ever being shown. A picked entry (a
+  token from a credential set) copies its key only.
+- **History**: every change applied to this stack, with the value before and
+  after. See [activity](/docs/console/activity/).
+
+When a service cannot start because a value is missing, a banner names it and
+offers a **Set N Required Values** button (N is the count), which narrows the
+form to just those.
+
+## Every compose project
+
+*Stacks* lists every compose project on the machine, with its **Source**:
+
+- **Console**: a stack Portainer runs, which the console sets values for and
+  applies to.
+- **External**: a compose project Portainer did not create (Portainer calls
+  it *Limited*). Its page shows its containers, their state, image and
+  created date, and no values. Each container has a **⋯** menu: **Stop** and
+  **Restart** while it runs, **Start** and **Remove** once it has stopped,
+  and **Start** alone while it is paused, which resumes it (remove a running
+  one by stopping it first). Each asks first, naming the
+  stack and the container; removing keeps its volumes and networks and cannot
+  be undone. One container at a time, never several at once. Each attempt,
+  done or failed, is an entry in *Activity* under the stack's name. Removing
+  the last container takes the project off the list, and the page goes back
+  to *Stacks*.
+- **Foundation**: a compose project holding Portainer itself. Portainer is
+  installed by hand, outside any stack, so normally there is none; should it
+  ever run inside one, the console never deploys, stops or deletes that
+  project, and the server refuses anything that would reach Portainer for it.
+  It is known by its `portainer` container, whatever its project is called. If Portainer holds it, it keeps
+  its own page: its values can be edited and **Save**d to the console's store,
+  but **Redeploy**, **Revert**,
+  **Delete** and password changes are not offered. If Portainer does not hold
+  it, it opens the read-only view, like an external project.
+
+The console's own stack, `console`, is a **Console** stack (known by its
+`console` container, whatever its project is called). Its values are edited,
+linked to shared values and redeployed like any other stack's. Only what would
+switch off the page you are using is refused: **Delete** is shown disabled,
+saying why, and the server refuses stopping or removing its containers.
+**Save** on its page asks first: it lists each change, old → new, warns that
+a wrong value can leave the console unreachable, and says how to get back in
+(change the console stack's values in Portainer's own screens and redeploy it
+there, or open the console on the LAN at its address, read from `networking`'s
+`HOST_IP` and `CONSOLE_HOST_PORT`). **Save** then stores
+the values, redeploys the console and shows *Redeploying the console* until the
+new console answers, then reloads the page. If it has not answered after 5
+minutes, the dialog says so, with the same way back in. **Redeploy** and
+**Pull & redeploy**, on its page and its row, ask the same way (*The console
+restarts; this page reloads when it is back.*) and wait the same way.
+**Revert** on its *History* tab, for an apply or one value, lists the values
+going back, warns the same way and waits the same way. When a
+shared value the console uses is sent out, the console is updated last, after
+every other stack, and the page then waits for it the same way. The *Activity*
+entry for a change that restarts the console may be missing, because the
+console restarts before it can write it. Its values are the three it was
+created with (`HOMELAB_ROOT`, `CONSOLE_HOST_PORT`, `CONSOLE_CONTAINER_PORT`,
+each required), and nothing else. The addresses the console takes changes
+at are set in **Settings → Console addresses**.
+
+External and Foundation rows are dimmed, checkbox and **⋯** included, but
+still open their page. Their checkbox and **⋯** menu are there but disabled,
+and hovering anywhere on the row, or focusing it, says why: *Foundation stack:
+the console never changes it.* or *Not managed by the console: Portainer
+didn't create it.* (`networking`'s row says it stays running). **Select all**
+ticks every stack you can delete. A foundation
+project's container menus open with every item disabled, the reason on the
+**⋯** button.
+
+The **Source** filter and the search box (*Search stacks*, matching a stack's
+name) narrow the list. *Stacks* is the one list
+of stacks; the sidebar has only its **Stacks** row. Containers started by hand,
+outside any compose project, are not listed.
+
+## Redeploy a stack
+
+When containers come back broken, say after the NAS restarts from a crash, a
+Console stack's **⋯** menu on *Stacks* offers two cures, above **Delete stack**:
+
+- **Redeploy** pulls the stack's branch and recreates every container with
+  the images already on the NAS.
+- **Pull & redeploy** downloads every image again first, like Portainer's
+  *Pull and redeploy*.
+
+Both ask once (*Every container restarts.*), then the row shows a spinner
+until the stack has settled: it has containers and none is still being
+created, restarting or starting its healthcheck. A toast then says it
+redeployed, or gives Portainer's reason. If a container turns unhealthy or
+exits with an error the wait ends there and the toast names it; after three
+minutes it ends with *still deploying, check it in a moment*. A failure, or
+a container that came up unhealthy, is a red toast. One that carries a reason
+from outside the console (Portainer's answer, a container's health) or a
+technical one stays until you close it with ×; a plain failure leaves with
+the done toasts. Every toast waits while you point at it or it has focus,
+and closes at once on ×. A success is green with a tick, a failure red with an alert mark, and
+*still deploying* is plain, as it is not yet either. They send
+exactly the environment Portainer already holds: nothing from the console's
+store, so values you saved but did not send stay that way (use **Redeploy** on
+the stack's page to send them). Each run, done or
+failed, is an entry in *Activity* and the stack's *History* naming who ran
+it. `networking` can be redeployed; Foundation and External rows cannot, and
+a stack with no git origin shows both disabled with the reason.
+
+## Delete a stack
+
+**Delete stack** on a stack's page, or tick stacks under *Stacks* and press
+**Delete**, removes them from Portainer. Delete is offered only on the
+console's own stacks, and never on `networking`, which stays running. To confirm, type the stack's name (or *delete N stacks*)
+and your current code.
+
+- **Containers go; files and volumes stay.** A delete removes the
+  containers. Files under `HOMELAB_ROOT` (bind mounts) are not touched.
+  Docker named volumes are kept too: Portainer's delete leaves them, and a
+  stack re-created under the same name mounts them again. Some lab stacks
+  have them, named as Docker names them (`<stack>_<key>`, unless the compose
+  file sets `name:`): `databases` has `databases_pgadmin_data`,
+  `databases_redis_data` and `databases_redisinsight_data`; `networking` has
+  `tailscale-socket` (named so by its compose file); `console` has
+  `console-data`. The dialog names each stack's volumes, read from its
+  compose file. If that file cannot be read, the dialog says its volumes are
+  not named; any it has are still kept. To free the space, remove a volume in Portainer or Docker
+  yourself; the console never deletes one.
+- **Values stay by default.** Re-creating the stack starts from what the
+  console holds. Tick **Also forget its values in the console** to clear them;
+  that also clears the stack's Git credential and Telegram bot picks, and each
+  cleared pick is logged as unpicked in *Sign-ins*.
+- **A clean delete just closes.** When every stack is deleted, the dialog
+  closes and a toast says so ("media deleted"). When the console refuses the
+  delete as a whole, a red toast says why and the dialog stays. From a stack's page, the stack list opens.
+- **Anything unfinished stays on screen.** The dialog then lists every stack:
+  deleted, already gone from Portainer, or failed with the reason, and
+  **Retry** sends only the failed ones. When Portainer deleted a stack but the
+  console could not finish its own side (its *History* entry, forgetting
+  values, taking it off a Git credential's *Cloned by* list), that stack's
+  line says so.
+
+Every delete is logged in *Sign-ins* and leaves a *removed* entry in the
+stack's *History*. Putting that entry's values back is refused while
+Portainer no longer has the stack, because putting values back writes to
+Portainer, and refused once the stack holds values again, because those are
+newer than the delete. Values the delete forgot have to be typed in again.
+
+## Remove values
+
+On a stack's page, **Select** under *Configuration* lets you tick values and
+press **Remove N values**; each section also has a tick for all of its values.
+Values with another source cannot be ticked: passwords with their own action,
+a picked credential's value, and values the console sets. A field using a
+shared value can be removed; its link goes with it.
+
+- Removing is part of the unsaved changes: **Save** stores it, **Discard
+  changes** brings the values back.
+- **The next Redeploy removes them from Portainer too.** It names them as
+  removed, not as values Portainer holds alone, and the History entry lists
+  them. If that redeploy fails, the next one sends the removal again. Any
+  redeploy that lands settles the removal, even when Portainer never held the value,
+  so one of the same name added later is asked about, not dropped. A removal
+  older than the last 500 History entries (across all stacks, not per stack)
+  is no longer sent: the value then shows as held by Portainer only, and is
+  kept.
+- When the compose file still uses a removed value, a warning names it: once
+  applied it reads as empty, and a required one fails the deploy.
+
+## Change values and save (every stack except automation)
+
+On the eight stacks other than `automation`, every value is an editable field
+and the stack has **Save**, **Redeploy** and **Pull & redeploy**:
+
+1. Edit the values. **Save** becomes available once something has changed;
+   **Discard changes** puts the form back to what the console holds.
+2. Choose **Save**. The values are stored in the console only. Nothing is sent
+   to Portainer: the stack gets them the next time it is created or applied.
+   The button stays busy until the saved values are back on screen, and a
+   toast then says they were saved. If the console refuses a value, the
+   reason shows under it, a red toast says the save failed, and nothing is
+   saved.
+3. Choose **Redeploy** to send the saved values to Portainer, or **Pull &
+   redeploy** to also download every image again first. Both send what is
+   saved, never what is on screen: with unsaved edits they wait, saying *Save
+   your changes first*. Portainer redeploys the stack from its branch with the
+   saved values, which keeps it deployed from Git, and recreates its
+   containers. This also ships whatever has landed on the branch since the last
+   deploy, and *History* records it as *redeployed*. A stack not deployed from
+   Git (made in Portainer's editor or from an uploaded file) has no branch: its values are updated
+   in place, its containers recreated, and *History* records it as *applied*.
+   The button stays busy until the stack has settled, as for the row menu's
+   redeploy below, then says what Portainer did, which container is
+   unhealthy, or that it is still deploying. If the stack cannot be read back
+   to show it, the page says so and offers **Show result**. *History* names
+   which of the two ran.
+4. Leaving the page or switching to *History* with unsaved edits asks first;
+   **Discard changes** drops them, **Keep editing** keeps them.
+
+What Redeploy and Pull & redeploy check first:
+
+- **Values Portainer holds that the console does not.** They are listed by
+  name before anything is sent. **Redeploy anyway** leaves them in Portainer as they are; nothing is removed. **Cancel**
+  sends nothing. A value you removed in the console is not listed here: the
+  redeploy removes it (see [remove values](#remove-values)).
+- **Values other stacks copy.** As for any apply, the console shows which
+  stacks it will also update and waits for you to accept. See
+  [shared values](#shared-values).
+- **A stack Portainer does not have.** The redeploy is refused with *Create this stack
+  first*: creating a stack already sends its saved values.
+
+Portainer deploys a moment after it accepts the values. The console waits a
+few seconds for the result: if the deploy failed (for example *required
+variable HOMELAB_ROOT is missing a value*), a red toast gives Portainer's
+reason instead of *redeployed*, with secrets taken out, and stays until you
+close it; the page is ready to try again. If the deploy is still running when
+the wait ends, a toast says so, and *History*
+records it as *still deploying* rather than applied. Every apply is recorded
+in the stack's *History*, including one that could not reach Portainer at all.
+
+Every other way the console writes a stack's values goes the same way: a
+revert from *History*, a changed shared value sent to its stacks, and **Generate
+new** on a database service password. A stack deployed from Git is redeployed
+from its branch, ships what has landed there, and stays deployed from Git; any
+other stack is updated in place.
+
+**Why a stack is not running.** When a stack's last deploy failed, its row on
+*Stacks* shows a red **Deploy failed** badge in place of when it was deployed,
+with the reason on hover, and the top of the stack's screen shows *The last deploy failed* with Portainer's
+message (secrets taken out) and when it happened. The reason comes from
+Portainer's own record of the deploy where it keeps one (Portainer 2.45 and
+later), or from the console's last apply of that stack that sent values to
+Portainer, which refused them or could not deploy. A failure the console
+caught itself (a value missing or in conflict, the console's store could not
+be written, no Portainer key set, Portainer could not be reached, or the
+stack was no longer in Portainer) is in
+*History* but does not mark the stack. It clears once a later deploy goes through.
+
+Some values stay locked, each saying why:
+
+- a field using a **shared value**, which names and links it;
+- a **create-only** shared value while a stack using it runs;
+- a value **the console sets** itself;
+- a database password, changed only through its own actions in the field's
+  **⋯** menu (**Change password**, **Reset password**, or
+  **Generate new**), so the database stays in step.
+
+**Adding a value.** Each section card has **Add value**: a name, a value and a
+**Secret** tick. The value is filed in the card you added it from, so there is
+no section to choose. The name formats itself as you type or paste: letters
+become capitals, spaces and dashes underscores, and anything else is dropped,
+so `grafana admin-user` becomes `GRAFANA_ADMIN_USER` (the caret stays where
+it was). It must start with a letter and be new to the stack; the rule sits
+behind the ⓘ beside the name box (a screen reader hears it with the box) and
+shows under the box as soon as the typed name breaks it. A value shared
+between stacks, one a credential pick supplies, and a password with its own
+action cannot be added by hand; the form says why. The added value joins the
+form: **Save** stores it, **Discard changes** drops it. Ticked **Secret**, it
+is hidden on screen, in *History* and listed under the Variables page's
+*Secrets* kind from then on.
+After saving it stays in that section.
+
+**Moving a value to another section, or to another place in its own.** Drag
+a value by its grip (⋮⋮, before its name) to any place in any section card,
+or use **Move to** in its **⋯** menu, which puts it at the end of the section
+you pick. While you drag, the key and its value travel as one card. Their
+old place stays open as a dashed slot in the move's colour, and the card and
+the slot where it will land show the same colour from the moment you pick it
+up. Within the same section, the
+other values move aside to show where it will land; over another section, a
+matching slot opens at that place (before the value under the pointer, or at
+the end over the section's free space). With the keyboard: focus the grip,
+press Space or Enter to pick the value up, the arrow keys to step one place
+at a time (each value's place, then each other section's end), Space or Enter
+to drop it, Escape to cancel; a screen reader hears each step with the
+section and the place number, and that the move is not saved yet.
+A move or a new order is an unsaved change, like a typed value. Until you
+press **Save** or **Discard changes**, the moved value keeps a coloured border
+and fill and keeps the focus. A value moved to another section leaves a
+dashed slot in the same colour, with its name in faint text, where it was;
+a value only moved within its section gets the colour but no slot. Each moved
+value has its own slot, and a section its last value left stays on screen
+with its slot. Each move has its own colour, shared by the moved value and
+its slot, so you can tell the pairs apart; the first one is the accent, and
+the later colours skip hues close to the accent you chose. After six moves
+the colours repeat; the faint name still tells the pairs apart. Moving the
+value back, by **Move to** its old section, by dropping it on its slot, or by
+dragging it back to its old place, cancels the move.
+
+**Order.** Each section keeps the order you give it. A section you never
+reordered keeps the order it had before, and a value new to a
+section goes at its end. If a stored order names a value that is gone, or
+misses one, every value still shows, the ones it misses at the end. The
+sections themselves come in the order of their names (*Other* last), so
+moving values into a section, or reordering one, never moves the section.
+
+**Save** stores the new sections and orders in one go: the values are not
+changed, nothing is applied or redeployed, and *History* gets no entry for a
+save of moves or orders alone (a toast says *Groups saved.*). Save also
+stores the section of any saved value that would otherwise change section,
+so a section built from a shared name prefix does not break up when one of
+its values leaves. So a move, or even a new order, can store the section of
+the values around it, and those values then keep that section: they no
+longer follow the grouping by name prefix. Sections and orders are stored together, all or nothing,
+before any typed changes. If they cannot be stored, nothing moves: every
+move stays marked, the typed changes are not sent, and a red toast says
+why. **Discard changes** puts every moved value back, in its
+old order. After Save, a section left empty disappears. Leaving
+the stack with moves not saved asks first, as for typed values. This works on
+the foundation stacks too, since a section is the console's own data. A value
+added by hand moves once it is saved. A value the compose file needs moves in
+the form and is filed there when **Save** stores its value; until it has one,
+its move stays marked and Save says it needs a value first.
+
+**Not validated.** A value the stack's draft schema does not know (added by
+hand, filled in for the compose file, or adopted from Portainer) carries the ⓘ
+*no format check* mark, before and after saving: the console stores it as
+typed.
+
+**Values the compose file uses.** The console reads the stack's compose file
+from its Git repository and branch, using the stack's credential set (or the
+default set), so a `${VAR}` pushed to the branch shows before any deploy, even
+for a stack Portainer does not have yet. When the branch cannot be read, it
+reads the copy Portainer keeps instead and says that copy may be older than
+the branch. A stack Portainer runs without a Git repository has no branch, so
+Portainer's copy is its compose file and carries no such warning. Every `${…}`
+the file uses that the console holds no value for shows as an empty field
+marked *Missing*, in the *Other* section, among the stack's other values. A
+value supplied by a credential pick is not shown, since **Redeploy** fills it
+in. A name the console cannot hold (lower case,
+picked, or a password with its own action) is listed below the
+sections with the reason and has no field.
+
+- `${VAR}`, `$VAR`, `${VAR:?…}` and `${VAR?…}` are marked *required* (**\***).
+- `${VAR:-x}` and `${VAR-x}` are *optional*: no mark, and the empty box shows
+  compose's default; so is `${VAR:+x}`, which is empty when unset.
+- `$$` is a literal dollar, and a variable in a comment is not read.
+- What you fill in goes on **Save**, filed in the section the field is in; a
+  field left empty stores nothing. Its **⋯** menu's **Move to** puts it in
+  another section first.
+- When nothing is missing, nothing extra shows. While the file is being read
+  no field is marked missing; a file neither the branch nor Portainer could
+  give says so below the sections, with the reason and **Try again**.
+
+When required values are missing, a note at the top of the form names them
+before anything is deployed; each name takes you to its field, and so does
+the button in the stack's alert, to the first value it names. **Redeploy** is
+not held back by it: the compose file read may be older than the branch. The note
+appears once the stack has a draft or stored values; a stack with nothing
+stored shows the **Import** offer first, and the missing values are named
+after the import fills the form.
+
+**Importing a stack for the first time.** A stack with nothing stored offers
+**Import N values** from its seed file. On these eight stacks the import fills
+the form and stores nothing, and a toast says how many values it loaded;
+review or change the values, then choose **Save**. On a stack whose import
+stores the values straight away, a toast says how many it imported. A
+refused import is a red toast. Leaving without saving stores nothing. While Portainer is
+unreachable the import is held, with the reason on the button.
+
+## Change values and apply (automation)
+
+1. Edit the values. The bar at the bottom counts changes not yet applied.
+2. Choose **Apply**. The console sends the new values to Portainer,
+   with whatever the stack's picks hold now, and the affected containers are
+   recreated.
+3. **Discard** throws away edits you have not applied.
+
+Values under *Deployment* recreate the containers when applied. **Redeploy from
+Git** pulls the latest commit on the stack's branch and redeploys it with the
+stored values.
+
+To update an app, change its image version in Git (or its version value here,
+then apply). Portainer deploys the new image.
+
+## Updates
+
+*Updates* in the menu compares each container's image with its registry and
+lists every container: those that are behind, those that are current, and
+those it could not check, including the containers of compose projects the
+console did not create. It checks when you open it, not on a schedule. Images
+built from a stack's own Dockerfile show as *built locally*. Filter by
+*Stack*, by *Status* (update available, current, couldn't check, built
+locally) and with the search box (*Search updates*, matching a container or
+its image); the filters apply to Portainer's
+own row too.
+
+Portainer itself is listed first: the version running and, when a newer one
+exists on its release track, that version with a *What's new* link to its
+release notes. Only the running track counts: a newer patch of the running
+line, or a newer LTS release when the running one is LTS. A newer short-term
+(STS) release is never offered to an LTS install. The track is read from
+GitHub's release names ("Release 2.45.6 LTS"); when it cannot be told, only
+patches of the running line are compared, and the row says so.
+
+The console never deploys Portainer, so there is no update button. Portainer
+is installed by hand, outside any stack: upgrade it the same way, by
+recreating its container from the new image (see
+[Install Portainer](/docs/setup/portainer/)).
+
+Portainer answers "nothing newer" both when it is current and when it could
+not reach GitHub, so the console asks GitHub for Portainer's published
+releases itself (at most once an hour) before saying *Current*. *Couldn't
+check* means Portainer or GitHub did not answer, not that it is current. The
+header shows only what is already known and never waits for GitHub.
+
+Under Portainer, a **Homepages** row shows the gethomepage version every
+homepage container runs; the console holds it, and the homepage containers
+are listed with the others below. **Change** opens a side panel for the new
+tag (such as `v2.7.1`); saving redeploys every homepage on it. The row shows
+as soon as the version is read, without waiting for the registry check, and
+if the version cannot be read it says so with **Try again**. More in
+[The gethomepage version](/docs/console/apps-and-homepages/#the-gethomepage-version).

@@ -1,0 +1,46 @@
+---
+/** The masthead: the lab's mark and the site's title, linking to the docs home. */
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<a href={`${base}/`} class="site-home">
+  <img class="site-mark" src={`${base}/logo.svg`} alt="" width="30" height="30" />
+  <span class="site-product">Console</span>
+  <span class="site-here">Documentation</span>
+</a>
+
+<style>
+  .site-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .site-product {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .site-mark {
+    width: 30px;
+    height: 30px;
+    flex: none;
+  }
+
+  .site-here {
+    font-size: 15px;
+    color: var(--ink3);
+  }
+
+  /* The title goes first when the header runs out of room; the mark stays. */
+  @media (max-width: 50rem) {
+    .site-here {
+      display: none;
+    }
+  }
+</style>

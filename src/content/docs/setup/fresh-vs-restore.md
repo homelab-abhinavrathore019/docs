@@ -1,0 +1,94 @@
+---
+title: First setup or restore
+description: The two ways to bring the lab up, a first-ever setup and a rebuild from a backup, and how they differ.
+sidebar:
+  order: 3
+---
+
+Steps 1 and 2 of the [deploy order](/docs/setup/order/) are the same either
+way: install Portainer by hand, then create the console once in Portainer,
+claim it and connect Portainer. The two flows part at step 3. Either way the
+NAS joins your tailnet once `networking` is up (step 6).
+
+## Rebuild from a backup
+
+Use this when you have a console backup, for example after losing the NAS or
+moving to a new machine.
+
+The backup is the console's whole database: every stack's values and the Git
+credential or Telegram bot each stack picks, the people who can sign in,
+groups, apps, homepages and their raw config, Git credential sets, Telegram
+bots, the console's settings, the sign-in log and the history. Restoring it
+brings all of that back at once. Custom icons are files, not part of the
+database, so they are not in it.
+
+You need three things by hand:
+
+1. **The Portainer admin login** (or an access token), for the *Connect to
+   Portainer* dialog. You
+   enter it once before the restore and once after, because the restored key
+   belongs to the old Portainer.
+2. **The backup repository's token**, to read the backup. A Git credential set
+   stored in *Settings* → *Git credentials* works too.
+3. **The backup passphrase**, to open it.
+
+Then:
+
+1. In *Settings* → *Backups*, enter the repository and token, then the
+   passphrase. Pick a restore point and choose **Restore**.
+   Backups go to `console/console-backup.enc` in the repository. If nothing is
+   there yet, the list looks at the older file name,
+   `console/stack-config.enc.json`, and says which file it found the restore
+   points in.
+2. Sign in again, with the username and the authenticator (or recovery code)
+   you used when that backup was taken.
+3. Connect Portainer again.
+4. Create the stacks from the console, in order: **Deploy missing**, in the
+   Stacks list's header, does it in one run. Each stack starts with all its values already in place, and
+   a stored secret is never generated again, so the apps keep their keys and
+   links.
+
+What is deployed does not change when you restore. Stacks change only when
+you create, apply or redeploy them.
+
+**Not in the backup:** app data (media, photos, databases) and sign-ins that an
+app keeps in its own data folder, such as OpenClaw's sign-ins to outside
+services. Back up the data folder separately if you want those to survive.
+
+## First-ever setup
+
+Use this when there is no backup. Most values do not exist yet, but you create
+very few of them yourself:
+
+| Kind of value | Where it comes from |
+|---|---|
+| Your data, media and download folders, the NAS's tailnet name and LAN address, admin emails | You type them: they are *required*. |
+| Image versions (`*_VERSION`) | *Required*, with no default in compose. Each stack's `.env.example` lists the tag the lab runs; enter those in the console. Portainer's tag is picked when you install it by hand, and the console's Node version is in git (`site/Dockerfile`). |
+| Ports, user IDs, time zone | Defaults in each compose file. Change one only if you want to: they are *optional*. |
+| Database and admin passwords, Authentik's secret key and bootstrap token, the arr apps' API keys and Seerr's API key, qBittorrent's password | The console *generates* them the first time it creates the stack. |
+| The database password, the arr keys, an app's port: any value more than one stack uses | Kept once in the console as a *shared value*, under one name, and used by every stack that needs it. |
+| Single sign-on client IDs and secrets | Created in Authentik once it is up. Optional until then. |
+| Telegram bot token, Claude token, Google OAuth client | BotFather, `claude setup-token`, Google Cloud console. Save the Telegram bot once in *Settings* → *Telegram bots* and let each stack pick it; a GitHub token can be a Git credential the same way. See [Credentials](/docs/console/credentials/). |
+
+So the rhythm is:
+
+1. Enter the required values for every stack.
+2. Open **Stacks** and choose **Deploy missing** in its header.
+   It creates the stacks in order, generates their secrets, waits for each
+   stack's provisioner to set its apps up, and stops to name any value still
+   missing. See
+   [Deploy missing](/docs/setup/order/#steps-4-to-11-in-one-run-deploy-missing).
+3. Do the sign-ins on its closing checklist.
+
+Help along the way:
+
+- **Each stack's repository has an `.env.example` listing its variables**, with
+  `# required` and `# generated` marks. It is the checklist.
+- **Each value has a badge.** The console marks every value *required*,
+  *optional* (with its default shown), *generated* or *shared*, and every
+  value that is still unset. *Variables* in the menu counts the unset secrets
+  across the lab, and its *Secrets* kind says where each value comes from: a picked Git
+  credential or Telegram bot, or typed on the stack's page.
+- **Take the first backup as soon as the values are in.** From then on the
+  console holds the only copy of every value in the lab, generated secrets
+  included.
