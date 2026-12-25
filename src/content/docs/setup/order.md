@@ -28,7 +28,8 @@ There is no stack and no `.env` for it.
    (see [ports](/docs/setup/ports-and-access/)).
 2. Open Portainer at `http://<your-nas>:<PORTAINER_HOST_PORT>` and create its admin user. If
    the form asks for a setup token, Portainer prints one in its own log:
-   `docker logs portainer`. Keep the admin username and password; the console
+   `docker logs portainer 2>&1 | grep setup_token=`. Do it within 5 minutes
+   of Portainer starting, or restart it. Keep the admin username and password; the console
    asks for them once in step 2.
 
 **You'll know it worked when** Portainer's page opens over your home network

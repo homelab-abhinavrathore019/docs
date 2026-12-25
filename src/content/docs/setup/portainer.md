@@ -34,7 +34,7 @@ network, `homelab-net`, is made by the console stack when it is first
 deployed.
 
 `<PORTAINER_VERSION>` is the image tag, the Portainer version you run (the
-lab runs `2.45.2`). You upgrade Portainer the same way: remove the container
+lab runs `2.45.6`). You upgrade Portainer the same way: remove the container
 and start it again with the new tag. Its data folder keeps every stack, user
 and key.
 
@@ -123,13 +123,18 @@ Portainer has its own login.
 ## First-time setup
 
 1. Open `http://<your-nas>:<PORTAINER_HOST_PORT>`.
-2. If the form asks for a setup token, read it from Portainer's log on the NAS
-   (`docker logs portainer`) and paste it in.
-3. Create the admin user. Keep the username and password: you type them once
+2. **Do this within 5 minutes of Portainer starting.** After that it refuses
+   to create the admin user, for safety; restart the container
+   (`docker restart portainer`) and open it again.
+3. Portainer asks for a one-time **setup token** on its first start. It
+   prints it in its own log; read it on the NAS (or the Mac) with
+   `docker logs portainer 2>&1 | grep setup_token=` and paste the value after
+   `setup_token=` into the form.
+4. Create the admin user. Keep the username and password: you type them once
    into the console's **Connect to Portainer** dialog. Or make an access token
    for the console instead (*My account* → *Access tokens*; see
    [Portainer's access-token docs](https://docs.portainer.io/api/access)).
-4. Create the `console` stack from its git repository with its three start-up
+5. Create the `console` stack from its git repository with its three start-up
    values: *Stacks* → *Add stack* → *Repository*, then under *Environment
    variables* add `HOMELAB_ROOT`, `CONSOLE_HOST_PORT` (the lab uses `9321`)
    and `CONSOLE_CONTAINER_PORT` (the lab uses `4321`), or choose *Load
