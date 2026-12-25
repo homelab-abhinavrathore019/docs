@@ -88,7 +88,8 @@ More: [console stack](/docs/stacks/console/).
 3. Connect Portainer again in the *Connect to Portainer* dialog. The restored
    key belonged to the old Portainer, and the new one refuses it.
 
-**Starting fresh:** there is nothing to restore. You enter only the values that
+**Starting fresh:** there is nothing to restore. Any value a stack already holds
+in Portainer is taken in on the first lab read; you enter only the values that
 are yours alone, and the console fills in the rest:
 
 - **Required** values have no default, so you type them: your data folder

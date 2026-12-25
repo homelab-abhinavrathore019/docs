@@ -664,15 +664,19 @@ links to it, as on any other stack. Type the values, then choose **Save**.
 **Values Portainer already holds are taken in.** Each time the console reads
 the lab (when it starts, after **Connect**, on a refresh), every value a
 stack holds in Portainer and the console does not is stored in the console,
-so a fresh console fills from a lab that is already running. History gets
-one entry per stack, *Taken from Portainer: KEY, …*, naming the keys, never
-a value; then same keys are linked as after a save.
+so a fresh console fills from a lab that is already running. The console's
+own stack is included. History gets one entry per stack, *Taken from
+Portainer: KEY, …*, naming the keys; secret values are masked, as in every
+History entry, and you can revert it like any change. Then same keys are
+linked as after a save.
 
 - A value the console already holds is never replaced. Where the two differ,
   the difference shows as drift, with a sync you choose the direction of.
-- A value you saved blank, removed in the console, that a pick fills, or that
-  the console sets itself is never taken. Clearing a field without saving
-  stores nothing, so it does not count: try values freely before **Save**.
+- Never taken: a value Portainer holds blank, a value you saved blank, a
+  value you removed and saved that no **Redeploy** has removed from
+  Portainer yet, a value a pick fills, or one the console sets itself.
+  Clearing a field without saving stores nothing, so it does not count: try
+  values freely before **Save**.
 
 ### Import from a backup
 

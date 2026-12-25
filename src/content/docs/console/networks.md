@@ -42,13 +42,21 @@ of making one Compose would refuse later:
 ## Leftovers
 
 Below the lab's networks, every other network Docker has (bar Docker's own
-`bridge`, `host` and `none`). One is the lab's when no Compose project made it,
-a lab stack's project made it, or the console made it; any other belongs to
-something else and is listed only.
+`bridge`, `host` and `none`) that no lab key names. While the console stores
+nothing for a key, the key names the network its compose files default to,
+so a fresh console's `automation-net` is the key's row, not a leftover.
 
-An empty lab leftover has **Remove**, which asks first. The console refuses to
-remove a network a lab key names, one with containers on it (stopped ones
-count), and one another project made.
+A leftover is the lab's when no Compose project made it, the console made it,
+or a lab stack's project made it; every stack Portainer runs on the lab's
+environment counts, the console's own included, stored values or not. The
+lab's leftovers come first. Each row says under its name who made it and,
+when it stays, why ("A container is on it…"). An empty lab leftover has
+**Remove**, alone at the right end of its row, which asks first.
+
+Networks other projects made sit below, in one group, **Other projects (N)**,
+closed until you open it. They are facts only: the console never removes
+them, nor a network a lab key names, nor one with containers on it (stopped
+ones count).
 
 Create and Remove are for admins.
 

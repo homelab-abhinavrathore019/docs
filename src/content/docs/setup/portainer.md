@@ -182,6 +182,7 @@ The old `bootstrap` stack's move is kept as a record in
 ## Good to know
 
 - The console's store is the source of truth for every stack's settings;
-  Portainer holds a copy, which the console pushes again after a rebuild. Keep
+  Portainer holds a copy, which the console pushes again after a rebuild; a
+  value only Portainer holds is taken into the store on the next lab read. Keep
   the console's backup current. Portainer's own folder under `HOMELAB_ROOT`
   holds only its users, keys and that copy.
