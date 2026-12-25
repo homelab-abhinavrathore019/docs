@@ -467,10 +467,12 @@ shared value can be removed; its link goes with it.
   removed, not as values Portainer holds alone, and the History entry lists
   them. If that redeploy fails, the next one sends the removal again. Any
   redeploy that lands settles the removal, even when Portainer never held the value,
-  so one of the same name added later is asked about, not dropped. A removal
-  older than the last 500 History entries (across all stacks, not per stack)
-  is no longer sent: the value then shows as held by Portainer only, and is
-  kept.
+  so one of the same name added later is asked about, not dropped. A saved
+  removal is sent however old it is.
+- **After Save, until that redeploy,** the removed value stays on the page as
+  a faded, read-only row, its name struck through, with a small hourglass
+  icon: *Removed · not deployed yet*. It goes once a redeploy has sent the
+  removal, and it is never taken back from Portainer meanwhile.
 - When the compose file still uses a removed value, a warning names it: once
   applied it reads as empty, and a required one fails the deploy.
 
