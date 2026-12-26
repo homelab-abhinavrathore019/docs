@@ -453,6 +453,9 @@ Each homepage's badge says what Portainer holds for it now:
   Before any deploy is confirmed, they get their page in the console instead.
 - **Deploy did not finish**: a deploy said to be under way for longer than any
   deploy takes, usually because the console restarted partway. Redeploy.
+- **not deployed yet** (amber, beside the badge): the homepage still runs
+  another gethomepage version than the one saved on Updates. **Redeploy N
+  homepages** on Updates sends it the saved one.
 
 ### When homepages cannot be deployed
 
