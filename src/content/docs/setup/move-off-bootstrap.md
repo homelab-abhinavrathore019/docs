@@ -173,8 +173,7 @@ OpenClaw's helper port from automation's values. Saving redeploys the console
 in Portainer's stack editor if you want them gone.
 
 **Check:** the console's stack page lists its start-up values and every other
-value it reads (where Portainer is, the first homepage port, `PUID` and
-`PGID`, the networks), none with a default: any not saved yet shows
+value it reads (where Portainer is, `PUID` and `PGID`, the networks), none with a default: any not saved yet shows
 *Missing* and is filled there. The homepages' container port has a default
 and is not Missing. And
 **Save** from `http://192.168.1.20:<CONSOLE_HOST_PORT>` works.

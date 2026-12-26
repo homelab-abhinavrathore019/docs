@@ -48,8 +48,10 @@ that works, in the console's store, never shown again, and included in the
 encrypted backup; otherwise Connect fails with the reason and keeps nothing.
 Once saved, and once the network names are saved, the console makes each of
 the lab's networks that is missing (`homelab-net`, and `automation-net` as an
-internal one) and joins its own container to both, with one toast per network.
-A failure is a red toast that stays, with the reason; see
+internal one) and joins its own container to both. A **Steps** side panel
+lists Connect's three checks first, then each make and join, ticked or crossed
+with its reason. One short toast ends it, red and staying when a step failed;
+see
 [the console's own networks](/docs/console/networks/#the-consoles-own-networks).
 
 The Portainer row in Settings, **Connect** on Networks, and **Connect** on the

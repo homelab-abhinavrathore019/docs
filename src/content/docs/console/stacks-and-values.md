@@ -640,9 +640,10 @@ for a stack Portainer does not have yet. When the branch cannot be read, it
 reads the copy Portainer keeps instead and says that copy may be older than
 the branch. A stack Portainer runs without a Git repository has no branch, so
 Portainer's copy is its compose file and carries no such warning. Every `${…}`
-the file uses that the console holds no value for shows as an empty field
-in the *Other* section, among the stack's other values: marked *Missing*, or
-showing its default when the file gives one. A
+the file uses that the console holds no value for shows as a field
+in the *Other* section, among the stack's other values: marked *Missing*, or,
+when the file gives a default, filled with it and a small *default* tag; the
+default is stored only once you change it. A
 value supplied by a credential pick is not shown, since **Redeploy** fills it
 in. A name the console cannot hold (lower case,
 picked, or a password with its own action) is listed below the
@@ -655,7 +656,8 @@ sections with the reason and has no field.
 - `${VAR:-x}` is optional: the stack deploys with `x` when nothing is saved.
   The lab uses it only for container ports (`x` is the image's port) and hosts
   (`x` is the container's name). Never saved, such a value is not *Missing*
-  and its empty field shows the default; a saved value wins.
+  and its field shows the default filled, with a small *default* tag; it is
+  stored only once changed, and a saved value wins.
 - `$$` is a literal dollar, and a variable in a comment is not read.
 - What you fill in goes on **Save**, filed in the section the field is in; a
   field left empty stores nothing. Its **⋯** menu's **Move to** puts it in
