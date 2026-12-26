@@ -319,7 +319,7 @@ saying why, while that homepage's container is not running, and while the
 lab's address is missing. In the edit panel, the ⓘ beside **Open** then says
 *No lab address yet* and offers **Settings**, which takes you to
 [*Settings → General*](/docs/console/#general-settings), at the lab address.
-Beside the heading, **Add homepage** and **Defaults** each open a side panel with its own address (`#homepages/create`,
+Beside the heading, **Defaults** and **Add** each open a side panel with its own address (`#homepages/create`,
 `#homepages/defaults`). Closing one with changes not saved
 asks first; while it saves it stays open, and once saved it closes and the
 screen says what changed.
@@ -396,8 +396,8 @@ need it.
   order. The search box (*Search apps*) works as on *Apps*. Nothing is
   saved until **Save homepage**, and closing with ticks or moves unsaved
   asks first.
-- **Look**: two pills pick what shows. **Theme** holds the palette and light
-  or dark; **Background** holds the background image. Empty fields use the
+- **Look**: the palette and light or dark side by side, then the background
+  image, all on one page. Empty fields use the
   shared defaults. The background is an `https://` image address, or a
   picture uploaded to the console:
   - **Uploaded pictures**, under the field, shows each one with a preview.
@@ -482,8 +482,11 @@ screen, then deploy again.
 
 Every homepage container runs the same gethomepage version. The console holds
 it, and a new console starts with none: no homepage is deployed until you set
-one. Its home is **Homepages → Defaults**: the **gethomepage version** box
-shows the saved version, and **Save defaults** stores a new one. While none is
+one. Its home is the **Version** tab of **Homepages → Defaults**: the
+**gethomepage** box shows the saved version, and **Save defaults** stores a
+new one. Under it, one line says how it stands against gethomepage's newest
+release: *v2.7.0 available · Use it* (**Use it** fills the box; you still
+save), *Up to date*, or *Not checked* (hover for why). While none is
 set, Homepages shows a banner, *Pick a gethomepage version to deploy
 homepages*, with **Set version**, which opens Defaults on that box. You can
 still create and edit homepages meanwhile; each shows *Not deployed*.
@@ -492,8 +495,9 @@ Saving a new version only stores it, like any Save: nothing is sent, and each
 homepage still running the old version shows *Not deployed yet* in the
 homepages list.
 
-To send it, press **Redeploy N homepages** by **Defaults** (N is how many are
-behind; the button is held, saying why, while none is or no version is set).
+To send it, press **Redeploy** by **Defaults** (it redeploys each homepage
+behind; it is held, saying why, while none is or no version is set, and hidden
+while there are no homepages).
 The rollout side panel opens on a plan listing each of those homepages,
 nothing sent yet. **Start** redeploys them one at a time on the saved version,
 each online before the next, and a toast says how the run ended. If the console cannot deploy
@@ -526,12 +530,13 @@ You can merge homepages by having several groups pick one.
 
 ### Shared defaults
 
-**Defaults** opens *Shared defaults*: what every homepage falls back on, in
-two tabs. **Look** holds the default palette, mode and background (the same
-**Theme** and **Background** pills as a homepage's Look), for any homepage
-whose own look leaves them empty. **Raw config** holds the
+**Defaults** opens *Shared defaults*: what every homepage starts from, in
+three tabs. **Version** holds the
+[gethomepage version](#the-gethomepage-version). **Look** holds the default
+palette, mode and background (laid out as a homepage's Look), for any
+homepage whose own look leaves them empty. **Raw config** holds the
 [raw config every homepage gets](#raw-config-in-defaults). **Save defaults**
-keeps both, from either tab, and writes every homepage again.
+keeps all three, from any tab, and writes every homepage again; each tab keeps its edits while you switch.
 
 The lab's address is not per homepage: every homepage sits behind the one
 homepage address. It is in
