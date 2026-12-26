@@ -30,7 +30,8 @@ through Portainer and joins its own container to each, under its
 `HOMELAB_NETWORK`), where the console reaches each homepage and each app by
 name, and the automation link, `automation-net` (named by
 `AUTOMATION_NETWORK`), an internal network only the console and `automation`'s
-OpenClaw join. Deploy the other stacks after that. Portainer joins neither: the
+OpenClaw join. Only the shared one is required; the automation link is
+optional, needed only with the automation stack. Deploy the other stacks after that. Portainer joins neither: the
 console reaches it at its published port (below), and Caddy, on the host
 network, reaches the console at `CONSOLE_HOST_PORT`.
 
@@ -71,8 +72,8 @@ The rest are required too, filled on the console stack's own page:
 | `HOMEPAGE_FIRST_HOST_PORT` | The first port a new homepage publishes on; each next one takes the lowest free port from there up. For example `HOMEPAGE_FIRST_HOST_PORT` `64100`. |
 | `HOMEPAGE_CONTAINER_PORT` | The port gethomepage listens on inside each homepage's container, for example `HOMEPAGE_CONTAINER_PORT` `3000`. |
 | `PUID`, `PGID` | The user and group every homepage runs as, for example `1000`. |
-| `HOMELAB_NETWORK` | The lab's shared network's name, for example `homelab-net`; a shared value every stack holds. Saving it (here or in **Settings → Lab networks**) makes the network if it is missing and joins the console to it; no redeploy. |
-| `AUTOMATION_NETWORK` | The automation link's name, for example `automation-net`; a shared value `automation` holds too. Saving it makes the network (internal) if it is missing and joins the console to it; no redeploy. |
+| `HOMELAB_NETWORK` | Required. The lab's shared network's name, for example `homelab-net`; a shared value every stack holds. Saving it (here or in **Settings → Lab networks**) makes the network if it is missing and joins the console to it; no redeploy. |
+| `AUTOMATION_NETWORK` | Optional: needed only with the automation stack. The automation link's name, for example `automation-net`; a shared value `automation` holds too. Saving it makes the network (internal) if it is missing and joins the console to it; no redeploy. Left blank, nothing is made or joined for it. |
 | `DOCS_URL` | Where these docs are published; the console's Docs row and help links go there. |
 
 Nothing else goes on this stack. The console keeps its proxy secret in its own

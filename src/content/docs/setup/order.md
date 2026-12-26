@@ -55,8 +55,9 @@ thing you type into Portainer.
    them empty, and you fill them on its own stack page once you are signed in
    (its redeploy is refused, naming them, until then). It starts on its own
    stack's network; saving the network names (step 5 below) makes the lab's
-   networks, `homelab-net` and `automation-net`, and joins the console to
-   them, with no redeploy.
+   networks, `homelab-net` (required) and, for the automation stack,
+   `automation-net` (optional), and joins the console to each, with no
+   redeploy.
 2. **Claim the console.** Open `http://<your-nas>:<CONSOLE_HOST_PORT>` from your home network
    within **30 minutes** of the stack starting. Sign in with the default key
    `admin` / `admin`, choose your username and email, pair your authenticator
@@ -82,12 +83,14 @@ thing you type into Portainer.
    compose file from GitHub. When it is saved Stacks opens. See
    [Git credentials](/docs/console/credentials/).
 5. **Name the lab networks.** In *Settings* → *Lab networks* (or on the
-   console stack's own page), save `HOMELAB_NETWORK` (`homelab-net`) and
-   `AUTOMATION_NETWORK` (`automation-net`). The console makes each one that is
-   missing and joins its own container to both, with one toast per network; a
-   failure is a red toast that stays, with the reason. No redeploy is needed,
-   and the console joins again by itself after every restart. When both are
-   saved the banner goes. See
+   console stack's own page), save `HOMELAB_NETWORK` (`homelab-net`), the
+   shared network and the only one required. `AUTOMATION_NETWORK`
+   (`automation-net`) is optional: save it when you will run the automation
+   stack, or leave it blank, and nothing is made or joined for it. The console
+   makes each named network that is missing and joins its own container to it,
+   with one toast per network; a failure is a red toast that stays, with the
+   reason. No redeploy is needed, and the console joins again by itself after
+   every restart. When `HOMELAB_NETWORK` is saved the banner goes. See
    [the console's own networks](/docs/console/networks/#the-consoles-own-networks).
 6. **Optional: name the console and pick the branch.** In *Settings* →
    *General*, the **Console name** is what the sidebar, the browser tab and the

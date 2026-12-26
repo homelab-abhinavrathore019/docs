@@ -67,11 +67,15 @@ Create and Remove are for admins.
 The console's compose names no lab network: its stack starts on its own
 default network. You name each lab network in **Settings → Lab networks** or
 on the console stack's own page: today `HOMELAB_NETWORK` (for example
-`homelab-net`) and `AUTOMATION_NETWORK` (for example `automation-net`). Until
-every lab network is named, *Lab networks* is on the amber *Finish the required
-settings.* banner.
+`homelab-net`) and `AUTOMATION_NETWORK` (for example `automation-net`). Only
+the shared network, `HOMELAB_NETWORK`, is required: until it is named, *Lab
+networks* is on the amber *Finish the required settings.* banner, and in the
+panel its box is marked required, takes the cursor while blank, and Save waits
+for it. `AUTOMATION_NETWORK` and any other lab network are optional, needed
+only with the stack that uses them (automation, here): left blank, nothing is
+made or joined for them and nothing turns red.
 
-Saving them needs no redeploy. Through Portainer, the console then:
+Saving them needs no redeploy. For each named network, through Portainer, the console then:
 
 1. makes each network that is missing (`automation-net` internal). A network
    that already exists is used as it is;
