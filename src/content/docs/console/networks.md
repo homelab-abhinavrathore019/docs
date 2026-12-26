@@ -22,7 +22,8 @@ One row per network key:
 - the network's name, from the stacks' values;
 - whether it is **internal** (no route out through it);
 - its state: *exists*, *missing*, *no name* (no stack holds a value for the
-  key), or *differs* — the stacks hold different names for the key, or Docker
+  key; for a network the console joins, **Set it in Settings** opens
+  Settings → Lab networks), or *differs* — the stacks hold different names for the key, or Docker
   has it with another internal setting than the stack that makes it asks for;
 - the stack that makes it and the stacks that join it;
 - the containers on it, running and stopped. A stopped container still holds
@@ -115,16 +116,18 @@ set again.
 
 ## Rename
 
-A network Docker has, named by a shared value, has **Rename**. Type the new
-name and press Enter (or **Rename**). The console then:
+A network Docker has has **Rename**, whether one stack holds its key or
+several share it as a shared value. Type the new name and press Enter (or
+**Rename**). The console then:
 
 1. makes the new network, as the stack declaring the key would make it;
-2. changes the shared value to the new name and stores it. Nothing is
-   redeployed: the stacks using it move onto the new network when redeployed,
-   for example with **Redeploy N stacks** in the shared value's panel on
-   **Variables**, which does them one after another, the console last, and
-   shows each stack's progress in the rollout panel;
-3. leaves the old network alone. Once the stacks have moved, it shows under
+2. stores the new name in every stack holding the key (through the shared
+   value, when there is one). Nothing is redeployed;
+3. while a stack holding the key runs another name, the row offers
+   **Redeploy N stacks**. It opens the rollout panel over Networks and shows
+   each stack's progress; a shared value does its stacks one after another,
+   the console last;
+4. leaves the old network alone. Once the stacks have moved, it shows under
    **Leftovers**, empty, and you remove it with **Remove**. Nothing is removed
    for you.
 
@@ -133,11 +136,9 @@ If a stack's redeploy fails, the rollout stops there, as it does on
 panel offers retry. If Docker will not make the new network,
 nothing is changed and a toast gives Docker's own words.
 
-Rename is held, with the reason, on a key no shared value holds (a key only
-one stack has): change it on that stack's page. It is held too on a row that
-differs from what its stack declares, whose stacks hold different names, or
-that has no name. Rename is for admins, as
-every change to a shared value is.
+Rename is held, with the reason, on a row that differs from what its stack
+declares, whose stacks hold different names, or that has no name. Rename is
+for admins.
 
 The server checks too: a change to a shared network value naming a network
 Docker does not have is refused unless the change asks the console to make
