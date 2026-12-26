@@ -22,13 +22,17 @@ back in if the proxy or sign-in services are down.
 
 ## Before you deploy
 
-Nothing: this stack makes the lab's networks itself when it is first deployed.
-It creates the shared network `homelab-net` (named by `HOMELAB_NETWORK`), where
-the console reaches each homepage and each app by name, and the automation
-link, `automation-net` (named by `AUTOMATION_NETWORK`), an internal network
-only the console and `automation`'s OpenClaw join; deploy the other stacks
-after it. Portainer joins neither: the console reaches it at its published
-port (below).
+Nothing. The console's compose names no lab network: it starts on its own
+stack's default network. Once you save the two network names in **Settings →
+Lab networks** (or on its own stack page), the console makes each missing one
+through Portainer and joins its own container to both, under its
+`CONSOLE_HOST` name. They are the shared network `homelab-net` (named by
+`HOMELAB_NETWORK`), where the console reaches each homepage and each app by
+name, and the automation link, `automation-net` (named by
+`AUTOMATION_NETWORK`), an internal network only the console and `automation`'s
+OpenClaw join. Deploy the other stacks after that. Portainer joins neither: the
+console reaches it at its published port (below), and Caddy, on the host
+network, reaches the console at `CONSOLE_HOST_PORT`.
 
 Create the stack with its **two start-up values** (`HOMELAB_ROOT`,
 `CONSOLE_HOST_PORT`), typed in or
@@ -70,8 +74,8 @@ console's `.env.example` lists the lab's values:
 | `HOMEPAGE_FIRST_HOST_PORT` | The first port a new homepage publishes on; each next one takes the lowest free port from there up. For example `HOMEPAGE_FIRST_HOST_PORT` `64100`. |
 | `HOMEPAGE_CONTAINER_PORT` | The port gethomepage listens on inside each homepage's container, for example `HOMEPAGE_CONTAINER_PORT` `3000`. |
 | `PUID`, `PGID` | The user and group every homepage runs as, for example `1000`. |
-| `HOMELAB_NETWORK` | The lab's shared network's name, for example `homelab-net`; a shared value every stack holds. |
-| `AUTOMATION_NETWORK` | The automation link's name, for example `automation-net`; a shared value `automation` holds too. |
+| `HOMELAB_NETWORK` | The lab's shared network's name, for example `homelab-net`; a shared value every stack holds. Saving it (here or in **Settings → Lab networks**) makes the network if it is missing and joins the console to it; no redeploy. |
+| `AUTOMATION_NETWORK` | The automation link's name, for example `automation-net`; a shared value `automation` holds too. Saving it makes the network (internal) if it is missing and joins the console to it; no redeploy. |
 | `DOCS_URL` | Where these docs are published; the console's Docs row and help links go there. |
 
 Nothing else goes on this stack. The console keeps its proxy secret in its own
@@ -85,7 +89,7 @@ In Portainer, add a stack from a git repository:
 
 1. **Repository:** `https://github.com/<your-org>/console`, branch `<deploy-branch>`.
 2. **Compose path:** `docker-compose.yml`.
-3. **Environment variables:** the three above (or *Load variables from .env
+3. **Environment variables:** the two start-up values above (or *Load variables from .env
    file* with `.env.example`).
 4. Turn on automatic updates if you want pushes to redeploy it.
 5. Deploy.

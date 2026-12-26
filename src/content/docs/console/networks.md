@@ -7,8 +7,9 @@ sidebar:
 
 The lab's stacks reach each other over Docker networks named by lab keys, the
 keys ending `_NETWORK` (`HOMELAB_NETWORK`, `AUTOMATION_NETWORK`). The console
-stack makes them when it is first deployed, and the console makes the shared
-one again before any deploy should it be missing. **Networks**, in the
+makes them once their names are saved (see
+[The console's own networks](#the-consoles-own-networks)), and makes any
+missing one again before any other stack's deploy. **Networks**, in the
 sidebar, shows them as Docker has them now. Which services join a network
 stays in each stack's compose file in git.
 
@@ -42,10 +43,10 @@ of making one Compose would refuse later:
 ## Leftovers
 
 Below the lab's networks, every other network Docker has (bar Docker's own
-`bridge`, `host` and `none`) that no lab key names. While no stack stores a
-value for a key, the key names the network the console stack itself was given
-for it (no compose file has a default), so a fresh console's `automation-net`
-is the key's row, not a leftover.
+`bridge`, `host` and `none`) that no lab key names. The console's own stack
+network (its Compose project's default) is one of these; it makes no lab
+network itself, so a fresh console with no network names saved has no
+`homelab-net` or `automation-net` yet.
 
 A leftover is the lab's when no Compose project made it, the console made it,
 or a lab stack's project made it; every stack Portainer runs on the lab's
@@ -60,6 +61,33 @@ them, nor a network a lab key names, nor one with containers on it (stopped
 ones count).
 
 Create and Remove are for admins.
+
+## The console's own networks
+
+The console's compose names no lab network: its stack starts on its own
+default network. You save the two names, `HOMELAB_NETWORK` (for example
+`homelab-net`) and `AUTOMATION_NETWORK` (for example `automation-net`), in
+**Settings → Lab networks** or on the console stack's own page. Until both are
+saved, *Lab networks* is on the amber *Finish the required settings.* banner.
+
+Saving them needs no redeploy. Through Portainer, the console then:
+
+1. makes each network that is missing (`automation-net` internal). A network
+   that already exists is used as it is;
+2. joins its own container to both, under its `CONSOLE_HOST` name, so
+   homepages and other stacks reach it by that name.
+
+Each network gets its own toast. A failure is a red toast that stays until you
+close it, with the reason, and the **Lab networks** row in Settings shows it
+too. **Connect to Portainer** does the same make-and-join once it connects.
+
+Every time the console starts, after a redeploy for example, it joins both
+again; until that works it tries again on each lab read. You never join it by
+hand.
+
+Removing the console stack leaves both networks in place. To clear them, for
+example after a sandbox, run `docker network rm homelab-net automation-net`
+once no container is on them.
 
 ## Picking a network for a stack
 

@@ -8,8 +8,9 @@ sidebar:
 :::caution[A record, not a current guide]
 This page records how the lab moved off `bootstrap`, as it was done then.
 Moving an existing lab is out of scope for the current install. Today
-Portainer joins no lab network: it publishes only its port, the console stack
-makes `homelab-net`, and the console reaches Portainer at
+Portainer joins no lab network: it publishes only its port, the console makes
+`homelab-net` (and joins it) once its name is saved, and the console reaches
+Portainer at
 `host.docker.internal:<PORTAINER_HOST_PORT>` with its key. The network steps
 below (making `homelab-net` by hand, connecting Portainer to it, starting
 Portainer with `--network homelab-net`) are no longer needed; a new lab

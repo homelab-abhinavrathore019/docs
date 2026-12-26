@@ -46,8 +46,11 @@ checks it can read the lab: it asks Portainer for its Docker environment and
 lists that environment's containers once. The key is kept only when all of
 that works, in the console's store, never shown again, and included in the
 encrypted backup; otherwise Connect fails with the reason and keeps nothing.
-Once saved, the console makes the lab's network, `homelab-net`, if it is
-missing; if it cannot, a toast says why.
+Once saved, and once the network names are saved, the console makes each of
+the lab's networks that is missing (`homelab-net`, and `automation-net` as an
+internal one) and joins its own container to both, with one toast per network.
+A failure is a red toast that stays, with the reason; see
+[the console's own networks](/docs/console/networks/#the-consoles-own-networks).
 
 The Portainer row in Settings, **Connect** on Networks, and **Connect** on the
 *Portainer unreachable* banner (the only banner that still has one) open the

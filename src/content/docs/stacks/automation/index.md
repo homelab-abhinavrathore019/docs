@@ -35,8 +35,10 @@ to deploy and names it. Before changing OpenClaw's, read
 ## Depends on and deploy order
 
 - **console**: OpenClaw joins the automation link (`automation-net`, named by
-  `AUTOMATION_NETWORK`), an internal network the console stack creates and only
-  the console and OpenClaw join; the console uses it for the ChatGPT sign-in card.
+  `AUTOMATION_NETWORK`), an internal network only the console and OpenClaw
+  join; the console uses it for the ChatGPT sign-in card. The console makes it
+  once `AUTOMATION_NETWORK` is saved on its page, so deploy automation after
+  the console.
 - **networking** and **auth**: the web pages are reached through Caddy, behind an
   Authentik sign-in.
 - **downloaders**: OpenClaw joins the lab's shared network (homelab-net) so the

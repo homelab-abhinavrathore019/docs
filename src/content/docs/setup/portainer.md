@@ -29,9 +29,9 @@ network, with:
 
 There is no network to make first. Portainer joins no lab network: the
 console reaches it only through the port it publishes, at
-`host.docker.internal:<PORTAINER_HOST_PORT>`, with its key. The lab's shared
-network, `homelab-net`, is made by the console stack when it is first
-deployed.
+`host.docker.internal:<PORTAINER_HOST_PORT>`, with its key. The lab's
+networks, `homelab-net` and `automation-net`, are made by the console, through
+Portainer, once you save their names in it.
 
 `<PORTAINER_VERSION>` is the image tag, the Portainer version you run (the
 lab runs `2.45.6`). You upgrade Portainer the same way: remove the container
@@ -106,8 +106,9 @@ Then create the console stack as below with `HOMELAB_ROOT=$HOME/homelab-sandbox`
 `501`, so folders the lab's helpers `chown` may need their owner changed for a
 local test. Docker Desktop has `host.docker.internal` built in, so the console
 reaches this Portainer the same way it does on the NAS. To remove the sandbox:
-`docker rm -f portainer`, remove the console stack (which takes `homelab-net`
-and `automation-net` with it), and delete the folder.
+`docker rm -f portainer`, remove the console stack, then remove the lab's
+networks, which removing the stack leaves in place:
+`docker network rm homelab-net automation-net`. Then delete the folder.
 
 The console's own integration tests make their own sandbox
 (`site/test/sandbox/portainer.sh up`, with a git server for its stacks); that
@@ -156,8 +157,9 @@ Portainer has its own login.
    [deploy order](/docs/setup/order/#2-console-once-in-portainer) and the
    [console container](/docs/stacks/console/console/).
 
-That is the last thing you do in Portainer's own screens. The console stack's
-deploy makes `homelab-net` and `automation-net`.
+That is the last thing you do in Portainer's own screens. The console starts
+on its own stack's network; it makes `homelab-net` and `automation-net` and
+joins them once you save their names in **Settings → Lab networks**.
 
 ## Connect the console
 

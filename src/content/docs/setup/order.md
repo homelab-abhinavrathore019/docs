@@ -55,8 +55,10 @@ thing you type into Portainer.
    port and host have defaults (`4321`, `console`). Deploy it.
    The console stack's other values have no default: the console starts with
    them empty, and you fill them on its own stack page once you are signed in
-   (its redeploy is refused, naming them, until then). That redeploy makes the
-   lab's networks, `homelab-net` and `automation-net`.
+   (its redeploy is refused, naming them, until then). It starts on its own
+   stack's network; saving the network names (step 5 below) makes the lab's
+   networks, `homelab-net` and `automation-net`, and joins the console to
+   them, with no redeploy.
 2. **Claim the console.** Open `http://<your-nas>:<CONSOLE_HOST_PORT>` from your home network
    within **30 minutes** of the stack starting. Sign in with the default key
    `admin` / `admin`, choose your username and email, pair your authenticator
@@ -64,8 +66,9 @@ thing you type into Portainer.
    default key stops working. See
    [first launch and sign-in](/docs/console/first-launch-and-sign-in/).
 3. **Connect Portainer.** One amber banner says *Finish the required
-   settings.* (*Still needed: Portainer · Git credentials*); Stacks and the
-   other lab screens are held until both are done. Its **Open Settings** opens
+   settings.* (*Still needed: Portainer · Git credentials · Lab networks*);
+   Stacks and the other lab screens are held until Portainer and Git
+   credentials are done. Its **Open Settings** opens
    Settings at the first red row: the **Portainer** row opens the *Connect to
    Portainer* dialog. Type its address, `host.docker.internal:<port>` with the
    port you published Portainer on (it is filled in only when a port is
@@ -78,9 +81,17 @@ thing you type into Portainer.
 4. **Add Git credentials.** In *Settings* → *Git credentials*, add a set (a
    GitHub token that can read your stack repositories). It is required
    whatever the repositories' visibility: the console reads each stack's
-   compose file from GitHub. When it is saved the banner goes and Stacks
-   opens. See [Git credentials](/docs/console/credentials/).
-5. **Optional: name the console and pick the branch.** In *Settings* →
+   compose file from GitHub. When it is saved Stacks opens. See
+   [Git credentials](/docs/console/credentials/).
+5. **Name the lab networks.** In *Settings* → *Lab networks* (or on the
+   console stack's own page), save `HOMELAB_NETWORK` (`homelab-net`) and
+   `AUTOMATION_NETWORK` (`automation-net`). The console makes each one that is
+   missing and joins its own container to both, with one toast per network; a
+   failure is a red toast that stays, with the reason. No redeploy is needed,
+   and the console joins again by itself after every restart. When both are
+   saved the banner goes. See
+   [the console's own networks](/docs/console/networks/#the-consoles-own-networks).
+6. **Optional: name the console and pick the branch.** In *Settings* →
    *General*, the **Console name** is what the sidebar, the browser tab and the
    sign-in screens show. The **Default deploy branch** is the branch *Create a
    stack* fills in. See [general settings](/docs/console/#general-settings).
