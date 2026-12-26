@@ -30,7 +30,7 @@ tap it (it stays open until you tap away or press Escape).
   before you save. **Save** never stops on it: you can save part of a stack's
   values and finish later. Apply, Redeploy, Pull & redeploy, creating a stack,
   Deploy missing, a shared value's **Redeploy N stacks**, a rollout's
-  **Retry**, a History **Revert** of a stack Portainer runs, a database
+  **Retry**, a database
   password's **Generate new** and the admin password's **Change password**
   (for every running stack it reaches, before Postgres changes) stop, naming
   it, until it is saved; one that sends several stacks checks them all first
@@ -392,8 +392,8 @@ new console answers, the page reloads, the panel opens again on the same
 rollout, and the row turns online only once the console's container is
 healthy, then a toast says the redeploy finished. If it has not answered after
 5 minutes, a dialog says so, with the same way back in.
-**Revert** on its *History* tab, for an apply or one value, lists the values
-going back, warns the same way and waits the same way. When a
+**Revert** on its *History* tab, for an apply or one value, only stores the
+values, as **Save** does; its next **Redeploy** sends them. When a
 shared value the console uses is sent out, the console is updated last, after
 every other stack, and the page then waits for it the same way. The *Activity*
 entry for a change that restarts the console may be missing, because the
@@ -590,8 +590,8 @@ records it as *still deploying* rather than applied. Every apply is recorded
 in the stack's *History*, including one that could not reach Portainer at all.
 
 Every other way the console writes a stack's values goes the same way: a
-revert from *History*, a changed shared value sent to its stacks, and **Generate
-new** on a database service password. A stack deployed from Git is redeployed
+changed shared value sent to its stacks, and **Generate new** on a database
+service password. A revert from *History* only stores, as **Save** does. A stack deployed from Git is redeployed
 from its branch, ships what has landed there, and stays deployed from Git; any
 other stack is updated in place.
 

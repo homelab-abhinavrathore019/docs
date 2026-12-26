@@ -43,9 +43,9 @@ cannot be reverted: start, stop or remove the container again from its stack's
 page instead.
 
 Every write of a stack's values keeps a stack deployed from Git on Git: an
-apply, a changed shared value sent to its stacks, a new service password, and
-a **Revert** all redeploy it from its own branch, which ships what has landed
-there. A revert is still recorded as *reverted*; the others as *redeployed*.
+apply, a changed shared value sent to its stacks and a new service password
+all redeploy it from its own branch, which ships what has landed there, and
+are recorded as *redeployed*.
 A stack not deployed from Git is updated in place and recorded as *applied*.
 
 A value removed in the console shows in the *stored* entry with its old value
@@ -68,7 +68,11 @@ accept.
 
 - **Revert** puts back the whole of one apply.
 - **Revert `<VARIABLE>`** puts back a single value.
-- A toast says what was reverted. A refused revert is a red toast with the
+- A revert only stores, as **Save** does: nothing goes to Portainer, and the
+  stack shows *not deployed yet*. Press **Redeploy** to send it; its side panel
+  offers any stack sharing a reverted value, each with its status.
+- A toast says what was reverted and that it is saved, not deployed yet. A
+  refused revert is a red toast with the
   reason, which stays until you close it.
 - A secret's old value was never stored, so it cannot be put back for you. The
   entry says so, and you enter it again by hand.
