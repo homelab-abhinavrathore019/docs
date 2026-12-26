@@ -698,7 +698,12 @@ only once it is saved.
 **Moving a value to another section, or to another place in its own.** Drag
 a value by its grip (⋮⋮, before its name) to any place in any section card,
 or use **Move to** in its **⋯** menu, which puts it at the end of the section
-you pick. While you drag, the key and its value travel as one card. Their
+you pick. **Move to** always ends with **New group…**, even when there is no
+other section yet: type a name and press Enter (or **Move**), and the value
+moves into a new section of that name, held until **Save** like any move. A
+blank name, one over 60 characters or one a section already has is refused
+with the reason; a new section left with no values goes away like any other.
+While you drag, the key and its value travel as one card. Their
 old place stays open as a dashed slot in the move's colour, and the card and
 the slot where it will land show the same colour from the moment you pick it
 up. Within the same section, the
