@@ -29,9 +29,12 @@ tap it (it stays open until you tap away or press Escape).
   default that the console has not saved. The mark follows what you type,
   before you save. **Save** never stops on it: you can save part of a stack's
   values and finish later. Apply, Redeploy, Pull & redeploy, creating a stack,
-  Deploy missing, a shared value's **Redeploy N stacks** and a rollout's
-  **Retry** stop, naming it, until it is saved; one that sends several stacks
-  checks them all first and sends none. A value saved blank is empty on
+  Deploy missing, a shared value's **Redeploy N stacks**, a rollout's
+  **Retry**, a History **Revert** of a stack Portainer runs, a database
+  password's **Generate new** and the admin password's **Change password**
+  (for every running stack it reaches, before Postgres changes) stop, naming
+  it, until it is saved; one that sends several stacks checks them all first
+  and sends none. A value saved blank is empty on
   purpose and goes, where the compose file allows it; where it does not, the
   deploy stops naming it.
 - **generated**: no mark of its own. A secret the console makes once, when the
@@ -233,7 +236,9 @@ reload.
   rollout, and it carries on if the console restarts.
   - **Checked first.** Before any stack is sent, every stack it would
     redeploy is checked for its required values. If any misses one, nothing
-    is sent, and a red toast names each stack and the values it misses.
+    is sent: a red toast names each stack and the values it misses, and the
+    rollout panel opens with the same as its first row, *Nothing sent*, in
+    red. Closing the panel clears it.
   - **It halts at the first stack that fails**; the stacks after it wait. The
     failed stack's fields go back to its old value, showing as differing.
     **Retry** checks the stacks still to go the same way, then carries on
