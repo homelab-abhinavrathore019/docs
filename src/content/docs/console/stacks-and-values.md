@@ -17,14 +17,16 @@ A field marks only what is unusual about its value, with small marks beside
 its name. Each mark explains itself: hover it, focus it with the keyboard, or
 tap it (it stays open until you tap away or press Escape).
 
-- **required**, a red **\***: every value the compose file reads. No compose
-  file has a default, so every value comes from the console: folders,
-  addresses, admin emails, outside tokens, and every port, image version, user
-  ID and time zone (each stack's `.env.example` lists the lab's). The asterisk
+- **required**, a red **\***: every value the compose file reads without a
+  default. Only container ports and hosts have a compose default (the image's
+  port, the container's name), so every other value comes from the console:
+  folders, addresses, admin emails, outside tokens, and every published port,
+  image version, user ID and time zone (each stack's `.env.example` lists the
+  lab's). The asterisk
   says why it is required, for example when a service needs a value the stack
   could deploy without.
-- **Missing**, an amber mark: a value the compose file reads that the console
-  has not saved. Apply, Redeploy and Deploy missing stop, naming it, until it
+- **Missing**, an amber mark: a value the compose file reads without a
+  default that the console has not saved. Apply, Redeploy and Deploy missing stop, naming it, until it
   is saved. A value saved blank is empty on purpose and goes, where the
   compose file allows it; where it does not, the deploy stops naming it.
 - **generated**: no mark of its own. A secret the console makes once, when the
@@ -80,7 +82,8 @@ kept in Settings. See
 
 The same marks are in each repository's `.env.example`: `# required` and
 `# generated` on the line above a key, and every other key shows the lab's
-value, to enter in the console (compose has no default).
+value, to enter in the console (compose has no default, except for container
+ports and hosts).
 
 ## Shared values
 
@@ -368,9 +371,9 @@ going back, warns the same way and waits the same way. When a
 shared value the console uses is sent out, the console is updated last, after
 every other stack, and the page then waits for it the same way. The *Activity*
 entry for a change that restarts the console may be missing, because the
-console restarts before it can write it. Its values are the three it was
-created with (`HOMELAB_ROOT`, `CONSOLE_HOST_PORT`, `CONSOLE_CONTAINER_PORT`,
-each required), and nothing else. The addresses the console takes changes
+console restarts before it can write it. Its values are the two it was
+created with (`HOMELAB_ROOT`, `CONSOLE_HOST_PORT`, each required), its
+container port and host (with defaults), and nothing else. The addresses the console takes changes
 at are set in **Settings → Console addresses**.
 
 External and Foundation rows are dimmed, checkbox and **⋯** included, but
@@ -638,17 +641,21 @@ reads the copy Portainer keeps instead and says that copy may be older than
 the branch. A stack Portainer runs without a Git repository has no branch, so
 Portainer's copy is its compose file and carries no such warning. Every `${…}`
 the file uses that the console holds no value for shows as an empty field
-marked *Missing*, in the *Other* section, among the stack's other values. A
+in the *Other* section, among the stack's other values: marked *Missing*, or
+showing its default when the file gives one. A
 value supplied by a credential pick is not shown, since **Redeploy** fills it
 in. A name the console cannot hold (lower case,
 picked, or a password with its own action) is listed below the
 sections with the reason and has no field.
 
 - `${VAR}`, `$VAR`, `${VAR:?…}` and `${VAR?…}` are marked *required* (**\***).
-  The lab's compose files use only `${VAR:?…}` (a value must be set and not
+  The lab's compose files use `${VAR:?…}` (a value must be set and not
   blank) and `${VAR?…}` (a value must be saved, but a blank one is allowed, for
-  a token or sign-in client not made yet). There is no optional kind: no
-  compose file has a default.
+  a token or sign-in client not made yet).
+- `${VAR:-x}` is optional: the stack deploys with `x` when nothing is saved.
+  The lab uses it only for container ports (`x` is the image's port) and hosts
+  (`x` is the container's name). Never saved, such a value is not *Missing*
+  and its empty field shows the default; a saved value wins.
 - `$$` is a literal dollar, and a variable in a comment is not read.
 - What you fill in goes on **Save**, filed in the section the field is in; a
   field left empty stores nothing. Its **⋯** menu's **Move to** puts it in

@@ -64,7 +64,7 @@ very few of them yourself:
 |---|---|
 | Your data, media and download folders, the NAS's tailnet name and LAN address, admin emails | You type them: they are *required*. |
 | Image versions (`*_VERSION`) | *Required*, with no default in compose. Each stack's `.env.example` lists the tag the lab runs; enter those in the console. Portainer's tag is picked when you install it by hand, and the console's Node version is in git (`site/Dockerfile`). |
-| Ports, user IDs, time zone | *Required* too: no compose file has a default. Each stack's `.env.example` lists the lab's; enter those in the console. A missing one stops the deploy and names it. |
+| Ports, user IDs, time zone | *Required* too, except container ports (`*_CONTAINER_PORT`), which default to the image's port. Each stack's `.env.example` lists the lab's; enter those in the console. A missing one stops the deploy and names it. |
 | Database and admin passwords, Authentik's secret key and bootstrap token, the arr apps' API keys and Seerr's API key, qBittorrent's password | The console *generates* them the first time it creates the stack. |
 | The database password, the arr keys, an app's port: any value more than one stack uses | Kept once in the console as a *shared value*, under one name, and used by every stack that needs it. |
 | Single sign-on client IDs and secrets | Created in Authentik once it is up. Optional until then. |

@@ -37,7 +37,7 @@ your browser's address bar. It starts filled in only when a port is already
 saved. **Connect** saves that port as the console stack's
 `PORTAINER_HOST_PORT`, linked to networking's by the same key; Portainer stays
 on the required-settings banner ("Port not saved · connect again") until it is
-saved. No compose file gives it a default.
+saved. It has no compose default.
 
 **Test** asks three things from the console's server and saves nothing: the
 address answers, it is Portainer, and Portainer accepts the login or key. Each

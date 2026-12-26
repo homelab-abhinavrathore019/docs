@@ -25,8 +25,9 @@ started by hand with `docker compose` from the `bootstrap` repository, on its
   no lab network). See [Install Portainer](/docs/setup/portainer/).
 - Tailscale runs in `networking`, deployed by the console, with the same
   identity, so the NAS stays the same machine on your tailnet.
-- The console stack is created with only its start-up values; the rest are
-  filled on its own stack page (no compose file has a default).
+- The console stack is created with only its two start-up values; the rest are
+  filled on its own stack page (only container ports and hosts have a compose
+  default).
 - There is no `bootstrap` stack.
 
 Do the steps in order. Each one ends with a check; **stop at a failed check**
@@ -62,13 +63,13 @@ drop with it.
    harmless. It matters later: as soon as the new networking lands in git
    (step 4.2), Portainer redeploys it with the values Portainer holds, and
    Tailscale must not start with stale ones.
-5. **Check the console stack's four start-up values** on the console's own
-   stack page: `HOMELAB_ROOT`, `CONSOLE_HOST_PORT` `9321`,
-   `CONSOLE_CONTAINER_PORT` `4321` and `CONSOLE_HOST` (`console`). Add any
+5. **Check the console stack's two start-up values** on the console's own
+   stack page: `HOMELAB_ROOT` and `CONSOLE_HOST_PORT` `9321`. Add any
    that is missing and save. Saving redeploys the console on its current
-   version, which is harmless.
+   version, which is harmless. `CONSOLE_CONTAINER_PORT` and `CONSOLE_HOST`
+   default to `4321` and `console`; a saved value wins.
 
-**Check:** the backup is listed in *Backups*; the four values show in
+**Check:** the backup is listed in *Backups*; the two values show in
 Portainer's `console` stack under *Environment variables*.
 
 ## 1. Make `homelab-net` and connect Portainer to it
@@ -171,9 +172,10 @@ OpenClaw's helper port from automation's values. Saving redeploys the console
 in Portainer's stack editor if you want them gone.
 
 **Check:** the console's stack page lists its start-up values and every other
-value it reads (where Portainer is, the first homepage port, the homepages'
-container port, `PUID` and `PGID`, the networks), none with a default: any
-not saved yet shows *Missing* and is filled there. And
+value it reads (where Portainer is, the first homepage port, `PUID` and
+`PGID`, the networks), none with a default: any not saved yet shows
+*Missing* and is filled there. The homepages' container port has a default
+and is not Missing. And
 **Save** from `http://192.168.1.20:<CONSOLE_HOST_PORT>` works.
 
 ## 4. Move Tailscale into networking

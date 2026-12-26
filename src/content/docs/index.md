@@ -44,8 +44,9 @@ Listed in the order you deploy them.
 
 - **Nothing is public.** Every app is reached over Tailscale, through Caddy.
   See [ports and access](/docs/setup/ports-and-access/).
-- **Every value is required, and the console holds it.** No compose file has
-  a default: every port, image version and user ID is a value you set on the
+- **The console holds every value.** Only container ports and hosts have a
+  compose default (the image's port, the container's name), and a saved value
+  wins. Every other port, image version and user ID is a value you set on the
   stack's page, take from Portainer or import from a backup, and a missing one
   stops the deploy and names the key. Each stack's `.env.example` lists the
   lab's values, and the ports follow one scheme where each stack owns a range.

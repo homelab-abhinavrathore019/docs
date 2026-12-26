@@ -48,10 +48,11 @@ thing you type into Portainer.
 1. **Create the stack.** In Portainer: *Stacks* → *Add stack* → *Repository*.
    Use `https://github.com/<your-org>/console`, branch `<deploy-branch>`,
    compose path `docker-compose.yml`. Add Git credentials if the repository is
-   private. **Add its four start-up values**: `HOMELAB_ROOT`,
-   `CONSOLE_HOST_PORT`, `CONSOLE_CONTAINER_PORT` and `CONSOLE_HOST` (or *Load
+   private. **Add its two start-up values**: `HOMELAB_ROOT` and
+   `CONSOLE_HOST_PORT` (or *Load
    variables from .env file* with the console's `.env.example`). Each is
-   required; without one, Portainer's deploy fails and names it. Deploy it.
+   required; without one, Portainer's deploy fails and names it. Its container
+   port and host have defaults (`4321`, `console`). Deploy it.
    The console stack's other values have no default: the console starts with
    them empty, and you fill them on its own stack page once you are signed in
    (its redeploy is refused, naming them, until then). That redeploy makes the
@@ -106,9 +107,10 @@ More: [console stack](/docs/stacks/console/).
 in Portainer is taken in on the first lab read; you enter only the values that
 are yours alone, and the console fills in the rest:
 
-- **Every value comes from the console.** No compose file has a default: a
-  stack whose compose file reads a value the console has not saved shows it
-  as *Missing* on its page, and Apply, Redeploy and Deploy missing stop,
+- **Every value comes from the console.** Only container ports and hosts
+  have a compose default (the image's port, the container's name); a saved
+  value wins. Any other value the console has not saved shows
+  as *Missing* on its stack's page, and Apply, Redeploy and Deploy missing stop,
   naming it. Each stack's `.env.example` lists the lab's values: your data
   folder (`HOMELAB_ROOT`), the NAS's tailnet name and LAN address, your media
   and download folders, admin emails, every port, image version, user ID and

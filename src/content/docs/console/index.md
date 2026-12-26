@@ -175,7 +175,7 @@ apart).
 
 The console's own ports and the homepage address's port
 (`CONSOLE_HTTPS_PORT`, `CONSOLE_HOST_PORT`, `HOMEPAGE_HTTPS_PORT`) come
-from networking's values; no compose file has a default. When networking
+from networking's values; none has a compose default. When networking
 holds none, the console names the key wherever it is needed, for example
 "HOMEPAGE_HTTPS_PORT is not known: networking holds no value for it. Set it
 on networking’s page." Signing in to guarded apps keeps working; only the redirect to the

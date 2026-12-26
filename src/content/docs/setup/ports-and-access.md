@@ -25,8 +25,9 @@ internet at any point.
 
 ## The lab's ports follow a formula
 
-Every port in the lab is a required value: no compose file has a default, the
-console holds each one, and a missing one stops the deploy and names the key.
+A container port (`*_CONTAINER_PORT`) defaults to its image's port; a saved
+value wins. Every other port is a required value: the console holds each one,
+and a missing one stops the deploy and names the key.
 Each stack's `.env.example` lists the lab's ports, and they come from one
 scheme: each stack owns a two-digit prefix, and inside it every app's ports
 are worked out from the app's usual port:
@@ -82,7 +83,8 @@ Each stack's page lists the addresses of its apps at the lab's values.
 ## Ports in use
 
 The one table of the lab's ports. Each is a key, shown with the lab's value
-(the console holds it; no compose file has a default); a
+(the console holds it; only container ports have a compose default, the
+image's port); a
 new service's ports are added here when the service is added. "On the NAS
 only" means bound to `127.0.0.1`: reached through Caddy, never directly.
 

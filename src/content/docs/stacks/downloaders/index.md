@@ -91,8 +91,10 @@ values:
 - **Shared with media**: Jellyfin's admin user and password, shared values the
   provisioner uses to link Seerr to Jellyfin.
 - **The lab's values**: ports, image versions, `PUID`/`PGID` (for example
-  `1000`) and the time zone. No compose file has a default; the stack's
-  `.env.example` lists them, and a missing one stops the deploy and names it.
+  `1000`) and the time zone. Only container ports and hosts have a compose
+  default (the image's port, the container's name); the stack's
+  `.env.example` lists them all, and any other missing one stops the deploy
+  and names it.
 
 After the apps start, the [provisioner](/docs/stacks/downloaders/helpers/#provisioner)
 links them to each other. What is left for you is what only you know: indexers in

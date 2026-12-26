@@ -41,9 +41,9 @@ created through it.
 
 ## How it is deployed
 
-**Created once in Portainer's own screens, with its four start-up values**
-(`HOMELAB_ROOT`, `CONSOLE_HOST_PORT`, `CONSOLE_CONTAINER_PORT`,
-`CONSOLE_HOST`; the rest are filled on its own stack page), on
+**Created once in Portainer's own screens, with its two start-up values**
+(`HOMELAB_ROOT`, `CONSOLE_HOST_PORT`; its container port and host have
+defaults, and the rest are filled on its own stack page), on
 the lab's shared network `homelab-net`. It
 is the only stack you add in Portainer by hand; see the
 [console container](/docs/stacks/console/console/) for the steps. From then on

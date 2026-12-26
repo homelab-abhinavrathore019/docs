@@ -30,10 +30,12 @@ only the console and `automation`'s OpenClaw join; deploy the other stacks
 after it. Portainer joins neither: the console reaches it at its published
 port (below).
 
-Create the stack with its **four start-up values** (`HOMELAB_ROOT`,
-`CONSOLE_HOST_PORT`, `CONSOLE_CONTAINER_PORT`, `CONSOLE_HOST`), typed in or
+Create the stack with its **two start-up values** (`HOMELAB_ROOT`,
+`CONSOLE_HOST_PORT`), typed in or
 loaded with *Load variables from .env file* from the console's `.env.example`.
-Each is required: without one, the deploy fails and names it. Its other values
+Each is required: without one, the deploy fails and names it.
+`CONSOLE_CONTAINER_PORT` and `CONSOLE_HOST` have defaults (`4321`, `console`);
+add them only to change them. Its other values
 have no default: the console starts with them empty, shows them *Missing* on
 its own stack page, and refuses its own redeploy until they are filled there;
 **Connect to Portainer** saves `PORTAINER_HOST_PORT`. Change them later on the console
@@ -44,8 +46,8 @@ console and reloads once it answers):
 |---|---|
 | `HOMELAB_ROOT` | The folder on the NAS that holds the lab's data, for example `/volume1/docker`. Under it, `homepage` holds one folder per homepage, named by the homepage's id; custom icons go in `homepage/icons` and uploaded backgrounds in `homepage/backgrounds`. |
 | `CONSOLE_HOST_PORT` | The port the console is published on: `9321` in the lab's port scheme. |
-| `CONSOLE_CONTAINER_PORT` | The port the console listens on inside its container: `4321`. |
-| `CONSOLE_HOST` | The console's container name, for example `console`. Homepages check their *Console* and *Switch persona* tiles at it, over the lab's shared network, and the console knows its own stack by it. Not the retired `CONSOLE_HOSTS` list, which is now **Settings → Console addresses**. |
+| `CONSOLE_CONTAINER_PORT` | The port the console listens on inside its container. Defaults to `4321`. |
+| `CONSOLE_HOST` | The console's container name. Defaults to `console`. Homepages check their *Console* and *Switch persona* tiles at it, over the lab's shared network, and the console knows its own stack by it. Not the retired `CONSOLE_HOSTS` list, which is now **Settings → Console addresses**. |
 
 One more value says where Portainer is. It has no default; **Connect to
 Portainer** saves it, and you change it only if your Portainer moves:

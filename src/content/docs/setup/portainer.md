@@ -145,13 +145,13 @@ Portainer has its own login.
 
    **You'll know it worked when** Portainer shows its home page with your
    NAS's local environment.
-5. Create the `console` stack from its git repository with its four start-up
+5. Create the `console` stack from its git repository with its two start-up
    values: *Stacks* → *Add stack* → *Repository*, then under *Environment
-   variables* add `HOMELAB_ROOT`, `CONSOLE_HOST_PORT` (the lab uses `9321`),
-   `CONSOLE_CONTAINER_PORT` (the lab uses `4321`) and `CONSOLE_HOST` (the lab
-   uses `console`), or choose *Load variables from .env file* with the
+   variables* add `HOMELAB_ROOT` and `CONSOLE_HOST_PORT` (the lab uses `9321`),
+   or choose *Load variables from .env file* with the
    console's `.env.example`. Each is required: without one, the deploy fails
-   and names it. Its other values have no default; you fill them on the
+   and names it. `CONSOLE_CONTAINER_PORT` and `CONSOLE_HOST` have defaults
+   (`4321`, `console`). Its other values have no default; you fill them on the
    console stack's own page once you are signed in. See the
    [deploy order](/docs/setup/order/#2-console-once-in-portainer) and the
    [console container](/docs/stacks/console/console/).
