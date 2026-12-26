@@ -330,7 +330,12 @@ After a create, **Open stack** closes the dialog and opens the new stack's page.
 Pick a stack under *Stacks* in the menu. Its page shows:
 
 - **Services**, each with its state and image, and where the stack was deployed
-  from (repository, branch and commit).
+  from (repository, branch and commit). The rows are the services the stack's
+  compose file declares plus the containers that actually exist: a service in
+  the file with no container yet shows *not deployed*. While the file can't be
+  read, only the existing containers are listed. A helper that ran once and
+  finished, such as `repo-sync`, shows a grey ✓ and *completed*; a running
+  service has a green dot and a failing one a red dot.
 - **Configuration**: every value, grouped. Unset values carry an *unset* badge.
   Secret values are masked, with a button to show them. A picked credential
   shows its dropdown here, marked **changed, not applied** until the stack is
