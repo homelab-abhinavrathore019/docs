@@ -396,11 +396,13 @@ need it.
   order. The search box (*Search apps*) works as on *Apps*. Nothing is
   saved until **Save homepage**, and closing with ticks or moves unsaved
   asks first.
-- **Look**: palette, light or dark, and a background image. Empty fields use
-  the shared defaults. The background is an `https://` image address, or a
+- **Look**: two pills pick what shows. **Theme** holds the palette and light
+  or dark; **Background** holds the background image. Empty fields use the
+  shared defaults. The background is an `https://` image address, or a
   picture uploaded to the console:
   - **Uploaded pictures**, under the field, shows each one with a preview.
-    **Use** picks it; the trash button removes it after asking.
+    **Use** picks it; the trash button removes it after asking. With none
+    uploaded yet, a short line beside **Upload** says so.
   - **Upload** takes a JPG, PNG, WebP, GIF or AVIF of at most 5 MB, and picks
     it. Its name is kept in lower case (letters, digits, `-` and `_`); a name
     already uploaded is refused, so rename the file or remove the other first.
@@ -507,10 +509,12 @@ You can merge homepages by having several groups pick one.
 
 ### Shared defaults
 
-**Defaults** opens *Shared defaults*: what every homepage falls back on, the
-default palette, mode and background, for any homepage whose own look leaves
-them empty, and the [raw config every homepage gets](#raw-config-in-defaults).
-**Save defaults** keeps both and writes every homepage again.
+**Defaults** opens *Shared defaults*: what every homepage falls back on, in
+two tabs. **Look** holds the default palette, mode and background (the same
+**Theme** and **Background** pills as a homepage's Look), for any homepage
+whose own look leaves them empty. **Raw config** holds the
+[raw config every homepage gets](#raw-config-in-defaults). **Save defaults**
+keeps both, from either tab, and writes every homepage again.
 
 The lab's address is not per homepage: every homepage sits behind the one
 homepage address. It is in
@@ -550,8 +554,8 @@ homepage gets, and each homepage's own, which wins over Defaults key by key.
 
 ### Raw config in Defaults
 
-**Defaults** on *Homepages* holds, under the look, the same tabs as a
-homepage's raw config (below). A fresh console starts it with the
+**Defaults** on *Homepages* holds, on its **Raw config** tab, the same file
+pills as a homepage's raw config (below). A fresh console starts it with the
 [shipped default](#the-shipped-default). **Save defaults** writes every
 homepage again, and a homepage follows every later change for each file it has
 no text of its own in. **Restore default** works here too, and **Effective**
@@ -561,26 +565,32 @@ shows the files a homepage with no apps and no text of its own gets.
 
 **Raw config** in a homepage's menu opens a wide panel with your own text for
 that homepage. A new homepage's files start empty, so it follows Defaults.
-Each file's tab shows the text it gets **From Defaults** above your own
-editor; type there to set keys of your own, and your text wins over Defaults,
+A row of pills picks the file. The open file shows the text it gets
+**From Defaults** above your own editor, which is headed by the file's name
+(`settings.yaml`, `custom.css`); type there to set keys of your own, and your text wins over Defaults,
 key by key. **Use Defaults** clears your own text for that file, so after
 **Save** it follows Defaults again; **Follow Defaults**, at the panel's foot,
 does that for every file at once. Comments and order stay as you type them; each
 YAML file has **Format** (two spaces deep) and is formatted on save, and a
 line that does not parse is named under its box and nothing is saved. A
 refusal from the console that names a file is said under that file's box too,
-its tab opened; any other is a red toast. Saved, and following Defaults
+its file opened; any other is a red toast. Saved, and following Defaults
 again, are toasts.
 
-There is one editor per file, plus two more tabs:
+There is one editor per file, one pill each:
 
-| Tab | What it holds |
+| Pill | What it holds |
 |---|---|
 | settings | gethomepage settings, such as `headerStyle: clean`. |
 | services | Changes to the apps this homepage shows. |
 | widgets | The info widgets along the top, such as `- datetime:`. |
 | bookmarks | Groups of links. |
 | custom.css | Extra styles. |
+
+Two buttons at the right of the pills open a dialog each:
+
+| Button | What it shows |
+|---|---|
 | Effective | Each file as the homepage gets it, from what is saved, widget keys as typed in each app's extra settings. |
 | Reference | Every gethomepage v2.6.0 key, what it does, and where it is set: in Look, in raw config only, written by the console and changeable here, or by the console alone. |
 
