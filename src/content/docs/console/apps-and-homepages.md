@@ -480,7 +480,17 @@ screen, then deploy again.
 Every homepage container runs the same gethomepage version. The console holds
 it, and *Updates* shows it in the **Homepages** row, above the containers. The
 homepage containers are listed there too, with the other containers. **Change**
-opens a panel. Saving a new version redeploys every homepage on it. The widget
+opens a panel. Saving a new version only stores it, like any Save: nothing is
+sent, and each homepage still running the old version shows *not deployed yet*
+in the homepages list.
+
+To send it, press **Redeploy N homepages** on the same row (N is how many are
+behind; the button is held, saying why, while none is). The rollout side panel
+opens on a plan listing each of those homepages, nothing sent yet. **Start**
+redeploys them one at a time on the saved version, each online before the
+next, and a toast says how the run ended. If the console cannot deploy
+homepages here, the plan's first row says *Nothing sent* in red, with the
+reason, and **Start** stays held. The widget
 list in an app's widget panel is for gethomepage v2.6.0; on any other version
 the row says so, as the widget panel does.
 
