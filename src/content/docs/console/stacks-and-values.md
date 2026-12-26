@@ -241,9 +241,9 @@ reload.
   and it carries on if the console restarts.
   - **Checked first.** Before any stack is sent, every stack it would
     redeploy is checked for its required values. If any misses one, nothing
-    is sent: a red toast names each stack and the values it misses, and the
-    rollout panel opens with the same as its first row, *Nothing sent*, in
-    red. Closing the panel clears it.
+    is sent: the rollout panel opens with each stack and the values it
+    misses as its first row, *Nothing sent*, in red. Closing the panel
+    clears it.
   - **It halts at the first stack that fails**; the stacks after it wait. The
     failed stack's fields go back to its old value, showing as differing.
     **Retry** checks the stacks still to go the same way, then carries on
@@ -254,7 +254,9 @@ reload.
     admin password, Finish updating, Deploy missing), and a save of a shared
     value or a Link that stacks use, is refused before anything is stored or
     sent, in a red toast naming the one running.
-  - Each outcome is a toast, and History records the rollout.
+  - While the panel is open, its rows are the status and no toast is
+    shown. If you closed it, a toast says when the run ends, or a red one
+    where it stopped. History records the rollout.
 - **Delete one** only when no field uses it. While fields do, Delete says
   which stacks; choose **Type a value** on those fields first. Deleting asks
   a fresh code from your authenticator; adding and changing do not.
@@ -398,9 +400,11 @@ redeploy it there, or open the console on the LAN at its address, read from
 missing, the panel's first row says so in red and **Start** is held, so
 nothing is sent. After **Start**, the console is always the last stack in the
 run. While it restarts, its row says *Restarting…*; when the
-new console answers, the page reloads, the panel opens again on the same
-rollout, and the row turns online only once the console's container is
-healthy, then a toast says the redeploy finished. If it has not answered after
+new console answers, the panel carries on by itself, with no page reload:
+the row says *Starting…*, then turns *Online* once the console's container
+is healthy. Only if the redeploy brought a new version of the console does
+the page reload, once, after the run, with the panel open again on it. If it
+has not answered after
 5 minutes, a dialog says so, with the same way back in.
 **Revert** on its *History* tab, for an apply or one value, only stores the
 values, as **Save** does; its next **Redeploy** sends them. When a
@@ -455,13 +459,13 @@ Portainer*):
 
 The run then shows in the same panel, one stack at a time: each is sent, and
 the next starts only once it is online (its containers running and healthy,
-or running when they have no healthcheck). The panel's top line counts how
-many are online; the list scrolls, with the stack being redeployed kept in
-view. The console, when in the run, goes last (see the console's own stack
-above). The stacks' rows and services update as each step moves. A toast says
-when it started, when every stack is online, or where it stopped and why; a
-stop is a red toast that stays until you close it, and the stopped row offers
-**Retry**. Closing the panel does not stop the run.
+or running when they have no healthcheck). The list scrolls, with the stack
+being redeployed kept in view. The console, when in the run, goes last (see the console's own stack
+above). The stacks' rows and services update as each step moves; the rows
+are the status, so no toast is shown while the panel is open. The stopped
+row says why and offers **Retry**. Closing the panel does not stop the run;
+if it is closed when the run ends, a toast says every stack is online, or a
+red one that stays until you close it says where it stopped and why.
 
 Each stack is sent what the console has saved for it; a stack the console
 holds no values for is redeployed with the environment Portainer already has.

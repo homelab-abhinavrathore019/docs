@@ -192,7 +192,7 @@ What the run does and does not do:
 - A stack Portainer already has is shown as **Already deployed** and left
   alone. Update it from its own page.
 - A failed step stops the run there, and nothing after it is created. The row
-  names the step and why, and a red toast says so too. Fix what it names, then
+  names the step and why; if you closed the panel, a red toast says so. Fix what it names, then
   choose **Retry** on that row; it starts again from the failed step.
 - Only one run or rollout goes at a time: while one runs, Deploy missing is
   refused in a red toast naming it.
