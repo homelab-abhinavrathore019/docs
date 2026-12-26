@@ -481,14 +481,26 @@ screen, then deploy again.
 ### The gethomepage version
 
 Every homepage container runs the same gethomepage version. The console holds
-it, and *Updates* shows it in the **Homepages** row, above the containers. The
-homepage containers are listed there too, with the other containers. **Change**
-opens a panel. Saving a new version only stores it, like any Save: nothing is
-sent, and each homepage still running the old version shows *not deployed yet*
-in the homepages list.
+it, and a new console starts with none: no homepage is deployed until you set
+one. You can set it in two places, which hold the same value:
 
-To send it, press **Redeploy N homepages** on the same row (N is how many are
-behind; the button is held, saying why, while none is). The rollout side panel
+- **Homepages → Defaults**: the **gethomepage version** box, saved with
+  **Save defaults**;
+- *Updates*, in the **Homepages** row above the containers (the homepage
+  containers are listed there too): **Change** opens a panel.
+
+Saving a new version only stores it, like any Save: nothing is sent, and each
+homepage still running the old version shows *Not deployed yet* in the
+homepages list.
+
+While no version is set, the Updates row says *Not set*, and nothing deploys a
+homepage. You can still create and edit homepages; each shows *Not deployed*,
+with the reason on hover: "No gethomepage version is set. Set it in Homepages
+→ Defaults or on Updates."
+
+To send it, press **Redeploy N homepages**, by **Defaults** on Homepages or
+on the Updates row (N is how many are behind; the button is held, saying why,
+while none is, or while no version is set). The rollout side panel
 opens on a plan listing each of those homepages, nothing sent yet. **Start**
 redeploys them one at a time on the saved version, each online before the
 next, and a toast says how the run ended. If the console cannot deploy
