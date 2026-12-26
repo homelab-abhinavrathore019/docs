@@ -46,5 +46,7 @@ By the console. Fill in this stack's values in the console, then create the
 stack there; the console sends the values to Portainer in the same step.
 
 `CONSOLE_PROXY_SECRET` needs nothing from you: the console writes its own
-proxy secret into it on every create and apply, and Caddy sends it to the
-[console](/docs/stacks/console/console/).
+proxy secret into it on every create and redeploy, and Caddy sends it to the
+[console](/docs/stacks/console/console/). If a running networking stack does
+not hold it yet, its row in the Stacks list says **Missing console values**;
+its **Redeploy** button opens the plan, and Start sends it.
