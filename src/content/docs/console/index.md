@@ -104,6 +104,7 @@ with a dot that needs you.
   - `https://` and the NAS's tailnet name, for example
     `https://nas.example.ts.net`: links go through Caddy, behind sign-in, at
     each app's HTTPS port.
+    A name leaves `HOST_IP` alone: it is its own shared value, typed once.
   - `http://` and the NAS's IP, for example `http://192.168.1.20`: links go
     straight to each app's own port on the NAS (its host port), with no Caddy
     and no sign-in. An app with no host port known, or one published on the
@@ -111,6 +112,14 @@ with a dot that needs you.
     homepage opens at its own port, and the Console tile at the console's
     published port. Guarded apps still work through Caddy on the tailnet
     name, which networking's values give.
+
+    The IP is the lab's `HOST_IP`, held once as a shared value. **Save** writes
+    it there: it makes `HOST_IP` when the lab has none, or changes it, and links
+    every stack holding `HOST_IP` to it. General keeps only that the address is
+    an IP and reads it as `http://<HOST_IP>`, so changing `HOST_IP` on a stack's
+    page or on **Variables** changes the lab address too, and the homepages
+    follow. Save deploys nothing: when it changed `HOST_IP`, General offers
+    **Redeploy N stacks** for the running stacks using it.
   - `http://localhost` (or `http://127.0.0.1`, `http://[::1]`), for testing
     the console on the machine it runs on: links go to each app's own port
     there, as for an IP, and apps published on loopback only get links too.

@@ -109,8 +109,12 @@ The lab's own shared values include each app's port (used by its stack and by
 `networking` for Caddy), `CADDY_METRICS_HOST_PORT` (`networking`, `monitoring`),
 the arr apps' API keys and qBittorrent's login (`downloaders`, `automation`),
 Jellyfin's admin user and password (`media`, `downloaders`), and
-`POSTGRES_USER` and `POSTGRES_PASSWORD` (`databases`, `auth`, `media-sync`).
-A value has the same name in every stack that uses it.
+`POSTGRES_USER` and `POSTGRES_PASSWORD` (`databases`, `auth`, `media-sync`),
+and `HOST_IP`, the NAS's LAN IP, which an IP lab address in **Settings →
+General** is saved as. A value has the same name in every stack that uses it.
+When a stack's page opens, each value its compose file reads that the stack
+does not hold yet and a shared value is named after is stored and linked to
+it, so it shows filled as **Shared value** (stored only, nothing is deployed).
 
 A field using a shared value reads **Shared value** on the stack's page and
 in the create-stack dialog (**Shared value: `<name>`** when the shared value has
