@@ -69,7 +69,6 @@ The rest are required too, filled on the console stack's own page:
 
 | Variable | Meaning |
 |---|---|
-| `HOMEPAGE_FIRST_HOST_PORT` | The first port a new homepage publishes on; each next one takes the lowest free port from there up. For example `HOMEPAGE_FIRST_HOST_PORT` `64100`. |
 | `HOMEPAGE_CONTAINER_PORT` | The port gethomepage listens on inside each homepage's container, for example `HOMEPAGE_CONTAINER_PORT` `3000`. |
 | `PUID`, `PGID` | The user and group every homepage runs as, for example `1000`. |
 | `HOMELAB_NETWORK` | Required. The lab's shared network's name, for example `homelab-net`; a shared value every stack holds. Saving it (here or in **Settings → Lab networks**) makes the network if it is missing and joins the console to it; no redeploy. |

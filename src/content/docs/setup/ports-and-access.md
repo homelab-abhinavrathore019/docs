@@ -58,10 +58,14 @@ So Portainer (usual port 9000, prefix 63) is on `PORTAINER_HOST_PORT`
 `CONSOLE_HOST_PORT` `9321`, with HTTPS on `CONSOLE_HTTPS_PORT` `9343`.
 
 Homepages break the formula on purpose. The console runs one container per
-homepage, and each gets the lowest free port from the console stack's
-`HOMEPAGE_FIRST_HOST_PORT` up (`64100` unless you change it), kept when the
-homepage is renamed. Any free port works; starting at `64100` only keeps the
-homepages together in the port scheme. The lab's address (set in
+homepage, each on the NAS port you give it when you add it: the **Port** box
+in *Add a homepage* lists the ports the other homepages hold, with their
+names, and takes any port you type (its `HOMEPAGE_HOST_PORT`, for example
+`64100`). A port another homepage holds is refused in the form; one another
+service holds fails the new homepage's deploy, and a red message names it. The
+port is kept when the homepage is renamed, and changed in its Edit panel. Any
+free port works; ports from the homepages' prefix only keep them together in
+the port scheme. The lab's address (set in
 [*Settings → General*](/docs/console/#general-settings)) is one of two kinds,
 and it decides how you reach them:
 
@@ -115,7 +119,7 @@ only" means bound to `127.0.0.1`: reached through Caddy, never directly.
 | automation | Chromium | `CHROMIUM_HOST_PORT` `58000` (NAS only) | `CHROMIUM_HTTPS_PORT` `58043` |
 | automation | OpenClaw | `OPENCLAW_HOST_PORT` `59789` | `OPENCLAW_HTTPS_PORT` `59743` |
 | Portainer (by hand) | Portainer | `PORTAINER_HOST_PORT` `63000` | `PORTAINER_HTTPS_PORT` `63043` |
-| homepages | one per homepage | from `HOMEPAGE_FIRST_HOST_PORT` `64100` up (NAS only, or every interface under an `http://` IP lab address), kept across renames | all through `HOMEPAGE_HTTPS_PORT` `64043` |
+| homepages | one per homepage | each its own `HOMEPAGE_HOST_PORT`, typed in Add homepage (NAS only, or every interface under an `http://` IP lab address), kept across renames | all through `HOMEPAGE_HTTPS_PORT` `64043` |
 
 Caddy itself holds the usual web ports. cAdvisor, node-exporter, Loki and
 Alloy publish no host port: Prometheus and Grafana reach them on the

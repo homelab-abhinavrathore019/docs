@@ -51,7 +51,7 @@ describe('finding ports in a page', () => {
 
   it("allows a key's value next to the key, and that value again", () => {
     expect(ports('| `SONARR_HOST_PORT` | optional, default `19989` |')).toEqual([]);
-    expect(ports('`HOMEPAGE_FIRST_HOST_PORT` up (`64100`); starting at `64100` keeps')).toEqual([]);
+    expect(ports('`PORTAINER_HOST_PORT` (`63000`); starting at `63000` keeps')).toEqual([]);
   });
 
   it('reports a second number after one key', () => {

@@ -327,9 +327,8 @@ screen says what changed.
 ### One container per homepage
 
 Each homepage runs in its own container, in a stack named `homepage-<name>`,
-on a port of its own: the lowest free one from the console stack's
-`HOMEPAGE_FIRST_HOST_PORT` up (`64100` unless you change it). The port stays
-the same when the homepage is renamed. People still open one address,
+on the NAS port you gave it when you added it. The port stays the same when
+the homepage is renamed, and is changed in its Edit panel. People still open one address,
 `https://<your-nas>.<your-tailnet>.ts.net:<HOMEPAGE_HTTPS_PORT>`: Caddy asks the console which
 homepage the person's group picks, and sends them to that homepage's port.
 
@@ -341,7 +340,11 @@ the console instead.
 
 **Add homepage** opens *Add a homepage*. Give it a **Name** as you would say
 it, such as *Family Room*, a **Title** if it should show something other than
-its name at its top, and an **Icon**. A faint line under the name shows the
+its name at its top, an **Icon**, and a **Port**: the NAS port its container
+publishes on. The Port box lists the ports the other homepages hold, each with
+its homepage's name, and takes any port you type; a port that is not a number
+from 1 to 65535, or that another homepage holds, is refused under the box
+before anything is added. Enter adds the homepage. A faint line under the name shows the
 stack it makes, `homepage-family-room`: lowercase, accents dropped, anything
 else a single hyphen, the same rule a group's id follows. A name whose stack
 another homepage already has is refused under the name.
@@ -352,7 +355,12 @@ picked show by category, to drag into order, with their **Widget** switch and
 **Remove**. Then choose **Add homepage**. It is created with those apps in
 that order, or with none, and the
 [shipped default](#the-shipped-default) raw config, and its container is
-deployed once.
+deployed once. If another service on the NAS already holds the port, the
+deploy fails and a red message names the port: give the homepage another port
+in its Edit panel.
+
+A new group's own homepage, and a fresh console's `default`, start with no
+port, so they are not deployed until you give one in Edit.
 
 ### Edit a homepage
 
@@ -404,8 +412,9 @@ deployed once.
   console. A new name is saved with **Save homepage**, under the same rules as
   when it was added: a name another homepage's stack already has is refused
   under the name. The stack is named again from it and moved, keeping its
-  port, so nobody's address changes. An old `#homepages/<id>/rename` address
-  opens this tab.
+  port, so nobody's address changes. The **Port** box is the same as when
+  adding; a new port is saved with **Save homepage** and the container moves
+  to it. An old `#homepages/<id>/rename` address opens this tab.
 
 Turning a widget on puts the app's key into this homepage's files, so saving
 it asks for your code. **Save homepage** (or **Add homepage**) then opens
