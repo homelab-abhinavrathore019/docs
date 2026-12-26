@@ -62,8 +62,7 @@ When a [shared value](/docs/console/stacks-and-values/#shared-values) changes,
 each stack using it gets its own entry naming the shared value: for example,
 a new `JELLYFIN_HOST_PORT` records an entry on media and one on networking. Before
 the change, the console shows which stacks it will update and waits for you to
-accept. Entries written before shared values replaced copies between stacks
-still read **copied from `<stack>`**.
+accept.
 
 **Undo a change:**
 
