@@ -116,20 +116,26 @@ set again.
 
 ## Rename
 
-A network Docker has has **Rename**, whether one stack holds its key or
-several share it as a shared value. Type the new name and press Enter (or
-**Rename**). The console then:
+Each network Docker has keeps its actions in the row's **⋯** menu: **Rename**
+and **Redeploy**. **Rename** opens a side panel with the current name filled
+in and selected, so typing replaces it; **Rename** at the bottom stays held
+while the name is blank or unchanged. Type the new name and press Enter. The
+console then:
 
 1. makes the new network, as the stack declaring the key would make it;
 2. stores the new name in every stack holding the key (through the shared
-   value, when there is one). Nothing is redeployed;
-3. while a stack holding the key runs another name, the row offers
-   **Redeploy N stacks**. It opens the rollout panel over Networks and shows
-   each stack's progress; a shared value does its stacks one after another,
-   the console last;
+   value, when there is one). Nothing is deployed yet;
+3. opens the redeploy side panel on the stacks holding the key, each ticked.
+   Nothing is sent until **Start**; **Cancel** just closes it, and the name
+   stays saved;
 4. leaves the old network alone. Once the stacks have moved, it shows under
    **Leftovers**, empty, and you remove it with **Remove**. Nothing is removed
    for you.
+
+Until every stack holding the key runs the new name, the row's status says
+**Not deployed yet** in amber; hovering it names the stacks still on the old
+network. **⋯ → Redeploy** opens the same redeploy panel later. It is held,
+with the reason, while every stack already runs the name.
 
 If a stack's redeploy fails, the rollout stops there, as it does on
 **Variables**: the new network stays, nothing is removed, and the rollout
