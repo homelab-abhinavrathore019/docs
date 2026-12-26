@@ -459,6 +459,11 @@ naming who ran it. `networking` can be redeployed; Foundation and External
 rows cannot, and a stack with no git origin shows both disabled with the
 reason. While a run is going, another Redeploy is refused, naming it.
 
+A stack Portainer does not have stops the run at its row: one the console
+holds values for says to create it first (creating it sends the saved values);
+one neither the console nor Portainer has says *Portainer has no stack named
+…*.
+
 ## Delete a stack
 
 **Delete stack** on a stack's page, or tick stacks under *Stacks* and press
