@@ -54,7 +54,7 @@ with its reason. One short toast ends it, red and staying when a step failed;
 see
 [the console's own networks](/docs/console/networks/#the-consoles-own-networks).
 
-The Portainer row in Settings, **Connect** on Networks, and **Connect** on the
+The Portainer row in Settings and **Connect** on the
 *Portainer unreachable* banner (the only banner that still has one) open the
 same side panel.
 

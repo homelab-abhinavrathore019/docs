@@ -472,7 +472,11 @@ Portainer*):
 
 The run then shows in the same panel, one stack at a time: each is sent, and
 the next starts only once it is online (its containers running and healthy,
-or running when they have no healthcheck). The list scrolls, with the stack
+or running when they have no healthcheck, and Portainer done deploying it).
+Each stack is sent at once, never held back: if Portainer is still deploying
+it from an earlier send, that step stops red with *Portainer is still
+deploying this stack.* and Portainer's own words, and **Retry** sends it again
+once you choose. The list scrolls, with the stack
 being redeployed kept in view. The console, when in the run, goes last (see the console's own stack
 above). The stacks' rows and services update as each step moves; the rows
 are the status, so no toast is shown while the panel is open. The stopped

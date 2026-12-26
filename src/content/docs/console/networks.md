@@ -13,7 +13,8 @@ missing one again before any other stack's deploy. **Networks**, in the
 sidebar, shows them as Docker has them now. Which services join a network
 stays in each stack's compose file in git.
 
-Until Portainer is connected, the screen says so and offers **Connect**.
+Until Portainer is connected, the screen says so; connect it from the
+Portainer row in **Settings**.
 
 ## The lab's networks
 
@@ -22,8 +23,9 @@ One row per network key:
 - the network's name, from the stacks' values;
 - whether it is **internal** (no route out through it);
 - its state: *exists*, *missing*, *no name* (no stack holds a value for the
-  key; for a network the console joins, **Set it in Settings** opens
-  Settings → Lab networks), or *differs* — the stacks hold different names for the key, or Docker
+  key; **Set name** under it names it here, see
+  [Rename and Set name](#rename-and-set-name)), or *differs* — the stacks
+  hold different names for the key, or Docker
   has it with another internal setting than the stack that makes it asks for;
 - the stack that makes it and the stacks that join it;
 - the containers on it, running and stopped. A stopped container still holds
@@ -66,8 +68,9 @@ Create and Remove are for admins.
 ## The console's own networks
 
 The console's compose names no lab network: its stack starts on its own
-default network. You name each lab network in **Settings → Lab networks** or
-on the console stack's own page: today `HOMELAB_NETWORK` (for example
+default network. You name each lab network on **Networks** (**Set name** or
+**Rename**), in **Settings → Lab networks**, or on the console stack's own
+page; Networks and Settings save through the same steps: today `HOMELAB_NETWORK` (for example
 `homelab-net`) and `AUTOMATION_NETWORK` (for example `automation-net`). Only
 the shared network, `HOMELAB_NETWORK`, is required: until it is named, *Lab
 networks* is on the amber *Finish the required settings.* banner, and in the
@@ -114,18 +117,22 @@ Clearing the value is allowed, but nothing fills it: the key is required, so
 the next deploy of a stack holding it stops and names the key until a name is
 set again.
 
-## Rename
+## Rename and Set name
 
-Each network Docker has keeps its actions in the row's **⋯** menu: **Rename**
-and **Redeploy**. **Rename** opens a side panel with the current name filled
-in and selected, so typing replaces it; **Rename** at the bottom stays held
-while the name is blank or unchanged. Type the new name and press Enter. The
-console then:
+Each row keeps its actions in its **⋯** menu: **Rename** (or **Set name** on
+a key with no name yet) and **Redeploy**. Both open the same side panel.
+**Rename** starts with the current name filled in and selected, so typing
+replaces it, and its button stays held while the name is blank or unchanged.
+**Set name** (also under a *no name* row's status) starts empty, titled
+*Name &lt;KEY&gt;*, and **Save** stays held while it is blank. Type the name and
+press Enter. The console then, the same way for every network key:
 
-1. makes the new network, as the stack declaring the key would make it;
-2. stores the new name in every stack holding the key (through the shared
-   value, when there is one). Nothing is deployed yet;
-3. opens the redeploy side panel on the stacks holding the key, each ticked.
+1. makes the network, as the stack declaring the key would make it;
+2. stores the name in every stack holding or declaring the key (through the
+   shared value, when there is one), and, when the console uses the key,
+   joins the console to it. Nothing is deployed yet. **Settings → Lab
+   networks** saves through these same steps;
+3. opens the redeploy side panel on the stacks now storing it, each ticked.
    Nothing is sent until **Start**; **Cancel** just closes it, and the name
    stays saved;
 4. leaves the old network alone. Once the stacks have moved, it shows under
@@ -134,8 +141,9 @@ console then:
 
 Until every stack holding the key runs the new name, the row's status says
 **Not deployed yet** in amber; hovering it names the stacks still on the old
-network. **⋯ → Redeploy** opens the same redeploy panel later. It is held,
-with the reason, while every stack already runs the name.
+network. **⋯ → Redeploy** opens the same redeploy panel any time, with every
+stack holding the key ticked, whether behind or not. It is held, with the
+reason, only when no stack holds the key.
 
 If a stack's redeploy fails, the rollout stops there, as it does on
 **Variables**: the new network stays, nothing is removed, and the rollout
@@ -143,8 +151,8 @@ panel offers retry. If Docker will not make the new network,
 nothing is changed and a toast gives Docker's own words.
 
 Rename is held, with the reason, on a row that differs from what its stack
-declares, whose stacks hold different names, or that has no name. Rename is
-for admins.
+declares or whose stacks hold different names. Rename and Set name are for
+admins.
 
 The server checks too: a change to a shared network value naming a network
 Docker does not have is refused unless the change asks the console to make
