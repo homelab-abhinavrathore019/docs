@@ -357,8 +357,13 @@ example, *media added. Check its values, then deploy.* and offers **Go to
 stack**; it does not move you on its own.
 
 Until it is deployed, the stack is listed under *Stacks* as **Not in
-Portainer**. Its page works like any other: fields, *Missing* marks and
-**Save**. Its **Deploy** (on the page, or in the row's **⋯**) opens the
+Portainer**. Its page is the same page as a deployed stack's. The header
+says **Not deployed**, with its repository and branch as *Source*, *Commit*
+and *Image* as —, *Services* as the number its compose file names, and
+*Deployed* as never. The services table lists those services, none of them
+running yet. Fields, *Missing* marks, **Save** and **Delete stack** work as
+on any stack. **Deploy** sits beside **Save**, where a deployed stack has
+**Redeploy**. **Deploy** (on the page, or in the row's **⋯**) opens the
 rollout panel on creating just that stack, and shows the repository and branch
 it will come from. Nothing is sent until you press **Start**. **Deploy** is
 held while the page has unsaved changes or a required value is blank, and
@@ -366,7 +371,8 @@ says which.
 
 The console remembers the repository, branch and credential set you typed
 until the stack is deployed. If the console restarts before then, it no longer
-knows the repository: **Deploy** is held with *Repository not known: add it
+knows the repository: the header's *Source* and the services table say
+*Repository not known*, **Deploy** is held with *Repository not known: add it
 again.* and **Add again** beside it reopens the Create stack panel with the
 name filled in. Type the repository (and branch or set, if not the defaults)
 and press **Create stack**; the stack's saved values stay as they are.
