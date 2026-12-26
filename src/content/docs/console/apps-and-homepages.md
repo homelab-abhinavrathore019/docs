@@ -500,14 +500,6 @@ hover it, and its Homepage panel says the same. The apps stay on the homepage;
 opening one shows the not-allowed page. Add the apps to the group's *Apps*
 list, or take them off the homepage.
 
-### Homepages from before
-
-A console that had a homepage named **Default** keeps it on upgrade, with its
-apps, look and picks. Its raw config is copied into
-[Defaults](#raw-config-in-defaults) once, so every homepage gets it; Default
-keeps its own copy too. Delete it, or clear its raw config, when you no longer
-need it.
-
 **A new app shows on no homepage** until you tick it on one. No homepage
 follows the catalogue.
 
@@ -572,12 +564,13 @@ that homepage. A new homepage's files start empty, so it follows Defaults.
 Each file's tab shows the text it gets **From Defaults** above your own
 editor; type there to set keys of your own, and your text wins over Defaults,
 key by key. **Use Defaults** clears your own text for that file, so after
-**Save** it follows Defaults again. Comments and order stay as you type them; each
+**Save** it follows Defaults again; **Follow Defaults**, at the panel's foot,
+does that for every file at once. Comments and order stay as you type them; each
 YAML file has **Format** (two spaces deep) and is formatted on save, and a
 line that does not parse is named under its box and nothing is saved. A
 refusal from the console that names a file is said under that file's box too,
-its tab opened; any other is a red toast. Saved, and restoring the shipped
-default, are toasts.
+its tab opened; any other is a red toast. Saved, and following Defaults
+again, are toasts.
 
 There is one editor per file, plus two more tabs:
 
@@ -656,7 +649,7 @@ console, so every homepage gets it until you change it. It gives:
 - a blurred, dimmed background, once Look has an image;
 - resources, date and search widgets along the top.
 
-**Restore default** puts its settings and widgets back in the
+**Restore default**, in Defaults, puts its settings and widgets back in the
 editors. Nothing changes until you choose **Save**. Services, bookmarks and
 CSS are left alone.
 

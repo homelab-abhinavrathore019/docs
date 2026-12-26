@@ -105,7 +105,7 @@ Jellyfin's admin user and password (`media`, `downloaders`), and
 A value has the same name in every stack that uses it.
 
 A field using a shared value reads **Shared value** on the stack's page and
-in the create-stack dialog (**Shared value `<name>`** when the shared value has
+in the create-stack dialog (**Shared value: `<name>`** when the shared value has
 another name than the field). It is read-only and links to the shared value. A field that holds its own value
 under the name of a shared value, with a different value, is marked
 **Differs from its shared value** with a **Link** action that makes it
@@ -313,10 +313,13 @@ Pick a stack under *Stacks* in the menu. Its page shows:
   shows its dropdown here, marked **changed, not applied** until the stack is
   applied. On every stack except `automation`, each section (for example
   *Postgres* or *Redis*) is its own bordered card with a heading.
-- **Copy**: hovering or focusing a field shows a copy icon beside its key and
-  beside its value, taking no room while hidden; on the *Variables* list, a
-  row's copy button opens a menu of its **Key** and **Value** instead. A secret copies without ever being shown. A picked entry (a
-  token from a credential set) copies its key only.
+- **Copy**: hovering or focusing a field shows one copy button at the end of
+  its value box, taking no room while hidden. It opens a menu of the
+  field's **Key** and **Value**, the same menu a row of the *Variables* list
+  opens. A secret shows masked in the menu and copies whole, without ever
+  being drawn. **Value** stays listed but can't be picked while the console
+  holds no value, and for a picked entry (a token from a credential set),
+  which copies its key only.
 - **History**: every change applied to this stack, with the value before and
   after. See [activity](/docs/console/activity/).
 
