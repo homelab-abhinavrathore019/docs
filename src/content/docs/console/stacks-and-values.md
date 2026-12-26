@@ -230,10 +230,15 @@ reload.
   before the next starts. Stacks another one reaches go first (from its
   `*_HOST` values), then by name; the
   console's own stack goes last, and the page waits for the console to come
-  back. **Rollout**, on the Variables page and on each stack it reaches, opens
-  a side panel showing each stack waiting, redeploying, completed, online or
-  failed, with the time and the reason. Closing the panel does not stop the
-  rollout, and it carries on if the console restarts.
+  back. **Redeploy N stacks** opens a side panel with one row per stack: a
+  mark at the left (a turning mark while it is worked on, a green check once
+  online, a red cross if it failed, a grey dot otherwise), the stack's name,
+  its status under the name (*Redeploying…*, *Starting…*, *Online*, or the
+  reason it failed), and a timer on the right that counts up while the stack
+  is worked on and stops at its final time. A stack the run has not reached
+  yet shows how it is running now. Pressing **Redeploy** on a stack the run is
+  sending opens that run again. Closing the panel does not stop the rollout,
+  and it carries on if the console restarts.
   - **Checked first.** Before any stack is sent, every stack it would
     redeploy is checked for its required values. If any misses one, nothing
     is sent: a red toast names each stack and the values it misses, and the
@@ -274,7 +279,7 @@ created, so you never paste it. Postgres reads it only at its first start, so:
   Type a new password or generate one; the next step lists the stacks it will
   update. Postgres is changed in place and keeps running, the new password is
   checked by logging in with it, then it is stored and the stacks using it
-  are rolled out to, shown in the **Rollout** panel, which opens by itself.
+  are rolled out to, shown in the rollout panel, which opens by itself.
   The apps keep running on their own database accounts. If the rollout halts
   at a stack, **Retry** it, or **Roll back**: the old password goes back into
   Postgres, then the stacks already updated are rolled back to it.
@@ -387,7 +392,7 @@ redeploy it there, or open the console on the LAN at its address, read from
 `networking`'s `HOST_IP` and `CONSOLE_HOST_PORT`). When a required value is
 missing, the panel's first row says so in red and **Start** is held, so
 nothing is sent. After **Start**, the console is always the last stack in the
-run. While it restarts, its row says *Restarting · reconnecting…*; when the
+run. While it restarts, its row says *Restarting…*; when the
 new console answers, the page reloads, the panel opens again on the same
 rollout, and the row turns online only once the console's container is
 healthy, then a toast says the redeploy finished. If it has not answered after
@@ -427,14 +432,16 @@ Console stack's **⋯** menu on *Stacks* (above **Delete stack**), the row's
 - **Pull & redeploy** downloads every image again first, like Portainer's
   *Pull and redeploy*. In a run of several stacks, every one is pulled.
 
-Neither asks in a dialog. Each opens the **Rollout** side panel on a plan,
-with nothing sent yet:
+Neither asks in a dialog. Each opens the rollout side panel on a plan,
+with nothing sent yet. Each row shows how that stack is running now
+(*Online*, *Starting…*, *Stopped*, *Unhealthy* with the reason, or *Not in
+Portainer*):
 
-1. The stack you pressed it on is first, marked *Waiting*.
+1. The stack you pressed it on is first.
 2. When other running stacks use a shared value it uses and still run an
    older value, a line says so (*2 other stacks use values you changed*) and
-   each is listed as an optional tick, unticked. **Tick all** ticks them all
-   (then reads **Untick all**). Tick the ones to redeploy with it.
+   each is listed as an optional tick, unticked. The box on that line ticks
+   them all, or unticks them. Tick the ones to redeploy with it.
 3. If any stack you chose is missing a required value, the first row says so
    in red (*Nothing sent*, naming each stack and value) and **Start** is held.
    Untick it, or fill the value on its page.
@@ -553,7 +560,7 @@ has **Save**, **Redeploy** and **Pull & redeploy**:
 3. Choose **Redeploy** to send the saved values to Portainer, or **Pull &
    redeploy** to also download every image again first. Both send what is
    saved, never what is on screen: with unsaved edits they wait, saying *Save
-   your changes first*. They open the **Rollout** side panel on a plan, as in
+   your changes first*. They open the rollout side panel on a plan, as in
    [redeploy a stack](#redeploy-a-stack): this stack first, other stacks
    using a value you changed as optional ticks, and **Start** to send.
    Portainer redeploys each stack from its branch with the saved values,

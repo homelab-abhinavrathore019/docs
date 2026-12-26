@@ -152,12 +152,14 @@ credential set is listed in *Settings* → *Git credentials*.
 From here on, every stack is created **from the console**. The quickest way is
 **Deploy missing**, in the header of the **Stacks** list. It shows only while
 the console holds values for stacks Portainer does not have. It opens the
-**Rollout** side panel, the same panel a changed shared value rolls out in, on
+rollout side panel, the same panel a changed shared value rolls out in, on
 the plan: the missing stacks in the order the run takes them, each with the
 required values it still needs and a **Fill in** link to its page, then
 **Start** and **Reload**. Nothing runs until **Start**; then it creates them
-one at a time. **Rollout** on the Stacks list, on Variables and on each
-stack's page opens the panel again. Closing it does not stop the run.
+one at a time. Each stack is one row: a mark at the left (a turning mark
+while it is worked on, a green check once online, a red cross if it failed),
+its name, its status under the name, and a timer counting up on the right.
+Closing the panel does not stop the run.
 
 **The run works out its own order** from the stacks' compose files and
 values; the numbered sections below are per-stack checks, not an order to
@@ -198,9 +200,9 @@ What the run does and does not do:
   restarts, and Activity records it.
 
 The panel ends the run with **Steps only you can do**, the sign-ins no run can
-do for you. See [the manual checklist](#the-manual-checklist). The list is in
-the panel at any time, folded when no run has just finished, and **Rollout**
-in the Stacks list's header opens the panel even with nothing missing.
+do for you. See [the manual checklist](#the-manual-checklist). The list is
+part of **Deploy missing** only: folded under the plan, and open on its own
+when a run creating stacks finishes.
 
 You can also create one stack at a time with **Create a stack**: the stack's
 name, `https://github.com/<your-org>/<stack>`, branch `<deploy-branch>`, and
