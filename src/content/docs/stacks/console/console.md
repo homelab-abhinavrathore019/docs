@@ -23,9 +23,9 @@ back in if the proxy or sign-in services are down.
 ## Before you deploy
 
 Nothing. The console's compose names no lab network: it starts on its own
-stack's default network. Once you save the two network names in **Settings →
+stack's default network. Once you save each lab network's name in **Settings →
 Lab networks** (or on its own stack page), the console makes each missing one
-through Portainer and joins its own container to both, under its
+through Portainer and joins its own container to each, under its
 `CONSOLE_HOST` name. They are the shared network `homelab-net` (named by
 `HOMELAB_NETWORK`), where the console reaches each homepage and each app by
 name, and the automation link, `automation-net` (named by
@@ -102,7 +102,7 @@ Do these in order, over the LAN at `http://<your-nas>:<CONSOLE_HOST_PORT>`:
    (restart the stack in Portainer to open it again).
 2. **Connect to Portainer.** The amber *Finish the required settings.*
    banner's **Open Settings** goes to Settings' **Portainer** row, which opens
-   the dialog; add Git credentials there next, as both are required. Enter
+   the side panel; add Git credentials there next, as both are required. Enter
    Portainer's admin username and password once (the console creates its own
    Portainer API key and keeps only that), or paste an access token
    ([Portainer's access-token docs](https://docs.portainer.io/api/access)).

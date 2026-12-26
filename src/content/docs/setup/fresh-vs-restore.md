@@ -25,7 +25,7 @@ database, so they are not in it.
 You need three things by hand:
 
 1. **The Portainer admin login** (or an access token), for the *Connect to
-   Portainer* dialog. You
+   Portainer* side panel. You
    enter it once before the restore and once after, because the restored key
    belongs to the old Portainer.
 2. **The backup repository's token**, to read the backup. A Git credential set

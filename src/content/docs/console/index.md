@@ -59,7 +59,7 @@ The menu on the left holds:
 | Groups | Groups of people, and so the personas they can sign in as; what each may open and which homepage it picks. |
 | Apps | The app catalogue every homepage takes its apps from. |
 | Homepages | Every homepage: its apps, look and icon, and which groups pick it. |
-| Settings | One table in three groups, each row saying its state now and opening its own side panel (`#settings/<section>`). *Console*: General (name, default branch and lab address), Console configuration (the file the console runs on). *Security*: Your sign-in, Console addresses (the addresses the console takes changes at; empty means the check is off), Backups. *Connections*: Tailnet, Git credentials, Lab networks (the two network names; saving them makes and joins the networks, and a failed join shows on the row), Telegram bots. |
+| Settings | One table in three groups, each row saying its state now and opening its own side panel (`#settings/<section>`). *Console*: General (name, default branch and lab address), Console configuration (the file the console runs on). *Security*: Your sign-in, Console addresses (the addresses the console takes changes at; empty means the check is off), Backups. *Connections*: Tailnet, Git credentials, Lab networks (each lab network's name; saving them makes and joins the networks, and a failed join shows on the row), Telegram bots. |
 | Documentation | These pages. |
 
 A **Create a stack** button sits on every screen.

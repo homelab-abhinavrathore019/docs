@@ -11,7 +11,7 @@ required settings, with [Git credentials](/docs/console/credentials/). Right
 after you claim the console, one amber banner says *Finish the required
 settings.* and names what is still needed (*Portainer · Git credentials*).
 Its **Open Settings** opens Settings at the first red row. The **Portainer**
-row, under Connections, opens the **Connect to Portainer** dialog.
+row, under Connections, opens the **Connect to Portainer** side panel.
 
 Until every required setting is done, Settings marks the missing ones red,
 the sidebar's Settings has a red dot, and the screens that need them (Stacks,
@@ -54,7 +54,7 @@ A failure is a red toast that stays, with the reason; see
 
 The Portainer row in Settings, **Connect** on Networks, and **Connect** on the
 *Portainer unreachable* banner (the only banner that still has one) open the
-same dialog.
+same side panel.
 
 ## The Docker environment
 
@@ -89,4 +89,4 @@ dot, and Settings' Portainer row says *Not connected* in red.
 - **After restoring a backup.** The restored key belongs to the old Portainer.
 - **When Portainer refuses the key**, for example after it was revoked.
   Portainer counts as missing again: the banner names it, and its Settings
-  row says *Key refused · replace it* and opens the dialog.
+  row says *Key refused · replace it* and opens the side panel.

@@ -68,7 +68,7 @@ thing you type into Portainer.
    Stacks and the other lab screens are held until Portainer and Git
    credentials are done. Its **Open Settings** opens
    Settings at the first red row: the **Portainer** row opens the *Connect to
-   Portainer* dialog. Type its address, `host.docker.internal:<port>` with the
+   Portainer* side panel. Type its address, `host.docker.internal:<port>` with the
    port you published Portainer on (it is filled in only when a port is
    already saved); **Connect** saves that port as the console stack's
    `PORTAINER_HOST_PORT`, and Portainer stays on the banner until it is saved.
@@ -109,7 +109,7 @@ More: [console stack](/docs/stacks/console/).
    credential set that can read the repository works instead of a token.
 2. Sign in again, with the username and authenticator you used when that backup
    was taken. The restore replaced the login you made in step 2.
-3. Connect Portainer again in the *Connect to Portainer* dialog. The restored
+3. Connect Portainer again in the *Connect to Portainer* side panel. The restored
    key belonged to the old Portainer, and the new one refuses it.
 
 **Starting fresh:** there is nothing to restore. Any value a stack already holds

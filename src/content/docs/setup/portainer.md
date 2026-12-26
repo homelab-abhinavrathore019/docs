@@ -140,7 +140,7 @@ Portainer has its own login.
    once; a restart prints a new one.
 4. Create the admin user. The password needs at least 12 characters;
    Portainer refuses shorter ones. Keep the username and password: you type
-   them once into the console's **Connect to Portainer** dialog. Or make an
+   them once into the console's **Connect to Portainer** side panel. Or make an
    access token for the console instead (*My account* → *Access tokens*; see
    [Portainer's access-token docs](https://docs.portainer.io/api/access)).
 
@@ -164,7 +164,7 @@ joins them once you save their names in **Settings → Lab networks**.
 
 Once you are the console's super admin, an amber banner says *Finish the
 required settings.* Its **Open Settings** opens Settings at the **Portainer**
-row, which opens the **Connect to Portainer** dialog (add
+row, which opens the **Connect to Portainer** side panel (add
 [Git credentials](/docs/console/credentials/) next; both are required):
 
 - **Address**: filled with `host.docker.internal:<PORTAINER_HOST_PORT>`, the
