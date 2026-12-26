@@ -206,7 +206,9 @@ when a run creating stacks finishes.
 
 You can also create one stack at a time with **Create a stack**: the stack's
 name, `https://github.com/<your-org>/<stack>`, branch `<deploy-branch>`, and
-the credential set. The console sends the stack's values in the same step.
+the credential set. That adds it to the console only; **Go to stack** opens its
+page, where you check its values, and **Deploy** there creates it in
+Portainer. See [Create a stack](/docs/console/stacks-and-values/#create-a-stack).
 
 Each step below says how to check it worked. In the Rollout panel, the same
 point is the stack's row turning *Online*.

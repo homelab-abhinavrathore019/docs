@@ -318,27 +318,56 @@ For a first setup, **Deploy missing**, in the Stacks list's header, creates
 every missing stack in order for you.
 See [Deploy missing](/docs/setup/order/#steps-4-to-11-in-one-run-deploy-missing).
 To create one stack on its own, use the **Create a stack** button, on every
-screen.
+screen. It opens a side panel on the Stacks screen. Creating a stack takes
+three steps:
+
+1. **Create stack** adds the stack to the console. Nothing reaches Portainer
+   yet.
+2. **Go to stack** opens the stack's page. Check its values there: fill in
+   each field marked *Missing*, then **Save**.
+3. **Deploy**, on the stack's page, creates it in Portainer.
+
+The panel's fields:
 
 - **Name**: type it as you would say it; a faint line under the label shows
   the stack name it makes (*Media Archive* makes `media-archive`), by the same
   rule as a group's id; an underscore becomes a dash too, so `media_sync`
   makes `media-sync`. Portainer keeps that name for the stack's life. Use
-  the repository's name, for example `databases`. A name already taken is
-  caught before anything is cloned.
-- **Repository (HTTPS)**: `https://github.com/<your-org>/<stack>`.
+  the repository's name, for example `databases`. A name the console or
+  Portainer already has is refused.
+- **Repository (HTTPS)**: filled in with the repository beside the lab's own,
+  `https://github.com/<your-org>/<stack>`, and tagged *default*. Type another
+  address to use that one instead.
 - **Branch or tag**: filled in from the **Default deploy branch** in
   [general settings](/docs/console/#general-settings); usually
   `<deploy-branch>`.
 - **Credential set**: which [Git credential set](/docs/console/credentials/)
-  clones it. *None* works only for a public repository. The set in
-  *Settings* (Git credentials) then lists this stack.
+  clones it, the default set to start with. *None* works only for a public
+  repository. The set in *Settings* (Git credentials) then lists this stack.
 
-Portainer clones the repository and starts the services. In the same step the
-console generates any missing secret and sends every value it holds for that
-stack, each shared value as it is now, so containers never start on blank
-settings.
-After a create, **Open stack** closes the dialog and opens the new stack's page.
+**Create stack** reads the stack's compose file from that repository and
+branch. Each value it reads that the lab already holds as a shared value
+(such as `TZ` or `PUID`) is filled in and linked. The panel then says, for
+example, *media added. Check its values, then deploy.* and offers **Go to
+stack**; it does not move you on its own.
+
+Until it is deployed, the stack is listed under *Stacks* as **Not in
+Portainer**. Its page works like any other: fields, *Missing* marks and
+**Save**. Its **Deploy** (on the page, or in the row's **⋯**) opens the
+rollout panel on creating just that stack, and shows the repository and branch
+it will come from. Nothing is sent until you press **Start**. **Deploy** is
+held while the page has unsaved changes or a required value is blank, and
+says which.
+
+The console remembers the repository, branch and credential set you typed
+until the stack is deployed. If the console restarts before then, it uses the
+ones it fills in by default (the repository beside the lab's, the Default
+deploy branch, the default set). **Deploy missing** uses the same remembered
+choices.
+
+When Portainer creates it, the console generates any missing secret and
+sends every value it holds for that stack, each shared value as it is now, so
+containers never start on blank settings.
 
 ## A stack's page
 
@@ -375,7 +404,8 @@ form to just those.
 *Stacks* lists every compose project on the machine, with its **Source**:
 
 - **Console**: a stack Portainer runs, which the console sets values for and
-  applies to.
+  applies to. A stack the console holds that Portainer does not have yet is
+  listed here too, as **Not in Portainer**, with **Deploy** in its **⋯**.
 - **External**: a compose project Portainer did not create (Portainer calls
   it *Limited*). Its page shows its containers, their state, image and
   created date, and no values. Each container has a **⋯** menu: **Stop** and
