@@ -43,8 +43,8 @@ have no default: the console starts with them empty, shows them *Missing* on
 its own stack page, and refuses its own redeploy until they are filled there;
 **Connect to Portainer** saves `PORTAINER_HOST_PORT`. Change them later on the console
 stack's own page in the console. Saving there only stores them; **Redeploy**
-sends them, asking first, then redeploys the console and reloads once it
-answers:
+opens the rollout side panel on a plan, sends them on **Start**, then
+redeploys the console and reloads once it answers:
 
 | Variable | Meaning |
 |---|---|

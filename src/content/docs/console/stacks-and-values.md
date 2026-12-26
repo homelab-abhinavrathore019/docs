@@ -379,16 +379,19 @@ switch off the page you are using is refused: **Delete** is shown disabled,
 saying why, and the server refuses stopping or removing its containers.
 **Save** on its page only stores the values, as on any stack: nothing is sent
 to Portainer and the console keeps running. **Redeploy** and **Pull &
-redeploy**, on its page and its row, ask first: *The console restarts; this
-page reloads when it is back.*, with a warning that a wrong value can leave the
-console unreachable and how to get back in (change the console stack's values
-in Portainer's own screens and redeploy it there, or open the console on the
-LAN at its address, read from `networking`'s `HOST_IP` and
-`CONSOLE_HOST_PORT`). When a required value is missing, the question names it
-and the redeploy button is held, so nothing is sent. Confirmed, it redeploys
-the console and shows *Redeploying the console* until the new console answers,
-then reloads the page. If it has not answered after 5 minutes, the dialog says
-so, with the same way back in.
+redeploy**, on its page and its row, open the rollout side panel like any
+stack's (see [redeploy a stack](#redeploy-a-stack)), with one plain line above
+**Start**: a wrong value can leave the console unreachable, and how to get
+back in (change the console stack's values in Portainer's own screens and
+redeploy it there, or open the console on the LAN at its address, read from
+`networking`'s `HOST_IP` and `CONSOLE_HOST_PORT`). When a required value is
+missing, the panel's first row says so in red and **Start** is held, so
+nothing is sent. After **Start**, the console is always the last stack in the
+run. While it restarts, its row says *Restarting · reconnecting…*; when the
+new console answers, the page reloads, the panel opens again on the same
+rollout, and the row turns online only once the console's container is
+healthy, then a toast says the redeploy finished. If it has not answered after
+5 minutes, a dialog says so, with the same way back in.
 **Revert** on its *History* tab, for an apply or one value, lists the values
 going back, warns the same way and waits the same way. When a
 shared value the console uses is sent out, the console is updated last, after
@@ -415,32 +418,46 @@ outside any compose project, are not listed.
 
 ## Redeploy a stack
 
-When containers come back broken, say after the NAS restarts from a crash, a
-Console stack's **⋯** menu on *Stacks* offers two cures, above **Delete stack**:
+Every Redeploy goes the same way, wherever you press it: a stack's page, a
+Console stack's **⋯** menu on *Stacks* (above **Delete stack**), the row's
+**Apply** when it is behind, or the console's own stack. There are two:
 
 - **Redeploy** pulls the stack's branch and recreates every container with
   the images already on the NAS.
 - **Pull & redeploy** downloads every image again first, like Portainer's
-  *Pull and redeploy*.
+  *Pull and redeploy*. In a run of several stacks, every one is pulled.
 
-Both ask once (*Every container restarts.*), then the row shows a spinner
-until the stack has settled: it has containers and none is still being
-created, restarting or starting its healthcheck. A toast then says it
-redeployed, or gives Portainer's reason. If a container turns unhealthy or
-exits with an error the wait ends there and the toast names it; after three
-minutes it ends with *still deploying, check it in a moment*. A failure, or
-a container that came up unhealthy, is a red toast. One that carries a reason
-from outside the console (Portainer's answer, a container's health) or a
-technical one stays until you close it with ×; a plain failure leaves with
-the done toasts. Every toast waits while you point at it or it has focus,
-and closes at once on ×. A success is green with a tick, a failure red with an alert mark, and
-*still deploying* is plain, as it is not yet either. They send
-exactly the environment Portainer already holds: nothing from the console's
-store, so values you saved but did not send stay that way (use **Redeploy** on
-the stack's page to send them). Each run, done or
-failed, is an entry in *Activity* and the stack's *History* naming who ran
-it. `networking` can be redeployed; Foundation and External rows cannot, and
-a stack with no git origin shows both disabled with the reason.
+Neither asks in a dialog. Each opens the **Rollout** side panel on a plan,
+with nothing sent yet:
+
+1. The stack you pressed it on is first, marked *Waiting*.
+2. When other running stacks use a shared value it uses and still run an
+   older value, a line says so (*2 other stacks use values you changed*) and
+   each is listed as an optional tick, unticked. **Tick all** ticks them all
+   (then reads **Untick all**). Tick the ones to redeploy with it.
+3. If any stack you chose is missing a required value, the first row says so
+   in red (*Nothing sent*, naming each stack and value) and **Start** is held.
+   Untick it, or fill the value on its page.
+4. **Start**, at the bottom of the panel with **Cancel**, sends the run.
+   **Cancel** closes the panel and sends nothing.
+
+The run then shows in the same panel, one stack at a time: each is sent, and
+the next starts only once it is online (its containers running and healthy,
+or running when they have no healthcheck). The panel's top line counts how
+many are online; the list scrolls, with the stack being redeployed kept in
+view. The console, when in the run, goes last (see the console's own stack
+above). The stacks' rows and services update as each step moves. A toast says
+when it started, when every stack is online, or where it stopped and why; a
+stop is a red toast that stays until you close it, and the stopped row offers
+**Retry**. Closing the panel does not stop the run.
+
+Each stack is sent what the console has saved for it; a stack the console
+holds no values for is redeployed with the environment Portainer already has.
+Values Portainer holds that the console does not are left in Portainer as
+they are. Each run is an entry in *Activity* and each stack's *History*,
+naming who ran it. `networking` can be redeployed; Foundation and External
+rows cannot, and a stack with no git origin shows both disabled with the
+reason. While a run is going, another Redeploy is refused, naming it.
 
 ## Delete a stack
 
@@ -531,29 +548,30 @@ has **Save**, **Redeploy** and **Pull & redeploy**:
 3. Choose **Redeploy** to send the saved values to Portainer, or **Pull &
    redeploy** to also download every image again first. Both send what is
    saved, never what is on screen: with unsaved edits they wait, saying *Save
-   your changes first*. Portainer redeploys the stack from its branch with the
-   saved values, which keeps it deployed from Git, and recreates its
-   containers. This also ships whatever has landed on the branch since the last
-   deploy, and *History* records it as *redeployed*. A stack not deployed from
-   Git (made in Portainer's editor or from an uploaded file) has no branch: its values are updated
-   in place, its containers recreated, and *History* records it as *applied*.
-   The button stays busy until the stack has settled, as for the row menu's
-   redeploy below, then says what Portainer did, which container is
-   unhealthy, or that it is still deploying. If the stack cannot be read back
-   to show it, the page says so and offers **Show result**. *History* names
-   which of the two ran.
+   your changes first*. They open the **Rollout** side panel on a plan, as in
+   [redeploy a stack](#redeploy-a-stack): this stack first, other stacks
+   using a value you changed as optional ticks, and **Start** to send.
+   Portainer redeploys each stack from its branch with the saved values,
+   which keeps it deployed from Git, and recreates its containers. This also
+   ships whatever has landed on the branch since the last deploy, and
+   *History* records it as *redeployed*. A stack not deployed from Git (made
+   in Portainer's editor or from an uploaded file) has no branch: its values
+   are updated in place, its containers recreated, and *History* records it
+   as *applied*.
 4. Leaving the page or switching to *History* with unsaved edits asks first;
    **Discard changes** drops them, **Keep editing** keeps them.
 
 What Redeploy and Pull & redeploy check first:
 
-- **Values Portainer holds that the console does not.** They are listed by
-  name before anything is sent. **Redeploy anyway** leaves them in Portainer as they are; nothing is removed. **Cancel**
-  sends nothing. A value you removed in the console is not listed here: the
-  redeploy removes it (see [remove values](#remove-values)).
-- **Values other stacks copy.** As for any apply, the console shows which
-  stacks it will also update and waits for you to accept. See
-  [shared values](#shared-values).
+- **Missing required values.** Every stack in the run is checked before any
+  is sent; one missing a value is the panel's red first row, and **Start**
+  is held.
+- **What the compose file says.** If the console read the stack's compose
+  file from Portainer's copy because the branch could not be read, or could
+  not read it at all, the plan says so; **Start** still sends.
+- **Values Portainer holds that the console does not.** They are left in
+  Portainer as they are; nothing is removed. A value you removed in the
+  console is removed (see [remove values](#remove-values)).
 - **A stack Portainer does not have.** The redeploy is refused with *Create this stack
   first*: creating a stack already sends its saved values.
 
