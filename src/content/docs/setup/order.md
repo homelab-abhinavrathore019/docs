@@ -49,9 +49,7 @@ thing you type into Portainer.
    Use `https://github.com/<your-org>/console`, branch `<deploy-branch>`,
    compose path `docker-compose.yml`. Add Git credentials if the repository is
    private. **Add its two start-up values**: `HOMELAB_ROOT` and
-   `CONSOLE_HOST_PORT` (or *Load
-   variables from .env file* with the console's `.env.example`). Each is
-   required; without one, Portainer's deploy fails and names it. Its container
+   `CONSOLE_HOST_PORT`, typed in. Each is required; without one, Portainer's deploy fails and names it. Its container
    port and host have defaults (`4321`, `console`). Deploy it.
    The console stack's other values have no default: the console starts with
    them empty, and you fill them on its own stack page once you are signed in
@@ -122,7 +120,7 @@ are yours alone, and the console fills in the rest:
   have a compose default (the image's port, the container's name); a saved
   value wins. Any other value the console has not saved shows
   as *Missing* on its stack's page, and Apply, Redeploy and Deploy missing stop,
-  naming it. Each stack's `.env.example` lists the lab's values: your data
+  naming it. The values you enter: your data
   folder (`HOMELAB_ROOT`), the NAS's tailnet name and LAN address, your media
   and download folders, admin emails, every port, image version, user ID and
   time zone, and the outside tokens a stack needs (Telegram, Claude). It is a
@@ -136,8 +134,8 @@ are yours alone, and the console fills in the rest:
   are kept once in the console and used by every stack that needs them.
 
 Each value carries one of these badges on the stack's screen, and each stack's
-repository has an `.env.example` with the same marks (`# required`,
-`# generated`). The stack pages in these docs say what each variable means. See
+repository has an `.env.example`, a template of its keys with placeholders and
+the same marks (`# required`, `# generated`). The stack pages in these docs say what each variable means. See
 [stacks and values](/docs/console/stacks-and-values/).
 
 Either way, add a [Git credential set](/docs/console/credentials/) if your

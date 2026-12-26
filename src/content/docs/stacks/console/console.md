@@ -35,9 +35,7 @@ console reaches it at its published port (below), and Caddy, on the host
 network, reaches the console at `CONSOLE_HOST_PORT`.
 
 Create the stack with its **two start-up values** (`HOMELAB_ROOT`,
-`CONSOLE_HOST_PORT`), typed in or
-loaded with *Load variables from .env file* from the console's `.env.example`.
-Each is required: without one, the deploy fails and names it.
+`CONSOLE_HOST_PORT`), typed in. Each is required: without one, the deploy fails and names it.
 `CONSOLE_CONTAINER_PORT` and `CONSOLE_HOST` have defaults (`4321`, `console`);
 add them only to change them. Its other values
 have no default: the console starts with them empty, shows them *Missing* on
@@ -66,8 +64,7 @@ Portainer, not your browser's. The console stack maps `host.docker.internal` to
 the NAS (`extra_hosts: host.docker.internal:host-gateway`, which needs Docker
 20.10 or newer on Linux), so Portainer joins no lab network.
 
-The rest are required too, filled on the console stack's own page; the
-console's `.env.example` lists the lab's values:
+The rest are required too, filled on the console stack's own page:
 
 | Variable | Meaning |
 |---|---|
@@ -89,8 +86,7 @@ In Portainer, add a stack from a git repository:
 
 1. **Repository:** `https://github.com/<your-org>/console`, branch `<deploy-branch>`.
 2. **Compose path:** `docker-compose.yml`.
-3. **Environment variables:** the two start-up values above (or *Load variables from .env
-   file* with `.env.example`).
+3. **Environment variables:** add the two start-up values above.
 4. Turn on automatic updates if you want pushes to redeploy it.
 5. Deploy.
 

@@ -48,11 +48,11 @@ Listed in the order you deploy them.
   compose default (the image's port, the container's name), and a saved value
   wins. Every other port, image version and user ID is a value you set on the
   stack's page, take from Portainer or import from a backup, and a missing one
-  stops the deploy and names the key. Each stack's `.env.example` lists the
-  lab's values, and the ports follow one scheme where each stack owns a range.
+  stops the deploy and names the key. The ports follow one scheme where each
+  stack owns a range.
   The console generates the secrets.
 - **Settings live in the console.** No stack keeps a `.env` file in Git. Each
-  stack's repository has an `.env.example` listing its variables; the console
-  holds the values and sends them to Portainer. The one thing outside any
+  stack's repository has an `.env.example`, a template listing its variables
+  with placeholders, never values; the console holds the values and sends them to Portainer. The one thing outside any
   stack is [Portainer](/docs/setup/portainer/), which you install by hand
   before the console exists.

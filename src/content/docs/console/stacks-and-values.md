@@ -5,8 +5,9 @@ sidebar:
   order: 3
 ---
 
-Every stack's settings are **values**: the variables listed in its
-repository's `.env.example`. The console holds them and sends them to
+Every stack's settings are **values**: the variables its compose file reads,
+listed with placeholders in its repository's `.env.example` (a template, never
+values). The console holds them and sends them to
 Portainer as the stack's environment. Compose fills them into the compose file,
 so a value can set a port, an image tag or a folder path as well as a
 container's own settings.
@@ -21,8 +22,7 @@ tap it (it stays open until you tap away or press Escape).
   default. Only container ports and hosts have a compose default (the image's
   port, the container's name), so every other value comes from the console:
   folders, addresses, admin emails, outside tokens, and every published port,
-  image version, user ID and time zone (each stack's `.env.example` lists the
-  lab's). The asterisk
+  image version, user ID and time zone. The asterisk
   says why it is required, for example when a service needs a value the stack
   could deploy without.
 - **Missing**, an amber mark: a value the compose file reads without a
@@ -81,9 +81,9 @@ kept in Settings. See
 [stacks pick a credential](/docs/console/credentials/#stacks-pick-a-credential).
 
 The same marks are in each repository's `.env.example`: `# required` and
-`# generated` on the line above a key, and every other key shows the lab's
-value, to enter in the console (compose has no default, except for container
-ports and hosts).
+`# generated` on the line above a key. Every key there holds a placeholder,
+never a value: the values are entered in the console (compose has no default,
+except for container ports and hosts).
 
 ## Shared values
 

@@ -103,7 +103,7 @@ or as part of the **Deploy missing** run. You set only the required values:
 | `HOST_IP` | required | Your NAS's LAN address, for example `192.168.1.20`. |
 | `MEDIA_LIBRARIES` | required | Your media folders (see [media libraries](#media-libraries)). |
 
-Everything else is required too: the lab's values are in the stack's
-`.env.example`, or the console generates them. A few (sign-in clients not made
+Everything else is required too: you enter them in the console, or the
+console generates them. A few (sign-in clients not made
 yet, remote shares) may be saved blank. Each
 container's page lists its values.

@@ -63,8 +63,8 @@ very few of them yourself:
 | Kind of value | Where it comes from |
 |---|---|
 | Your data, media and download folders, the NAS's tailnet name and LAN address, admin emails | You type them: they are *required*. |
-| Image versions (`*_VERSION`) | *Required*, with no default in compose. Each stack's `.env.example` lists the tag the lab runs; enter those in the console. Portainer's tag is picked when you install it by hand, and the console's Node version is in git (`site/Dockerfile`). |
-| Ports, user IDs, time zone | *Required* too, except container ports (`*_CONTAINER_PORT`), which default to the image's port. Each stack's `.env.example` lists the lab's; enter those in the console. A missing one stops the deploy and names it. |
+| Image versions (`*_VERSION`) | *Required*, with no default in compose: enter the tag to run in the console. Portainer's tag is picked when you install it by hand, and the console's Node version is in git (`site/Dockerfile`). |
+| Ports, user IDs, time zone | *Required* too, except container ports (`*_CONTAINER_PORT`), which default to the image's port. Enter them in the console; the ports follow the [port scheme](/docs/setup/ports-and-access/). A missing one stops the deploy and names it. |
 | Database and admin passwords, Authentik's secret key and bootstrap token, the arr apps' API keys and Seerr's API key, qBittorrent's password | The console *generates* them the first time it creates the stack. |
 | The database password, the arr keys, an app's port: any value more than one stack uses | Kept once in the console as a *shared value*, under one name, and used by every stack that needs it. |
 | Single sign-on client IDs and secrets | Created in Authentik once it is up. Optional until then. |
@@ -82,8 +82,9 @@ So the rhythm is:
 
 Help along the way:
 
-- **Each stack's repository has an `.env.example` listing its variables**, with
-  `# required` and `# generated` marks. It is the checklist.
+- **Each stack's repository has an `.env.example`**, a template listing every
+  variable with a placeholder (never a value), with `# required` and
+  `# generated` marks. It is the checklist of keys; the values go in the console.
 - **Each value has a badge.** The console marks every value *required*,
   *generated* or *shared*, every value the compose file reads and the console
   has not saved as *Missing*, and every value that is still unset. A missing

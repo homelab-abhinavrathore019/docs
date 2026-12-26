@@ -22,9 +22,8 @@ already have.
 
 Every value comes from the console. Container ports and hosts have defaults
 (the image's port, the container's name); any other missing value stops the
-deploy and names it. The lab's values are in the stack's
-`.env.example`; generated ones are made by the console when it first creates
-the stack.
+deploy and names it. Generated ones are made by the console when it first
+creates the stack.
 
 | Variable | Required? | Meaning |
 |---|---|---|

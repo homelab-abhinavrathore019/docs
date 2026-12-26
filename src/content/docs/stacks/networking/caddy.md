@@ -43,8 +43,8 @@ Every app follows the same pattern as Jellyfin and Emby. Its site listens on
 `<APP>_HTTPS_PORT`, which belongs to this stack, and forwards to
 `<APP>_HOST_PORT`, a shared value the app's own stack uses too:
 `SONARR_HOST_PORT` with downloaders, `IMMICH_HOST_PORT` with media-sync, and so on. On this stack those fields read
-**Shared value**; change the port on the Variables page (Kind *Shared*). The full list, with the lab's values, is in the
-repository's `.env.example`. See [ports and access](/docs/setup/ports-and-access/).
+**Shared value**; change the port on the Variables page (Kind *Shared*). The full list of ports is in
+[ports and access](/docs/setup/ports-and-access/).
 
 ## First-time setup
 

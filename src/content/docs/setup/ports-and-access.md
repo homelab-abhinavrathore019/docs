@@ -28,8 +28,7 @@ internet at any point.
 A container port (`*_CONTAINER_PORT`) defaults to its image's port; a saved
 value wins. Every other port is a required value: the console holds each one,
 and a missing one stops the deploy and names the key.
-Each stack's `.env.example` lists the lab's ports, and they come from one
-scheme: each stack owns a two-digit prefix, and inside it every app's ports
+The lab's ports (in the [table below](#ports-in-use)) come from one scheme: each stack owns a two-digit prefix, and inside it every app's ports
 are worked out from the app's usual port:
 
 - **HTTP port** = the prefix, then the last three digits of the app's usual
