@@ -353,14 +353,14 @@ Under them is the same **Apps** section as in Edit, empty at first: **Add
 apps** opens the catalogue on top (`#homepages/create/add`), and the apps
 picked show by category, to drag into order, with their **Widget** switch and
 **Remove**. Then choose **Add homepage**. It is created with those apps in
-that order, or with none, and the
-[shipped default](#the-shipped-default) raw config, and its container is
+that order, or with none, and no raw config of its own, so it follows the
+[raw config in Defaults](#raw-config-in-defaults). Its container is
 deployed once. If another service on the NAS already holds the port, the
 deploy fails and a red message names the port: give the homepage another port
 in its Edit panel.
 
-A new group's own homepage, and a fresh console's `default`, start with no
-port, so they are not deployed until you give one in Edit.
+A fresh console has no homepages, and a new group makes none. Add one when you
+need it.
 
 ### Edit a homepage
 
@@ -491,8 +491,8 @@ the dropdown, or **None**, and choose **Save homepage**.
   group's people then see that widget's data. Picking **None** asks for no
   code.
 - Leaving a homepage never deletes it.
-- A new group gets a homepage of its own, named after it. Pick another, or
-  None, at any time.
+- A new group picks no homepage. Its people land on their page in the
+  console until you pick one.
 
 If a group picks a homepage that shows apps the group cannot open, its row on
 *Groups* carries the badge **Shows apps it cannot open**, naming them when you
@@ -500,10 +500,13 @@ hover it, and its Homepage panel says the same. The apps stay on the homepage;
 opening one shows the not-allowed page. Add the apps to the group's *Apps*
 list, or take them off the homepage.
 
-### The Default homepage
+### Homepages from before
 
-**Default** starts with no apps; tick the apps it shows, as on any other
-homepage. Only `admins` picks it.
+A console that had a homepage named **Default** keeps it on upgrade, with its
+apps, look and picks. Its raw config is copied into
+[Defaults](#raw-config-in-defaults) once, so every homepage gets it; Default
+keeps its own copy too. Delete it, or clear its raw config, when you no longer
+need it.
 
 **A new app shows on no homepage** until you tick it on one. No homepage
 follows the catalogue.
@@ -514,7 +517,8 @@ You can merge homepages by having several groups pick one.
 
 **Defaults** opens *Shared defaults*: what every homepage falls back on, the
 default palette, mode and background, for any homepage whose own look leaves
-them empty.
+them empty, and the [raw config every homepage gets](#raw-config-in-defaults).
+**Save defaults** keeps both and writes every homepage again.
 
 The lab's address is not per homepage: every homepage sits behind the one
 homepage address. It is in
@@ -548,9 +552,27 @@ HTTPS port, not at its link, when it is not named on the shared network.
 
 ## Raw config
 
+Raw config is text in gethomepage's own formats, laid over what the console
+writes. It comes in two layers: the raw config in **Defaults**, which every
+homepage gets, and each homepage's own, which wins over Defaults key by key.
+
+### Raw config in Defaults
+
+**Defaults** on *Homepages* holds, under the look, the same tabs as a
+homepage's raw config (below). A fresh console starts it with the
+[shipped default](#the-shipped-default). **Save defaults** writes every
+homepage again, and a homepage follows every later change for each file it has
+no text of its own in. **Restore default** works here too, and **Effective**
+shows the files a homepage with no apps and no text of its own gets.
+
+### A homepage's own raw config
+
 **Raw config** in a homepage's menu opens a wide panel with your own text for
-that homepage, in gethomepage's own formats. It is laid over what the console
-writes, and your text wins. Comments and order stay as you type them; each
+that homepage. A new homepage's files start empty, so it follows Defaults.
+Each file's tab shows the text it gets **From Defaults** above your own
+editor; type there to set keys of your own, and your text wins over Defaults,
+key by key. **Use Defaults** clears your own text for that file, so after
+**Save** it follows Defaults again. Comments and order stay as you type them; each
 YAML file has **Format** (two spaces deep) and is formatted on save, and a
 line that does not parse is named under its box and nothing is saved. A
 refusal from the console that names a file is said under that file's box too,
@@ -574,6 +596,9 @@ reads its files again. It asks for no code: raw config cannot add a widget or
 carry a key.
 
 ### How it merges
+
+The console writes its files, the Defaults' text is laid over them, then the
+homepage's own text over that, each layer by these rules:
 
 - **settings**: merged key by key, deeply. A list replaces the list. `layout`
   merges per group of apps.
@@ -622,8 +647,8 @@ Unknown keys are kept with a warning, since gethomepage ignores them.
 
 ### The shipped default
 
-Every new homepage starts from the shipped default raw config. So did
-Default, if its raw config was empty at the upgrade. It gives:
+The raw config in Defaults starts from the shipped default on a fresh
+console, so every homepage gets it until you change it. It gives:
 
 - boxed groups of apps side by side in columns of equal height, up to four;
 - status dots;
