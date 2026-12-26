@@ -127,8 +127,21 @@ is first created; while a stack using them runs (or Portainer cannot say), a
 change to the value or to a field's link is refused, with the reason, on every
 path. Only the guided password change on the databases screen gets through.
 
-On the Variables page every variable is one list with *Variable*, *Stack*,
-*Value* and *State* columns. **Kind** picks what it lists:
+On the Variables page every variable is one list with *Variable*, *Stack* and
+*Value* columns. A dot before each name says where it stands; hover it for why:
+
+- red, *Missing*: a required value with nothing saved, as Redeploy would
+  refuse it. A required value never saved is listed too, empty, so it can be
+  found and filled. A key with a compose default is never Missing;
+- amber, *Changed*: saved, but Portainer runs another value (not deployed yet);
+- green, *Live*: Portainer runs the saved value.
+
+When Portainer could not be read there is no dot, and the hover says so. A
+secret's value stays masked; one with nothing saved, or picked from Settings,
+says where its value comes from in the Value cell instead.
+
+**State** filters by those three, beside **Stack** and **Kind**. **Kind**
+picks what it lists:
 
 - *All*: every variable of every stack, secrets first. A secret's value is
   masked; a plain one is shown.
