@@ -468,6 +468,16 @@ Values with another source cannot be ticked: passwords with their own action,
 a picked credential's value, and values the console sets. A field using a
 shared value can be removed; its link goes with it.
 
+To remove just one value, use the **✕** at the right end of its name row,
+on every value Select could tick. It does what ticking that value alone and
+**Remove 1 value** does. The value's name is then struck through, its left
+edge turns red and its box goes read-only. The ✕ becomes a **restore** arrow
+that brings back that one value, as **Discard changes** would. A toast says
+each step. On a value you added by hand and have not saved yet, the ✕ takes
+it out of the form instead. The ✕ and the restore are icons only; their
+names (*Remove KEY*, *Restore KEY*) show on hover and are read by screen
+readers.
+
 - Removing is part of the unsaved changes: **Save** stores it, **Discard
   changes** brings the values back.
 - **The next Redeploy removes them from Portainer too.** It names them as
@@ -575,7 +585,8 @@ action cannot be added by hand; the form says why. The added value joins the
 form: **Save** stores it, **Discard changes** drops it. Ticked **Secret**, it
 is hidden on screen, in *History* and listed under the Variables page's
 *Secrets* kind from then on.
-After saving it stays in that section.
+After saving it stays in that section. A value added by hand can be moved
+only once it is saved.
 
 **Moving a value to another section, or to another place in its own.** Drag
 a value by its grip (⋮⋮, before its name) to any place in any section card,
