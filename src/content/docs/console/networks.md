@@ -106,8 +106,9 @@ A network key two stacks hold alike is linked by the console to a shared
 value, and its row is locked. It is picked in the shared value's editor on
 **Variables**, with the same box. A name Docker has no network for says *Save
 makes it*: after the usual preview, the console makes that network first, as
-the stack declaring the key would (internal or not), then rolls the value
-out. While the list cannot be read, a changed name cannot be saved yet.
+the stack declaring the key would (internal or not), then stores the value;
+the stacks join it when redeployed (**Redeploy N stacks** in the shared
+value's panel). While the list cannot be read, a changed name cannot be saved yet.
 Clearing the value is allowed, but nothing fills it: the key is required, so
 the next deploy of a stack holding it stops and names the key until a name is
 set again.
@@ -118,17 +119,18 @@ A network Docker has, named by a shared value, has **Rename**. Type the new
 name and press Enter (or **Rename**). The console then:
 
 1. makes the new network, as the stack declaring the key would make it;
-2. changes the shared value to the new name and rolls it out: every stack
-   using it is redeployed onto the new network one after another, the console
-   last, exactly as a shared value changed on **Variables**. The rollout panel
-   opens over this screen and shows each stack's progress;
+2. changes the shared value to the new name and stores it. Nothing is
+   redeployed: the stacks using it move onto the new network when redeployed,
+   for example with **Redeploy N stacks** in the shared value's panel on
+   **Variables**, which does them one after another, the console last, and
+   shows each stack's progress in the rollout panel;
 3. leaves the old network alone. Once the stacks have moved, it shows under
    **Leftovers**, empty, and you remove it with **Remove**. Nothing is removed
    for you.
 
 If a stack's redeploy fails, the rollout stops there, as it does on
 **Variables**: the new network stays, nothing is removed, and the rollout
-panel offers retry and roll back. If Docker will not make the new network,
+panel offers retry. If Docker will not make the new network,
 nothing is changed and a toast gives Docker's own words.
 
 Rename is held, with the reason, on a key no shared value holds (a key only

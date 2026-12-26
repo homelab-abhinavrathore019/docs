@@ -42,8 +42,9 @@ add them only to change them. Its other values
 have no default: the console starts with them empty, shows them *Missing* on
 its own stack page, and refuses its own redeploy until they are filled there;
 **Connect to Portainer** saves `PORTAINER_HOST_PORT`. Change them later on the console
-stack's own page in the console (saving there asks first, then redeploys the
-console and reloads once it answers):
+stack's own page in the console. Saving there only stores them; **Redeploy**
+sends them, asking first, then redeploys the console and reloads once it
+answers:
 
 | Variable | Meaning |
 |---|---|

@@ -87,7 +87,8 @@ thing you type into Portainer.
    makes each named network that is missing and joins its own container to it,
    listing each step in a **Steps** side panel, ticked or crossed with its
    reason. One short toast ends the save ("Saved, 2 networks joined."), red
-   and staying when a step failed. No redeploy is needed, and the console joins again by itself after
+   and staying when a step failed. A save that finds the console already on
+   every named network has nothing to list: it shows its toast alone. No redeploy is needed, and the console joins again by itself after
    every restart. When `HOMELAB_NETWORK` is saved the banner goes. See
    [the console's own networks](/docs/console/networks/#the-consoles-own-networks).
 6. **Optional: name the console and pick the branch.** In *Settings* →

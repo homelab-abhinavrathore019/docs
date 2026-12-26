@@ -26,9 +26,14 @@ tap it (it stays open until you tap away or press Escape).
   says why it is required, for example when a service needs a value the stack
   could deploy without.
 - **Missing**, an amber mark: a value the compose file reads without a
-  default that the console has not saved. Apply, Redeploy and Deploy missing stop, naming it, until it
-  is saved. A value saved blank is empty on purpose and goes, where the
-  compose file allows it; where it does not, the deploy stops naming it.
+  default that the console has not saved. The mark follows what you type,
+  before you save. **Save** never stops on it: you can save part of a stack's
+  values and finish later. Apply, Redeploy, Pull & redeploy, creating a stack,
+  Deploy missing, a shared value's **Redeploy N stacks** and a rollout's
+  **Retry** stop, naming it, until it is saved; one that sends several stacks
+  checks them all first and sends none. A value saved blank is empty on
+  purpose and goes, where the compose file allows it; where it does not, the
+  deploy stops naming it.
 - **generated**: no mark of its own. A secret the console makes once, when the
   stack is first created, from a cryptographic source. It carries the secret
   mark, is masked on screen, never written to the activity record, and never
@@ -145,7 +150,7 @@ changed and saved as on the stack's page: a secret stays masked until you
 reveal it, the stack then needs a redeploy (a foundation stack's save is only
 kept by the console, and says so; the console's own save there is only kept
 too, and says to redeploy the console from its stack page, where the guarded
-save and redeploy are), closing with unsaved changes asks first,
+redeploy is), closing with unsaved changes asks first,
 and a value the stack's page would not edit (picked, changed through its own
 action, using a shared value, set by the console, or anything while Portainer
 is unreachable) is shown read-only, saying why. A shared value's row opens its own side panel. The arrow icon at
@@ -182,10 +187,10 @@ reload.
   When they differ, Link lists each value with the stacks holding it (a
   secret's hidden) and the one you pick wins for all. Before any stack's
   value changes, Link lists each one, old value → new (a secret's stacks
-  named, its values never shown), and says they are redeployed one after
-  another; **Confirm** links them and starts a rollout of the stacks whose
-  value moved (see **Rollout** below), and **Cancel** changes nothing. A
-  locked stack is linked in the store but not redeployed. When no value
+  named, its values never shown). **Confirm** links them in the store and
+  sends nothing; the stacks whose value moved take it when redeployed, for
+  example with the shared value's **Redeploy N stacks** (see **Rollout**
+  below). **Cancel** changes nothing. When no value
   changes, Link links at once. To undo it on one stack, choose
   **Type a value** there.
 - **Same keys link by themselves.** When the console starts, and after a
@@ -194,8 +199,8 @@ reload.
   exists, else the one (non-blank) value they all hold. Only stacks in
   Portainer count, nothing is sent to them, and no stack's value changes this
   way. A stack holding a different value keeps **In N stacks**; **Link** there
-  lists what changes for you to confirm, and the stacks it changes are
-  rolled out to. To keep one stack apart, choose
+  lists what changes for you to confirm, and the stacks it changes take it
+  when redeployed. To keep one stack apart, choose
   **Type a value** there: that field is never linked by itself again, though
   it still offers the link, and linking it by hand lets it join again.
 - **A new stack takes the lab's value.** Creating a stack, a key the lab
@@ -208,11 +213,15 @@ reload.
   and the value changed, the console first lists each of them and whether
   Portainer runs it, in a panel on top of the form
   (`#variables/<id>/edit/preview`); nothing is sent yet, and × or the
-  browser's Back returns to the form as you typed it. **Update stacks** stores
-  the value and starts a rollout. A stack Portainer does not run keeps the
-  value and gets it when it is next created or applied. Each stack's History
-  records the change, naming the shared value.
-- **Rollout.** The console rolls a changed value out itself, one running
+  browser's Back returns to the form as you typed it. **Save** there stores
+  the value, and nothing more: no stack is redeployed and nothing is sent to
+  Portainer. Each stack takes it when it is next redeployed or created. Each
+  stack's History records the change, naming the shared value.
+- **Redeploy N stacks**, beside **Save** in a shared value's panel, sends the
+  saved value to the running stacks that use it and do not run it yet (N
+  counts them). It is held, saying why, while the form has unsaved changes or
+  when every running stack already runs the value.
+- **Rollout.** **Redeploy N stacks** rolls the saved value out, one running
   stack at a time: each is pulled and redeployed (a git stack from its
   branch), then waited on until its containers are running and healthy,
   before the next starts. Stacks another one reaches go first (from its
@@ -222,14 +231,19 @@ reload.
   a side panel showing each stack waiting, redeploying, completed, online or
   failed, with the time and the reason. Closing the panel does not stop the
   rollout, and it carries on if the console restarts.
+  - **Checked first.** Before any stack is sent, every stack it would
+    redeploy is checked for its required values. If any misses one, nothing
+    is sent, and a red toast names each stack and the values it misses.
   - **It halts at the first stack that fails**; the stacks after it wait. The
     failed stack's fields go back to its old value, showing as differing.
-    **Retry** carries on from that stack.
+    **Retry** checks the stacks still to go the same way, then carries on
+    from that stack.
   - **Roll back** is offered beside Retry when an admin password change
     halted (see below).
-  - **One at a time.** While a rollout runs, any change that would start
-    another (a shared value, the admin password, Link, Finish updating) is
-    refused before anything is stored, in a red toast naming the one running.
+  - **One at a time.** While a rollout runs, another (Redeploy N stacks, the
+    admin password, Finish updating, Deploy missing), and a save of a shared
+    value or a Link that stacks use, is refused before anything is stored or
+    sent, in a red toast naming the one running.
   - Each outcome is a toast, and History records the rollout.
 - **Delete one** only when no field uses it. While fields do, Delete says
   which stacks; choose **Type a value** on those fields first. Deleting asks
@@ -358,16 +372,18 @@ The console's own stack, `console`, is a **Console** stack (known by its
 linked to shared values and redeployed like any other stack's. Only what would
 switch off the page you are using is refused: **Delete** is shown disabled,
 saying why, and the server refuses stopping or removing its containers.
-**Save** on its page asks first: it lists each change, old → new, warns that
-a wrong value can leave the console unreachable, and says how to get back in
-(change the console stack's values in Portainer's own screens and redeploy it
-there, or open the console on the LAN at its address, read from `networking`'s
-`HOST_IP` and `CONSOLE_HOST_PORT`). **Save** then stores
-the values, redeploys the console and shows *Redeploying the console* until the
-new console answers, then reloads the page. If it has not answered after 5
-minutes, the dialog says so, with the same way back in. **Redeploy** and
-**Pull & redeploy**, on its page and its row, ask the same way (*The console
-restarts; this page reloads when it is back.*) and wait the same way.
+**Save** on its page only stores the values, as on any stack: nothing is sent
+to Portainer and the console keeps running. **Redeploy** and **Pull &
+redeploy**, on its page and its row, ask first: *The console restarts; this
+page reloads when it is back.*, with a warning that a wrong value can leave the
+console unreachable and how to get back in (change the console stack's values
+in Portainer's own screens and redeploy it there, or open the console on the
+LAN at its address, read from `networking`'s `HOST_IP` and
+`CONSOLE_HOST_PORT`). When a required value is missing, the question names it
+and the redeploy button is held, so nothing is sent. Confirmed, it redeploys
+the console and shows *Redeploying the console* until the new console answers,
+then reloads the page. If it has not answered after 5 minutes, the dialog says
+so, with the same way back in.
 **Revert** on its *History* tab, for an apply or one value, lists the values
 going back, warns the same way and waits the same way. When a
 shared value the console uses is sent out, the console is updated last, after
