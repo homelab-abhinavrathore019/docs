@@ -65,16 +65,17 @@ Create and Remove are for admins.
 ## The console's own networks
 
 The console's compose names no lab network: its stack starts on its own
-default network. You save the two names, `HOMELAB_NETWORK` (for example
-`homelab-net`) and `AUTOMATION_NETWORK` (for example `automation-net`), in
-**Settings → Lab networks** or on the console stack's own page. Until both are
-saved, *Lab networks* is on the amber *Finish the required settings.* banner.
+default network. You name each lab network in **Settings → Lab networks** or
+on the console stack's own page: today `HOMELAB_NETWORK` (for example
+`homelab-net`) and `AUTOMATION_NETWORK` (for example `automation-net`). Until
+every lab network is named, *Lab networks* is on the amber *Finish the required
+settings.* banner.
 
 Saving them needs no redeploy. Through Portainer, the console then:
 
 1. makes each network that is missing (`automation-net` internal). A network
    that already exists is used as it is;
-2. joins its own container to both, under its `CONSOLE_HOST` name, so
+2. joins its own container to each, under its `CONSOLE_HOST` name, so
    homepages and other stacks reach it by that name.
 
 Each network gets its own toast. A failure is a red toast that stays until you
