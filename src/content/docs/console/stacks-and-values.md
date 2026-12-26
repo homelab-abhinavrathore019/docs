@@ -335,9 +335,10 @@ The panel's fields:
   makes `media-sync`. Portainer keeps that name for the stack's life. Use
   the repository's name, for example `databases`. A name the console or
   Portainer already has is refused.
-- **Repository (HTTPS)**: filled in with the repository beside the lab's own,
-  `https://github.com/<your-org>/<stack>`, and tagged *default*. Type another
-  address to use that one instead.
+- **Repository (HTTPS)**: starts empty; type or paste the stack's repository,
+  for example `https://github.com/<your-org>/<stack>`. The console never
+  guesses it, and **Create stack** stays held until it is filled. Pasting an
+  address that names a branch (`…/tree/<branch>`) fills the branch too.
 - **Branch or tag**: filled in from the **Default deploy branch** in
   [general settings](/docs/console/#general-settings); usually
   `<deploy-branch>`.
@@ -360,10 +361,14 @@ held while the page has unsaved changes or a required value is blank, and
 says which.
 
 The console remembers the repository, branch and credential set you typed
-until the stack is deployed. If the console restarts before then, it uses the
-ones it fills in by default (the repository beside the lab's, the Default
-deploy branch, the default set). **Deploy missing** uses the same remembered
-choices.
+until the stack is deployed. If the console restarts before then, it no longer
+knows the repository: **Deploy** is held with *Repository not known: add it
+again.* and **Add again** beside it reopens the Create stack panel with the
+name filled in. Type the repository (and branch or set, if not the defaults)
+and press **Create stack**; the stack's saved values stay as they are.
+**Deploy missing** uses the same remembered choices: a stack whose repository
+is not known is listed with **Add again** and left out of the run, and the
+rest are created.
 
 When Portainer creates it, the console generates any missing secret and
 sends every value it holds for that stack, each shared value as it is now, so
