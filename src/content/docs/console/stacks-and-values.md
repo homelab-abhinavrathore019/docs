@@ -767,6 +767,26 @@ added by hand moves once it is saved. A value the compose file needs moves in
 the form and is filed there when **Save** stores its value; until it has one,
 its move stays marked and Save says it needs a value first.
 
+**Folding sections.** Each section's name is a toggle, as a category's is on
+the Apps page: press it to fold the section to its heading, again to open it.
+The faint count beside the name says how many values it holds. **Collapse
+all**, above the sections, folds every one; once all are folded it reads
+**Expand all**. Folds are not remembered: the page opens with every section
+open.
+
+**Renaming a section.** The **⋯** at the end of a section's heading has
+**Rename…**, which opens a side panel with the section's name, ready to type
+over; press Enter (or **Rename**). A blank name, one over 60 characters or one
+another section already has (in any case) is refused with the reason; a new
+case of its own name is fine. The rename is held until **Save** like a move:
+a toast says it is not saved yet, and **Discard changes** puts the old name
+back. Save stores the new name on every value in the section, a section
+built from a name prefix included. A value that only shows its compose
+default is stored with that default, so its section can be, as for a moved
+one. A value moved into or out of the section before the rename keeps its
+move. Sections cannot be put in another order: they come in the order of
+their names.
+
 **Not validated.** A value the stack's draft schema does not know (added by
 hand, filled in for the compose file, adopted from Portainer, or any value of
 a stack with no form schema) carries the ⓘ *no format check* mark, before and
