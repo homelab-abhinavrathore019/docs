@@ -325,12 +325,7 @@ After a create, **Open stack** closes the dialog and opens the new stack's page.
 Pick a stack under *Stacks* in the menu. Its page shows:
 
 - **Services**, each with its state and image, and where the stack was deployed
-  from (repository, branch and commit). The rows are the stack's own
-  containers: a helper that ran once and exited cleanly shows *completed*.
-  While a container is still starting, the page keeps reading the lab every
-  few seconds until it settles (for up to two minutes), so a page opened
-  mid-deploy, such as the reload after the console redeploys itself, does not
-  stay on *starting*.
+  from (repository, branch and commit).
 - **Configuration**: every value, grouped. Unset values carry an *unset* badge.
   Secret values are masked, with a button to show them. A picked credential
   shows its dropdown here, marked **changed, not applied** until the stack is
