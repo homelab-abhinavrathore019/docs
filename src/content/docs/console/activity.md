@@ -13,8 +13,7 @@ sidebar:
 | Sign-ins | `#activity/sign-ins` | Sign-ins, wrong codes, lockouts and changes to how people sign in. |
 
 The two records are kept apart. Changes are kept; sign-in entries older than 90
-days are removed each day. Old links to `#history` and `#signins` open their
-tab.
+days are removed each day. `#history` opens Changes.
 
 ## Changes
 

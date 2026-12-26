@@ -160,8 +160,7 @@ top says why, and the Stack filter says it could not read its options. Kind
 itself; each names the stacks the console records as using it, and one with
 none recorded says *usage not known* rather than *not used yet*. Stacks already read stay on screen.
 The kind is part of the address (`#variables?kind=shared`), so it survives a
-reload; the old `#secrets` and `#shared-values` addresses open the matching
-kind.
+reload.
 
 - **Use one on a stack.** Beside any field you can edit, the link icon
   (*Shared value*) opens a short menu: **Type a value**, then each shared

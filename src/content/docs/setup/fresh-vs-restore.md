@@ -36,10 +36,8 @@ Then:
 
 1. In *Settings* → *Backups*, enter the repository and token, then the
    passphrase. Pick a restore point and choose **Restore**.
-   Backups go to `console/console-backup.enc` in the repository. If nothing is
-   there yet, the list looks at the older file name,
-   `console/stack-config.enc.json`, and says which file it found the restore
-   points in.
+   Backups go to `console/console-backup.enc` in the repository. A backup
+   made by another console version is refused, never upgraded.
 2. Sign in again, with the username and the authenticator (or recovery code)
    you used when that backup was taken.
 3. Connect Portainer again.

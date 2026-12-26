@@ -182,9 +182,6 @@ row, which opens the **Connect to Portainer** side panel (add
 - **Connect** runs the same checks, stores the key in the console's store and
   makes sure the lab's network is there.
 
-The old `bootstrap` stack's move is kept as a record in
-[moving off bootstrap](/docs/setup/move-off-bootstrap/).
-
 ## Good to know
 
 - The console's store is the source of truth for every stack's settings;

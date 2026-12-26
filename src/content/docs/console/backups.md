@@ -107,10 +107,14 @@ beside it, `console.db-wal` (recent writes) and `console.db-shm`.
 
 Each backup is a commit in the repository, so each one is a restore point.
 
-The console looks for restore points at the backup file. If it finds none
-there, it looks at `console/stack-config.enc.json`, the file older consoles
-backed up to, so a fresh console still finds older backups. The summary says
+The console looks for restore points at the backup file. The summary says
 which repository and file the restore points were found in.
+
+A backup made by another console version is refused, never upgraded, and the
+store you have is kept. Its store is refused with "This console.db was
+written by another console version (schema `<n>`). This console opens only a
+store it created: start from an empty data folder."; a backup in another
+format with "That is not a console backup this version can read."
 
 1. In the restore points table, choose a point, or **Restore** from its **⋯**
    menu. **Name it**, in the same menu, keeps a label on one you may want later.

@@ -12,8 +12,8 @@ for each stack, not an order to follow by hand.
 The steps are the same for a **first-ever setup** and a **rebuild from a
 backup**, except at step 3. Where they differ, each step says so. The
 [first setup or restore](/docs/setup/fresh-vs-restore/) page explains the two
-flows side by side. Already running an older version of the lab? See
-[upgrading an existing lab](#upgrading-an-existing-lab) at the end.
+flows side by side. There is no upgrade path from an earlier version of the
+lab: see [no upgrade path](#no-upgrade-path) at the end.
 
 ## 1. Portainer, by hand
 
@@ -36,9 +36,6 @@ There is no stack and no `.env` for it.
 
 **You'll know it worked when** Portainer's page opens over your home network
 and you can sign in to it.
-
-Moving a lab that still runs the old `bootstrap` stack? See
-[moving off bootstrap](/docs/setup/move-off-bootstrap/).
 
 ## 2. console, once in Portainer
 
@@ -434,147 +431,8 @@ On a fresh setup, take a backup as soon as the values are in: *Settings* →
 of every value in the lab, generated secrets included. See
 [backups](/docs/console/backups/).
 
-## Upgrading an existing lab
+## No upgrade path
 
-For a lab deployed before defaults, generated secrets and provisioners. The
-running apps keep their data. These steps keep the console's values in step
-with what the apps already use.
-
-Before you start:
-
-- Check the NAS runs **Docker Engine 25 or later**: `docker version`. The media
-  libraries' compose setting `recursive: writable` needs it.
-- **Still running the `bootstrap` stack?** Move off it first, with its own
-  checked steps: [moving off bootstrap](/docs/setup/move-off-bootstrap/). The
-  steps below assume Portainer is installed by hand and Tailscale runs in
-  `networking`.
-- **Image versions need nothing from you in the console.** When the upgraded
-  console first starts it adds every stack's `*_VERSION` values to the stacks
-  it already holds, with the tags the lab runs; a version you already stored
-  is kept. They reach Portainer with the stack's next apply.
-
-### 1. Set these values in the console first
-
-Do this before any stack redeploys, or the redeploy stops at the first value it
-is missing.
-
-- **media**: set `MEDIA_LIBRARIES` to one entry per folder you used, keeping
-  the folder names the apps know, for example
-  `Movies=/volume1/media/Movies;TV Shows=/volume1/media/TV Shows;Extra=/volume1/media-extra`.
-  If you used a remote share, list `<REMOTE_SHARE_ROOT>/<name>` as an entry
-  too (see the next step). Remove `MEDIA_ROOT` and
-  `MEDIA_ROOT_EXTRA`. Jellyfin and Emby see the same `/media/<Name>` folders
-  as before, so their libraries need no change.
-- **media**: if `REMOTE_CIFS_TARGET` is set, move the remote share to the
-  list. Set `REMOTE_SHARE_ROOT` to a new folder for the shares (for example
-  `/volume1/remote`), which must not be the old folder or contain it, and
-  `REMOTE_SHARES` to `<name>=<user>@<host>/media server`
-  with the old `REMOTE_CIFS_USER` and `REMOTE_TAILSCALE_IP`, point the
-  `MEDIA_LIBRARIES` entry that named the old folder at
-  `<REMOTE_SHARE_ROOT>/<name>` keeping its name, then remove the three old
-  values. After media deploys, unmount the old folder once, since the new
-  helper leaves it bound until the NAS reboots. Media's README, "Upgrading from
-  one remote share", has the steps and the command.
-- **media**: if Jellyfin and Emby already have an admin, set
-  `JELLYFIN_ADMIN_USER`/`JELLYFIN_ADMIN_PASSWORD` and
-  `EMBY_ADMIN_USER`/`EMBY_ADMIN_PASSWORD` to it. Otherwise the provisioner
-  reports `skipped: can't sign in` and changes nothing.
-- **downloaders**: back up Seerr's config folder before it first runs,
-  because Seerr converts it one way (the console adds `SEERR_VERSION` itself,
-  see above). If Qui signed in through Authentik, set
-  `QUI_OIDC_ENABLED=true`.
-- **downloaders**: set `SONARR_API_KEY`, `RADARR_API_KEY`, `PROWLARR_API_KEY`,
-  `BAZARR_API_KEY` and `SEERR_API_KEY` to the keys the apps already have
-  (each app's **Settings → General**). If automation already holds them, the
-  console takes automation's keys rather than generating new ones.
-- **databases**: check that the stored `POSTGRES_PASSWORD` is the one Postgres
-  really uses. It is locked once the stack is deployed.
-
-#### Seerr's new name
-
-Seerr's container, data folder and values were called `jellyseerr-jellyfin` and
-`JELLYSEERR_*`; they are now `seerr` and `SEERR_*`. Ports do not change.
-
-- The console renames the values it stores on its first start after the
-  upgrade, in every stack, keeping secrets as secrets. The next apply of
-  downloaders, networking and automation sends the `SEERR_*` names.
-  An apply adds and updates Portainer's copy of a stack's environment but never
-  removes from it, so Portainer keeps the old `JELLYSEERR_*` entries. Compose no
-  longer reads them and the console does not show them; delete them in
-  Portainer's stack editor if you want them gone.
-- **Before downloaders deploys**, on the NAS: stop the Seerr container, back up
-  `${HOMELAB_ROOT}/jellyseerr-jellyfin/config`, then move
-  `${HOMELAB_ROOT}/jellyseerr-jellyfin` to `${HOMELAB_ROOT}/seerr`. Otherwise
-  Seerr starts empty.
-- **After the deploy**, change any link inside an app that points at
-  `jellyseerr-jellyfin:<SEERR_CONTAINER_PORT>` (for example a Sonarr or Radarr connection or a
-  webhook to Seerr) to `seerr:<SEERR_CONTAINER_PORT>`.
-- Once upgraded, the console's store cannot be opened by an older console. To
-  go back, restore a backup taken before the upgrade.
-
-### 2. Deploy in this order
-
-1. **console**: it makes its proxy secret on its first start.
-2. **downloaders** and **databases**: their app ports become local-only, so
-   only Caddy reaches them.
-3. **networking**, applied from the console (next section).
-4. **automation** and **media**.
-5. **auth**, **media-sync** and **monitoring**.
-
-### 3. Redeploy networking from the console
-
-Between the console deploy and networking's, sign-in and changes through Caddy
-(`:<CONSOLE_HTTPS_PORT>`) are refused, and so are apps guarded by the console's sign-in. Use
-`http://<your-nas>:<CONSOLE_HOST_PORT>` meanwhile.
-
-**Redeploy networking from its page in the console** (**Redeploy**, which
-sends the console's values), not with Portainer's own redeploy.
-Portainer keeps whatever environment it holds, so networking carries the
-console's proxy secret only after the console has applied it once. After
-restoring a backup made before this upgrade, apply networking again: such a
-backup holds no secret, so the restored console makes a new one.
-
-### 4. Check that the arr keys match
-
-After downloaders deploys, read `docker logs downloaders_repo_sync`. For each of
-Sonarr, Radarr, Prowlarr, Bazarr and Seerr it says the app's key *matches* the
-console's or *differs* from it. The app keeps its own key either way. For one
-that differs, set that key's shared value in the console to the app's own key
-(its **Settings → General**); the console updates downloaders and automation.
-
-### 5. Read the provisioners' logs
-
-- `docker logs media_provisioner`: if Jellyfin's sign-in plugin was missing,
-  the first run installs it and restarts Jellyfin once, which interrupts a
-  stream in progress. `skipped: can't sign in` means the stored admin password
-  is wrong: fix it and redeploy.
-- `docker logs downloaders_provisioner`: a line
-  `failed: existing link doesn't reach <app> (<host>:<port>)` means a link
-  still points at the NAS address and a port that is now local-only. In the
-  app, point it at the container name the line gives, for example
-  `sonarr:<SONARR_CONTAINER_PORT>`, then redeploy. For `skipped: key refused` or
-  `web user differs`, fix the stored value and redeploy.
-
-### 6. Repoint links inside the apps
-
-Settings an app keeps itself that still point at
-`<NAS LAN address>:<port>` stop working once the ports are local-only. Change
-each to the container name:
-
-- Prowlarr's FlareSolverr proxy: `http://flaresolverr:<FLARESOLVERR_CONTAINER_PORT>`.
-- Prowlarr's Sonarr and Radarr apps: `http://sonarr:<SONARR_CONTAINER_PORT>` and
-  `http://radarr:<RADARR_CONTAINER_PORT>`, with Prowlarr itself as `http://prowlarr:<PROWLARR_CONTAINER_PORT>`.
-- Bazarr's Sonarr and Radarr: `sonarr` port `SONARR_CONTAINER_PORT`, `radarr` port `RADARR_CONTAINER_PORT`.
-- Seerr's Sonarr and Radarr servers: the same names and ports.
-- Qui's qBittorrent: `http://qbittorrent:<QBITTORRENT_CONTAINER_PORT>`.
-
-### 7. After the upgrade
-
-- The first sign-in to the upgraded console asks for the code only: leave the
-  username blank. Then fill in your username and email when it asks.
-- Take a fresh console backup.
-- Check that signing in to Seerr through Authentik still works.
-- Reboot the NAS once and check that the libraries come back by themselves:
-  `docker logs media_mount_helper`.
-- Optionally set *Settings* → *General* → **Default deploy branch** to your
-  deploy branch.
+The lab has no upgrade path from an earlier version. The console opens only a
+store it created and refuses a store, backup or data folder another version
+wrote. The first NAS deploy is the first locked version.

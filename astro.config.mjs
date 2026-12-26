@@ -33,7 +33,6 @@ export default defineConfig({
             { label: 'Deploy order', slug: 'setup/order' },
             { label: 'First setup or restore', slug: 'setup/fresh-vs-restore' },
             { label: 'Ports and access', slug: 'setup/ports-and-access' },
-            { label: 'Moving off bootstrap', slug: 'setup/move-off-bootstrap' },
           ],
         },
         {

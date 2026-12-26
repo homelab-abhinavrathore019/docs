@@ -92,15 +92,9 @@ sign-in is still admin/admin.
   yet; each is added with one click.
 - An empty list means the check is off: the Settings row and the panel say so
   as a warning.
-- While an old `CONSOLE_HOSTS` value in the console's stack in Portainer
-  holds addresses the list does not, the panel offers them, one click each or
-  **Add all**. Once they are all on the list it stops asking Portainer. If
-  Portainer cannot be reached while the list is empty, it says so.
 - The first address you add also adds the one this page is open at, first,
   and the message says so: a list without it would stop this page changing
   anything.
 - Removing the last address asks first, because it turns the check off.
 - A change applies at once, with no restart. A list that leaves out the address
   you are using is refused, so you cannot lock yourself out with it.
-- After upgrading from a console that read `CONSOLE_HOSTS`, open this panel and
-  add the addresses you use.

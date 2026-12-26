@@ -62,6 +62,4 @@ What is left for you: under **Users**, import your Jellyfin users so they can si
   and the automation stack uses the same shared value for the arr agent. It is written into Seerr's
   `settings.json` only when Seerr has none yet; an existing Seerr keeps its own key, so
   set the console's value to the key in **Settings → General** to match.
-- Its data lives in `${HOMELAB_ROOT}/seerr/config`. A lab that ran Seerr under its
-  older name must move that folder before deploying: see
-  [upgrading an existing lab](/docs/setup/order/#upgrading-an-existing-lab).
+- Its data lives in `${HOMELAB_ROOT}/seerr/config`.
