@@ -482,32 +482,24 @@ screen, then deploy again.
 
 Every homepage container runs the same gethomepage version. The console holds
 it, and a new console starts with none: no homepage is deployed until you set
-one. You can set it in two places, which hold the same value:
-
-- **Homepages → Defaults**: the **gethomepage version** box, saved with
-  **Save defaults**;
-- *Updates*, in the **Homepages** row above the containers (the homepage
-  containers are listed there too): **Change** opens a panel.
+one. Its home is **Homepages → Defaults**: the **gethomepage version** box
+shows the saved version, and **Save defaults** stores a new one. While none is
+set, Homepages shows a banner, *Pick a gethomepage version to deploy
+homepages*, with **Set version**, which opens Defaults on that box. You can
+still create and edit homepages meanwhile; each shows *Not deployed*.
 
 Saving a new version only stores it, like any Save: nothing is sent, and each
 homepage still running the old version shows *Not deployed yet* in the
 homepages list.
 
-While no version is set, the Updates row says *Not set*, and nothing deploys a
-homepage. You can still create and edit homepages; each shows *Not deployed*,
-with the reason on hover: "No gethomepage version is set. Set it in Homepages
-→ Defaults or on Updates."
-
-To send it, press **Redeploy N homepages**, by **Defaults** on Homepages or
-on the Updates row (N is how many are behind; the button is held, saying why,
-while none is, or while no version is set). The rollout side panel
-opens on a plan listing each of those homepages, nothing sent yet. **Start**
-redeploys them one at a time on the saved version, each online before the
-next, and a toast says how the run ended. If the console cannot deploy
+To send it, press **Redeploy N homepages** by **Defaults** (N is how many are
+behind; the button is held, saying why, while none is or no version is set).
+The rollout side panel opens on a plan listing each of those homepages,
+nothing sent yet. **Start** redeploys them one at a time on the saved version,
+each online before the next, and a toast says how the run ended. If the console cannot deploy
 homepages here, the plan's first row says *Nothing sent* in red, with the
-reason, and **Start** stays held. The widget
-list in an app's widget panel is for gethomepage v2.6.0; on any other version
-the row says so, as the widget panel does.
+reason, and **Start** stays held. The widget list in an app's widget panel is
+for gethomepage v2.6.0; on any other version the widget panel says so.
 
 ### A group's homepage
 

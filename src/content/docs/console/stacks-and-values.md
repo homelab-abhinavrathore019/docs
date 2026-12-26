@@ -828,13 +828,8 @@ releases itself (at most once an hour) before saying *Current*. *Couldn't
 check* means Portainer or GitHub did not answer, not that it is current. The
 header shows only what is already known and never waits for GitHub.
 
-Under Portainer, a **Homepages** row shows the gethomepage version every
-homepage container runs (*Not set* on a new console; Homepages → Defaults
-edits the same value); the console holds it, and the homepage containers
-are listed with the others below. **Change** opens a side panel for the new
-tag (such as `v2.7.1`); saving only stores it, and **Redeploy N homepages**
-beside it sends it to each homepage still behind, one at a time, through the
-rollout panel. The row shows
-as soon as the version is read, without waiting for the registry check, and
-if the version cannot be read it says so with **Try again**. More in
+Homepage containers are listed with the others. Each one's ⋯ has **Change
+version**, which opens Homepages → Defaults on the gethomepage version, and
+**Redeploy homepages**, which sends the saved version to each homepage still
+behind, one at a time, through the rollout panel. More in
 [The gethomepage version](/docs/console/apps-and-homepages/#the-gethomepage-version).
