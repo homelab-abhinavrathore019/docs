@@ -416,16 +416,12 @@ it will come from. Nothing is sent until you press **Start**. **Deploy** is
 held while the page has unsaved changes or a required value is blank, and
 says which.
 
-The console remembers the repository, branch and credential set you typed
-until the stack is deployed. If the console restarts before then, it no longer
-knows the repository: the header's *Source* and the services table say
-*Repository not known*, **Deploy** is held with *Repository not known: add it
-again.* and **Add again** beside it reopens the Create stack panel with the
-name filled in. Type the repository (and branch or set, if not the defaults)
-and press **Create stack**; the stack's saved values stay as they are.
-**Deploy missing** uses the same remembered choices: a stack whose repository
-is not known is listed with **Add again** and left out of the run, and the
-rest are created.
+The console stores the repository, branch, compose file path and credential
+set with the stack (a reference to the set, never its token), so they survive a
+restart and travel in the backup. **Deploy**, **Deploy missing**, every
+compose read and every **Redeploy** use what is stored. A stack with no stored
+repository says so in the rollout panel (*No repository is stored for this
+stack.*) and at the top of its page, where its compose file cannot be read.
 
 When Portainer creates it, the console generates any missing secret and
 sends every value it holds for that stack, each shared value as it is now, so
@@ -919,7 +915,9 @@ sections with the reason and has no field.
   another section first.
 - When nothing is missing, nothing extra shows. While the file is being read
   no field is marked missing; a file neither the branch nor Portainer could
-  give says so below the sections, with the reason and **Try again**.
+  give says so once, at the top of the stack's page, with the real reason
+  (GitHub's or Portainer's) and one **Try again**. When the value kinds cannot
+  be read either, the same notice says so on a second line.
 
 When required values are missing, an amber **⚠ N missing** chip in the
 *Configuration* toolbar counts them before anything is deployed. Click it for
@@ -950,6 +948,25 @@ linked as after a save.
   Portainer yet, a value a pick fills, or one the console sets itself.
   Clearing a field without saving stores nothing, so it does not count: try
   values freely before **Save**.
+
+**Where a stack comes from.** On the same lab read, a stack Portainer deploys
+from Git that the console holds no repository for gets Portainer's
+repository, branch and compose file path stored, so it reads and redeploys
+like one made with **Create stack**. Where the console and Portainer disagree
+on the repository or the branch, nothing is changed on its own:
+
+- The *Stacks* list shows **Origin differs** on the stack's row. Hovering it
+  names what differs, for example *Branch: console compose-kinds, Portainer
+  silver*.
+- The stack's page shows *Origin differs from Portainer* under its header:
+  only the fields that differ, the console's beside Portainer's.
+  - **Use the console's** opens the rollout panel on a **Redeploy** from the
+    console's branch, held like any Redeploy while a value is *Missing*.
+    Portainer cannot move a stack to another repository, so it is held when
+    the repository differs.
+  - **Use Portainer's** stores Portainer's repository and branch in the
+    console. Nothing is sent to Portainer.
+- Every **Redeploy** sends the branch the console stores.
 
 ### Import from a backup
 
