@@ -587,17 +587,34 @@ Portainer no longer has the stack, because putting values back writes to
 Portainer, and refused once the stack holds values again, because those are
 newer than the delete. Values the delete forgot have to be typed in again.
 
-## Remove values
+## Select, move and remove values
 
-On a stack's page, **Select** under *Configuration* lets you tick values and
-press **Remove N values**; each section also has a tick for all of its values.
-Values with another source cannot be ticked: passwords with their own action,
+On a stack's page, **Select** under *Configuration* puts a tick on every value
+and on each group's heading (it ticks all of that group's values). While it is
+on, a bar shows, laid out like the one under *Apps*:
+
+- **N selected**: how many values are ticked.
+- **Select all** ticks every value, those in folded groups too. With all of
+  them ticked it reads *All N selected*.
+- **Move to…** opens a side panel listing this stack's groups (not the one
+  every ticked value is already in) and **New group…**, which you name in the
+  panel: a blank name, one over 60 characters or one a group already has is
+  held. **Move** moves every ticked value to the end of that group, held until
+  **Save** like a single move, and one toast says *N values moved to Group,
+  not saved yet.* A value that shows its compose default is stored with its
+  group on Save, as a single move does. The ticks clear after the move.
+- **Remove** marks the ticked values removed (see below).
+- **Clear** unticks everything and keeps Select on; it is held while nothing
+  is ticked.
+
+Press **Select** again to leave. Values with another source cannot be ticked:
+passwords with their own action,
 a picked credential's value, and values the console sets. A field using a
 shared value can be removed; its link goes with it.
 
 To remove just one value, use the **✕** at the right end of its name row,
 on every value Select could tick. It does what ticking that value alone and
-**Remove 1 value** does. The value's name is then struck through, its left
+**Remove** does. The value's name is then struck through, its left
 edge turns red and its box goes read-only. The ✕ becomes a **restore** arrow
 that brings back that one value, as **Discard changes** would. A toast says
 each step. On a value you added by hand and have not saved yet, the ✕ takes
@@ -660,7 +677,7 @@ What Redeploy and Pull & redeploy check first:
   not read it at all, the plan says so; **Start** still sends.
 - **Values Portainer holds that the console does not.** They are left in
   Portainer as they are; nothing is removed. A value you removed in the
-  console is removed (see [remove values](#remove-values)).
+  console is removed (see [select, move and remove values](#select-move-and-remove-values)).
 - **A stack Portainer does not have.** The redeploy is refused with *Create this stack
   first*: creating a stack already sends its saved values.
 
