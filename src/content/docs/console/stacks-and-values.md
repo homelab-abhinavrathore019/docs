@@ -85,11 +85,12 @@ An empty value carries no tag. A required one never saved is *Missing* (the
 amber edge); one empty on purpose needs no mark. *Changes deployment* is still
 written out as a badge.
 
-A few values are **picked** rather than typed: a stack picks a Git credential
-for `GITHUB_PAT`, and a Telegram bot for `TELEGRAM_BOT_TOKEN` and
-`TELEGRAM_ALERT_CHAT_ID`. Those fields give way to a dropdown of the entries
-kept in Settings. See
-[stacks pick a credential](/docs/console/credentials/#stacks-pick-a-credential).
+A few values come from a **set** kept in Settings rather than being typed: a
+Git credential fills `GITHUB_PAT`, and a set of a kind you made, such as a
+"Telegram bot", fills that kind's keys. Those fields give way to one row per
+kind, such as *Telegram bot · Default: family alerts bot*, which opens a side
+panel to choose the set. See
+[on a stack's page](/docs/console/credentials/#on-a-stacks-page).
 
 The same marks are in each repository's `.env.example`: `# required` and
 `# generated` on the line above a key. Every key there holds a placeholder,
@@ -332,8 +333,6 @@ reload.
 - **[Import from a backup](#import-from-a-backup)** never fills a field that
   uses a shared value, even an empty one: the shared value owns it. It fills
   only empty fields that use none.
-- **Not covered yet:** automation's settings form does not offer shared
-  values.
 
 ## The database password
 
@@ -449,12 +448,18 @@ Pick a stack under *Stacks* in the menu. Its page shows:
   read, only the existing containers are listed. A helper that ran once and
   finished, such as `repo-sync`, shows a grey ✓ and *completed*; a running
   service has a green dot and a failing one a red dot.
+  **Click a service row** to see only the values that service reads (and the
+  set rows whose keys it reads); **Show all**, or clicking the row again,
+  shows every value. Groups keep their place while narrowed.
+- **Cards** some stacks add above their values, such as the ChatGPT login on
+  `automation`.
 - **Configuration**: every value, grouped. A value the deploy needs and the
   console lacks has the amber *Missing* edge; an empty optional one has no mark.
-  Secret values are masked, with a button to show them. A picked credential
-  shows its dropdown here, marked **changed, not applied** until the stack is
-  applied. On every stack except `automation`, each section (for example
-  *Postgres* or *Redis*) is its own bordered card with a heading.
+  Secret values are masked, with a button to show them. Each set kind the
+  stack reads, Git credentials included, is one row here (see
+  [on a stack's page](/docs/console/credentials/#on-a-stacks-page)), marked
+  **changed, not applied** until the stack is redeployed. Each section (for
+  example *Postgres* or *Redis*) is its own bordered card with a heading.
 - **Copy**: hovering or focusing a field shows one copy button at the end of
   its value box, taking no room while hidden. It opens a menu of the
   field's **Key** and **Value**, the same menu a row of the *Variables* list
@@ -618,8 +623,8 @@ and your current code.
   yourself; the console never deletes one.
 - **Values stay by default.** Re-creating the stack starts from what the
   console holds. Tick **Also forget its values in the console** to clear them;
-  that also clears the stack's Git credential and Telegram bot picks, and each
-  cleared pick is logged as unpicked in *Sign-ins*.
+  that also clears the sets the stack chose (its Git credential included), and
+  each cleared choice is logged as unpicked in *Sign-ins*.
 - **A clean delete just closes.** When every stack is deleted, the dialog
   closes and a toast says so ("media deleted"). When the console refuses the
   delete as a whole, a red toast says why and the dialog stays. From a stack's page, the stack list opens.
@@ -690,11 +695,11 @@ readers.
 - When the compose file still uses a removed value, a warning names it: once
   applied it reads as empty, and a required one fails the deploy.
 
-## Change values and save (every stack except automation)
+## Change values and save
 
-On every stack other than `automation`, the lab's eight and any stack the
-console has no form schema for, every value is an editable field and the stack
-has **Save**, **Redeploy** and **Pull & redeploy**:
+On every stack, `automation` included, and any stack the console has no form
+schema for, every value is an editable field and the stack has **Save**,
+**Redeploy** and **Pull & redeploy**:
 
 1. Edit the values. **Save** becomes available once something has changed;
    **Discard changes** puts the form back to what the console holds.
@@ -909,11 +914,12 @@ the file uses that the console holds no value for shows as a field
 in the *Other* section, among the stack's other values: marked *Missing*, or,
 when the file gives a default, filled with it and a small *default* tag; the
 default is stored only once you change it. A
-value a credential pick fills (`GITHUB_PAT`, the Telegram pair) gets no field:
-the stack's pick dropdown fills it, shown as soon as the compose file reads it,
-and **Redeploy** sends what it picks. Until something is picked, a required one
-is *Missing* in the chip above the values; the Telegram pair is not, while the
-default bot fills it or compose allows it blank. A name the console cannot hold (lower
+key of a set kind (`GITHUB_PAT`, or a kind you made, such as the Telegram
+pair) gets no field: the kind's row fills it, shown as soon as the compose
+file reads it, and **Redeploy** fills the keys from the chosen set, else the
+default set, else blank. A required key left blank that way is *Missing* in
+the chip above the values, and the chip leads to the row; it is not Missing
+while a set fills it or compose allows it blank. A name the console cannot hold (lower
 case) is listed below the sections with the reason and has no field.
 
 - `${VAR}`, `$VAR`, `${VAR:?…}` and `${VAR?…}` are marked *required* (**\***).
@@ -1000,20 +1006,29 @@ imports. The passphrase is used once and never stored.
   Save*; *Nothing filled · no empty field this backup can fill*, when every
   field it had a value for already holds one or uses a shared value; or *This backup has no values for `<stack>`*.
 
-## Change values and apply (automation)
+## Automation's page
 
-1. Edit the values. The bar at the bottom counts changes not yet applied.
-2. Choose **Apply**. The console sends the new values to Portainer,
-   with whatever the stack's picks hold now, and the affected containers are
-   recreated.
-3. **Discard** throws away edits you have not applied.
+`automation` uses the same page as every other stack:
+[change values and save](#change-values-and-save), then **Redeploy**. It has
+no settings form and no **Apply** of its own. What it adds:
 
-Values under *Deployment* recreate the containers when applied. **Redeploy from
-Git** pulls the latest commit on the stack's branch and redeploys it with the
-stored values.
+- **The ChatGPT login** is a card above its values.
+- **`GMAIL_ACCOUNTS`** is always a [list](#list-values) of addresses, edited
+  one per line, and each line is checked as an email address. **Save**
+  refuses a line that is not one.
+- **`GOG_CLIENT_SECRET_JSON`** (the Google client JSON) has a box of several
+  lines that grows as you paste.
+- **Telegram** comes from a set kind you make, such as "Telegram bot", shown
+  as one row; see
+  [on a stack's page](/docs/console/credentials/#on-a-stacks-page).
+- Its values are checked when you save: whole numbers for user and group IDs
+  and container ports, published ports from 1024 to 65535, absolute folder
+  paths, the Claude token's form and its mint date (`YYYY-MM-DD`), the Google
+  client JSON, each Gmail address, the author email and the qBittorrent
+  user. A blank is always stored.
 
-To update an app, change its image version in Git (or its version value here,
-then apply). Portainer deploys the new image.
+To update an app, change its image version value here, **Save**, then
+**Redeploy**. Portainer deploys the new image.
 
 ## Updates
 

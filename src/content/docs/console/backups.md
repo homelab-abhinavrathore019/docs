@@ -16,7 +16,8 @@ A backup is an encrypted copy of the **whole console database**. It holds:
 - homepages: their apps, looks, raw config, which group picks which, and the shared
   defaults;
 - every stack's values;
-- Git credential sets, Telegram bots, and which credential each stack picks;
+- Git credentials, set kinds and their sets (secrets included), and which set
+  each stack chooses;
 - the Portainer key, the Tailscale auth key and this backup repository's token;
 - the console's settings;
 - the activity record and the sign-in log.

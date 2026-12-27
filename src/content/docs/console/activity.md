@@ -29,7 +29,7 @@ Both start with the newest 500 changes in the lab. When there may be more,
 stack's *History* tab), until it reaches the first change ever recorded. A
 stack with nothing among the newest 500 says so and still offers **Older**.
 
-On the stacks other than `automation`, **Redeploy** and **Pull & redeploy** on
+On every stack, `automation` included, **Redeploy** and **Pull & redeploy** on
 a stack's page always leave an entry, saying which of the two ran, even
 when Portainer already held the same values: *redeployed* (a stack deployed
 from Git, redeployed from its branch) or *applied* (any other stack), listing
@@ -98,9 +98,11 @@ change to how people sign in or what they see:
 - homepages added, changed, renamed, deleted or redeployed, a group's
   homepage picked, raw config changed (naming the file, never the text), and
   the gethomepage version changed (old and new);
-- Telegram bots saved, changed, given a new token, made the default or deleted;
-- a stack picking a Git credential or Telegram bot, or clearing its pick
-  (deleting a stack and forgetting its values clears its picks, each logged);
+- set kinds and their sets created, changed, deleted or reordered, and a set
+  made the default;
+- a stack's chosen sets cleared when the stack is deleted and its values
+  forgotten, each logged. Choosing a set on a stack's page is not logged here:
+  it is a value change, shown in the stack's *History* like any other;
 - stacks deleted;
 - shared values you define added, changed or deleted (by name, never the
   value);

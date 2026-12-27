@@ -51,10 +51,11 @@ Have these ready before step 1 of the [deploy order](/docs/setup/order/).
 
 Only for the stacks that use them. Each stack's page lists its values.
 
-- Optionally, a Telegram bot token from BotFather, for alerts. Save it once as
-  a bot in the console's *Settings* → *Telegram bots*; the default bot fills
-  every stack that sends alerts, unless a stack picks another. See
-  [Credentials](/docs/console/credentials/#the-default-bot).
+- Optionally, a Telegram bot token from BotFather, for alerts. In the
+  console's *Settings* → *Set kinds*, make a "Telegram bot" kind and save the
+  bot once as a set of it. Its default set fills every stack that sends
+  alerts, unless a stack chooses another. See
+  [Credentials](/docs/console/credentials/#the-default-set).
 - For [automation](/docs/stacks/automation/): a Claude token made with
   `claude setup-token`, and optionally a Google OAuth client and a GitHub token.
-  The GitHub token can be a Git credential the stack picks.
+  The GitHub token can be a Git credential the stack chooses.

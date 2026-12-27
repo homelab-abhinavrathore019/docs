@@ -15,10 +15,10 @@ NAS joins your tailnet once `networking` is up (step 6).
 Use this when you have a console backup, for example after losing the NAS or
 moving to a new machine.
 
-The backup is the console's whole database: every stack's values and the Git
-credential or Telegram bot each stack picks, the people who can sign in,
-groups, apps, homepages and their raw config, Git credential sets, Telegram
-bots, the console's settings, the sign-in log and the history. Restoring it
+The backup is the console's whole database: every stack's values and the sets
+each stack chooses, the people who can sign in,
+groups, apps, homepages and their raw config, Git credentials, set kinds and
+their sets, the console's settings, the sign-in log and the history. Restoring it
 brings all of that back at once. Custom icons are files, not part of the
 database, so they are not in it.
 
@@ -66,7 +66,7 @@ very few of them yourself:
 | Database and admin passwords, Authentik's secret key and bootstrap token, the arr apps' API keys and Seerr's API key, qBittorrent's password | The console *generates* them the first time it creates the stack. |
 | The database password, the arr keys, an app's port: any value more than one stack uses | Kept once in the console as a *shared value*, under one name, and used by every stack that needs it. |
 | Single sign-on client IDs and secrets | Created in Authentik once it is up. Optional until then. |
-| Telegram bot token, Claude token, Google OAuth client | BotFather, `claude setup-token`, Google Cloud console. Save the Telegram bot once in *Settings* → *Telegram bots* and let each stack pick it; a GitHub token can be a Git credential the same way. See [Credentials](/docs/console/credentials/). |
+| Telegram bot token, Claude token, Google OAuth client | BotFather, `claude setup-token`, Google Cloud console. In *Settings* → *Set kinds*, make a "Telegram bot" kind with the bot's token and chat as its keys, then save the bot once as a set of it; each stack follows the default set or chooses another. A GitHub token can be a Git credential the same way. See [Credentials](/docs/console/credentials/). |
 
 So the rhythm is:
 
@@ -88,8 +88,9 @@ Help along the way:
   has not saved as *Missing*. A missing
   value stops Apply and Redeploy, named. *Variables* in the menu counts the secrets
   left blank that would stop a deploy
-  across the lab, and its *Secrets* kind says where each value comes from: a picked Git
-  credential or Telegram bot, or typed on the stack's page.
+  across the lab, and its *Secrets* kind says where each value comes from: a
+  set the stack chooses (a Git credential included), or typed on the stack's
+  page.
 - **Take the first backup as soon as the values are in.** From then on the
   console holds the only copy of every value in the lab, generated secrets
   included.

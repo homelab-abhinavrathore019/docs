@@ -378,13 +378,18 @@ interface) and sentinel alerts won't work until it's set; without the others,
 the OpenClaw features that use them (Claude, Google, GitHub) won't work until
 they are set.
 
-Two of these can come from *Settings* instead of being typed. The stack can
-pick a Telegram bot, which fills `TELEGRAM_BOT_TOKEN` and
-`TELEGRAM_ALERT_CHAT_ID` together, and a Git credential, which fills
-`GITHUB_PAT`. A pick takes effect on the next apply. Picking no bot, the stack
-follows the default bot in Settings. With no default, the chat ID is empty, and
-it is required here, so the next apply needs a value. See
-[Credentials](/docs/console/credentials/#the-default-bot).
+Two of these can come from *Settings* instead of being typed. Each shows as
+one row on the stack's page, which opens a side panel to choose a set:
+
+- a set of a "Telegram bot" kind you make in *Settings* → *Set kinds*, which
+  fills `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALERT_CHAT_ID` together;
+- a Git credential, which fills `GITHUB_PAT`.
+
+A choice is stored by **Save**, with no code, and takes effect on the next
+**Redeploy**. Left on **Default**, the stack follows the kind's default set.
+With no default, the chat ID is empty, and it is required here, so the next
+deploy needs a set chosen or a default made. See
+[Credentials](/docs/console/credentials/#on-a-stacks-page).
 
 Rebuild from backup: OpenClaw's own sign-ins to outside services are not in the
 console backup. Unless OpenClaw's data folder survived, sign in to them again.

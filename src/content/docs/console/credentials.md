@@ -1,19 +1,23 @@
 ---
 title: Credentials
-description: Git credential sets and Telegram bots kept in Settings, and how a stack picks one instead of typing the token.
+description: Git credentials and set kinds kept in Settings, and how a stack chooses a set instead of typing the values.
 sidebar:
   order: 6
 ---
 
 Both live under *Settings*, each a row that opens its own side panel
-(`#settings/git`, `#settings/telegram`). The panel lists the entries with an
+(`#settings/git`, `#settings/sets`). The panel lists the entries with an
 **Add** button; opening or adding one opens its form in a second panel on top
 of the list, which stays open behind it. Close the form with **×**, Escape or
 the browser's back; if you changed something it asks first. While a save is
 running the form stays open, and what it did is said in a toast at the bottom
-of the screen. Tokens are stored once and
+of the screen. Secrets are stored once and
 never shown again. A short **fingerprint** tells one stored token from another,
 so you can see that a replacement landed.
+
+Both lists keep **your order**: drag a row by its grip (or use the keyboard)
+to move it. Nothing is sorted by name. A move that is stored shows no toast;
+one the console refuses puts the rows back with a red toast.
 
 ## Git credentials
 
@@ -25,6 +29,13 @@ red, the top banner names them and the screens that need them are held.
 
 - A set is **one username and one token**, for example a GitHub fine-grained
   token that can read your stack repositories.
+- **New set** adds one. Creating or editing a set asks for a code from your
+  authenticator. To replace a token, paste the new one; leave the box blank to
+  keep the stored one.
+- **The first set you add becomes the default**, from wherever you add it.
+- **The default** is tagged **Default** in the list. The star beside any other
+  set makes that one the default. The default is the set a stack clones with
+  when nothing was chosen.
 - You choose the set when you
   [create a stack](/docs/console/stacks-and-values/#create-a-stack), not on
   the set's form. A stack created without a choice, such as from the *Deploy*
@@ -45,114 +56,146 @@ red, the top banner names them and the screens that need them are held.
   stack Portainer no longer runs shows as plain text without a link.
   [Deleting a stack](/docs/console/stacks-and-values/#delete-a-stack) takes it
   off every set; if that fails, the delete's result says so for that stack.
-- **Make default**: the set a stack clones with when nothing was chosen.
-- **New set** adds one. To replace a token, paste the new one; leave the box
-  blank to keep the stored one.
 - Each set's form says which stacks it is **picked by** (or *no stack picks it
   yet*). When the [backup](/docs/console/backups/#set-it-up) pushes with the set,
   *backups* is listed too, in the form and in the list's *Used by*.
-- **Remove** is refused while a stack or the backup picks the set. The refusal
-  names them; pick something else there first.
+- **Remove** is refused while a stack or the backup uses the set. The refusal
+  names them; choose something else there first.
 
-[Create a stack](/docs/console/stacks-and-values/#create-a-stack) is where a
-set is chosen for the new stack.
+On a stack's page, Git credentials work like any set kind: see
+[on a stack's page](#on-a-stacks-page) below.
 
-## Telegram bots
+## Set kinds
 
-Bots the stacks send their alerts with.
+A **set kind** is a few keys that always go together. You make the kinds
+yourself in *Settings* → *Set kinds*. For example, a kind "Telegram bot" with
+two keys:
 
-1. Create a bot with BotFather and copy its token.
-2. Choose **Add bot** and fill in:
-   - **Name**: yours to choose, such as "family alerts bot".
-   - **Chat id**: where the bot writes. A number (groups and channels start
-     with `-100`) or a public `@channel`.
-   - **Bot token**: from BotFather.
+- `TELEGRAM_BOT_TOKEN`, marked secret;
+- `TELEGRAM_ALERT_CHAT_ID`, plain.
+
+Each kind holds **sets**: one value for each of its keys. For the Telegram
+bot kind, each set is one bot, such as "family alerts bot", with its token and
+the chat it writes to. A key belongs to at most one kind.
+
+Telegram is not built in: to keep Telegram bots, create the "Telegram bot"
+kind above, then add a set for each bot.
+
+### Make a kind and its sets
+
+1. Open *Settings* → *Set kinds* and add a kind. Give it a name and its keys;
+   mark each key that must stay hidden as secret.
+2. Open the kind and add a set: a name, and a value for each key.
 3. Confirm with a code from your authenticator.
 
-The bots are one table, like *Apps*: each row shows the bot's name, its chat and
-token fingerprint under it (with **· default** on the default bot), which
-stacks it is **picked by** (or *no stack picks it yet*), and when it last
-changed. Click a row to edit it. From its **⋯** menu:
+Creating, editing or deleting a kind or a set always asks for the code.
 
-- **Edit** (name and chat): renaming needs no code; a new chat changes where
-  alerts go, so it asks for one.
-- **Replace token**: the new token is stored at once. Stacks that pick the bot
-  get it when they are next applied.
-- **Make default**: asks a code from your authenticator, because it changes
-  where every following stack's alerts go. Held on the bot that already is
-  the default.
-- **Delete**: refused while any stack picks the bot. The refusal names those
-  stacks; pick something else there first.
+The kinds list shows each kind's keys, its sets and the name of its default
+set (*None* without one). Opening a kind lists its sets: each set's name, the
+stacks that choose it and when it last changed. A set's **⋯** menu holds
+**Edit**, **Make default** and **Delete**. Leave a secret blank when editing
+to keep the stored value.
 
-### The default bot
+### The default set
 
-One bot can be the **default**. Every stack whose compose file reads the
-Telegram pair and picks no bot of its own **follows the default**: when it is
-deployed or applied, it gets the default bot's token and chat. The default is
-looked up at that moment, so a new default reaches each stack at its next
-deploy.
+A kind can have one **default set**, tagged **Default**. The star beside any
+other set makes that one the default.
 
-- With exactly one bot saved, it is the default on its own.
-- Deleting the default leaves no default, unless one bot remains; that one
-  becomes the default.
-- With no bot at all, Telegram is optional: the stack deploys with both values
-  blank, and they are not *missing* where its compose file allows blank
-  (`monitoring` runs without alerts). Where compose requires a value
-  (`automation`'s chat id), it stays missing until one is picked or typed.
-- While a default is kept, it fills a following stack even over a value typed
-  there.
+Every stack that reads the kind's keys and has made no choice of its own
+**follows the default**: when it is deployed, the keys are filled from the
+default set. The default is looked up at that moment, so a new default reaches
+each stack at its next deploy.
 
-Making a bot the default is logged on [Activity](/docs/console/activity/) →
-*Sign-ins*.
+- With no default, a following stack's keys go blank. They are *Missing*
+  where its compose file refuses a blank, and deploying is refused until a set
+  is chosen or a default is made.
+- **Delete** is refused while any stack chooses the set; the refusal names
+  those stacks. A kind cannot be deleted while any stack chooses or follows
+  it.
 
-## Stacks pick a credential
+## On a stack's page
 
-Some values come from an entry in Settings instead of being typed on the
-stack:
+Each kind whose keys the stack's compose file reads, Git credentials
+included, shows as **one row** among the stack's values. The row says what the
+stack uses:
 
-| Values | Picked from |
-|---|---|
-| `GITHUB_PAT` | a Git credential set (its token) |
-| `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALERT_CHAT_ID`, together | one Telegram bot |
+- **Telegram bot · family alerts bot**: the stack chose that set;
+- **Telegram bot · Default: family alerts bot**: the stack follows the
+  default set;
+- **Telegram bot · None**: the stack chose nothing, or the kind has no
+  default.
 
-A stack that holds these values, or whose compose file reads them, shows a
-dropdown on its page: each entry in Settings, plus **Typed on this stack** when
-a value is typed there. For Telegram, while a default bot is kept, the
-dropdown starts at **Default: &lt;bot name&gt;**: the stack follows the
-default. Pick another bot to use it instead; choose **Default: …** again and
-**Pick** to go back to following the default (this clears the stack's own
-pick). A stack created in the console and never saved gets the
-dropdown too, so its compose file's Telegram pair or `GITHUB_PAT` is filled by
-picking, never typed. The *Variables* screen holds the same dropdowns for every
-stack, under *Picked from Settings*.
+The kind's keys never show as fields while a set fills them. The *Missing*
+chip for one of those keys takes you to the row.
 
-- **Until something is picked**, each required picked value counts in the
-  stack's *missing* chip, and deploying is refused as for any other missing
-  value. Choosing it in the chip's menu takes you to the dropdown. The
-  Telegram pair is not missing while a default bot fills it, nor, with no bot,
-  where compose allows it blank.
-- **With nothing kept in Settings yet**, the dropdown says so, and **Open
-  Settings** goes to the section to add one.
+The row is a value like any other: it has a select tick, **Remove**, drag,
+**Move to** and copy.
 
-- **Pick** an entry to use it. Picking, changing or clearing a pick asks a
-  fresh code from your authenticator. A toast says what was done; a refusal,
-  a wrong code included, is a red toast.
-- **Nothing reaches Portainer until you apply the stack.** Until then the pick
-  is marked **changed, not applied**. The same mark appears when the token
-  behind a pick is replaced in Settings.
-- **Save** (under the name field) takes the value typed on the stack, saves it as a new
-  entry in Settings under a name you give, and picks it, in one step.
-- **Clear pick** leaves the values empty until something is picked or typed;
-  for Telegram, while a default bot is kept, the stack follows it instead.
-  On `automation` the chat id is required, so with no default bot, after
-  clearing its Telegram pick the next apply needs a value.
-- A pick whose entry is no longer in Settings is marked **gone from
-  Settings**, and applying the stack is refused until another is picked.
+### The side panel
 
-**Fill from** on a secret field is a different thing. It copies a credential
-set's token into that one value when you apply, and the stack keeps no link to
-the set: rotating the set changes nothing on the stack until you fill from it
-again. A pick stays linked: the stack shows when its entry changed.
+Click the row to open the kind's side panel. It has:
 
-Picks and cleared picks are logged on [Activity](/docs/console/activity/) →
-*Sign-ins*.
+- a dropdown: **Default: &lt;set&gt;** (when the kind has a default), **None**,
+  each set, and **Add…**;
+- the keys and their values, secrets masked;
+- **Edit**, which opens the set's form (it asks for the code, as in Settings);
+- **Unlink**, to keep the values as the stack's own;
+- **Done**.
+
+What each choice does:
+
+- **A set**: the stack uses that set. Its typed values for those keys are
+  removed when you save.
+- **Default**: the stack follows the kind's default set, now and later.
+- **None**: fills nothing, and does not follow a default set made later.
+- **Add…** opens the same form as Settings on top, to create a new set. It
+  asks for the code once. The new set becomes the row's choice.
+- **Unlink** copies the set's values into the stack as its own typed values
+  (secrets stay secret) and drops the choice. From then on they show as fields
+  on the stack's page.
+
+### Choosing is a value change
+
+Choosing a set, **Default** or **None**, **Unlink** and **Remove** are
+changes to the stack's values, like typing a value:
+
+- The row shows the choice at once, marked changed.
+- **Save** stores it with the stack's other values. **Discard changes** drops
+  it.
+- **No code is asked.** A code is asked only when the shared set itself
+  changes: creating, editing or deleting it.
+- **Remove** (tick the row, **Remove**, **Save**) clears the stack's choice and
+  its typed values for those keys. The row stays while the compose file reads
+  the keys, and falls back to **Default: &lt;set&gt;**, or **None**.
+
+### When it reaches Portainer
+
+Nothing reaches Portainer until you **Redeploy** the stack. Deploying fills
+the keys from the stack's choice, else the kind's default set, else blank.
+
+When the choice, or a value in the set behind it, has changed since the stack
+was last deployed, the stack shows **changed, not applied**.
+
+### Git credentials on a stack
+
+On **Default**, the stack's `GITHUB_PAT` takes the same credential the stack
+is cloned with: the set that lists the stack's repository, else the default
+set. [Create a stack](/docs/console/stacks-and-values/#create-a-stack) starts
+with that set already chosen. A chosen Git credential whose token is empty
+sends `GITHUB_PAT` blank.
+
+## Fill from a set
+
+**Fill from** under a secret field is a different thing. It copies a set's
+token into that one field for the save it is sent with, and the stack keeps no
+link to the set: replacing the set's token changes nothing on the stack until
+you fill from it again. A chosen set stays linked: the stack shows when it
+changed.
+
+## Where it is logged
+
+- Kinds and sets created, changed, deleted, reordered or made default are
+  logged on [Activity](/docs/console/activity/) → *Sign-ins*.
+- Git credential changes are kept in the console's activity record.
+- A choice saved on a stack's page is a value change. It shows in the stack's
+  *History*, with its other values.

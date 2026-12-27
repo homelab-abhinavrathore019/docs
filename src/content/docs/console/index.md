@@ -33,8 +33,9 @@ once [networking](/docs/stacks/networking/) is up.
 - **Builds homepages** from a catalogue of apps. Each homepage runs in its own
   container, and each group picks one, or none. See
   [apps and homepages](/docs/console/apps-and-homepages/).
-- **Keeps the lab's shared secrets**: Git tokens and Telegram bots, which
-  stacks pick instead of typing them. See
+- **Keeps the lab's shared secrets**: Git credentials, and sets of keys that
+  go together (such as a Telegram bot's token and chat), which stacks choose
+  instead of typing them. See
   [credentials](/docs/console/credentials/).
 - **Backs itself up**, encrypted, to a private repository off the NAS. See
   [backups](/docs/console/backups/).
@@ -51,7 +52,7 @@ The menu on the left holds:
 |---|---|
 | Overview | Counts of stacks, services, unset secrets and failing stacks; deploys over the last 7 days; what needs attention. |
 | Stacks | Every compose project on the endpoint with a health dot, and a *Source* column: *Console* (a stack the console deploys), *External* (one Portainer did not create) or *Foundation* (a project holding Portainer itself, which the console never changes; normally none, since Portainer is installed outside any stack). The console's own stack is a Console stack, which it will not delete or stop; saving its values asks first. Open a Console stack to see its services and edit its values; External and Foundation stacks show their containers. |
-| Variables | Every variable the console keeps, in one list: each stack's values (secrets masked) and the shared values. Each says its stack, its value, how it is shared and, for a secret, whether it is set. Filter by stack and by kind (*All*, *Secrets*, *Shared*), and search by name. Kind *Shared* is where shared values are added and changed. The stacks' picks are here too. |
+| Variables | Every variable the console keeps, in one list: each stack's values (secrets masked) and the shared values. Each says its stack, its value, how it is shared and, for a secret, whether it is set. Filter by stack and by kind (*All*, *Secrets*, *Shared*), and search by name. Kind *Shared* is where shared values are added and changed. |
 | Updates | Which containers are behind the image in their registry. The *Updated* column is when each container was last created; an update or a redeploy recreates it. Filter by stack and by status (update available, current, couldn't check, built locally), and search by container or image. |
 | Deploy | One run that creates the stacks the lab is missing, in order, with each stack's progress, its provisioner's steps and the closing checklist of sign-ins. |
 | Activity | Two tabs. *Changes*: what the console applied to stacks. *Sign-ins*: sign-ins, wrong codes, lockouts and changes to how people sign in. |
@@ -59,7 +60,7 @@ The menu on the left holds:
 | Groups | Groups of people, and so the personas they can sign in as; what each may open and which homepage it picks. |
 | Apps | The app catalogue every homepage takes its apps from. |
 | Homepages | Every homepage: its apps, look and icon, and which groups pick it. |
-| Settings | One table in three groups, each row saying its state now and opening its own side panel (`#settings/<section>`). *Console*: General (name, default branch and lab address). The lab layout itself (stacks, menus, tables) comes from the console's build and has no editor. *Security*: Your sign-in, Console addresses (the addresses the console takes changes at; empty means the check is off), Backups. *Connections*: Tailnet, Git credentials, Lab networks (each lab network's name; saving them makes and joins the networks, and a failed join shows on the row), Telegram bots. |
+| Settings | One table in three groups, each row saying its state now and opening its own side panel (`#settings/<section>`). *Console*: General (name, default branch and lab address). The lab layout itself (stacks, menus, tables) comes from the console's build and has no editor. *Security*: Your sign-in, Console addresses (the addresses the console takes changes at; empty means the check is off), Backups. *Connections*: Tailnet, Git credentials, Lab networks (each lab network's name; saving them makes and joins the networks, and a failed join shows on the row), Set kinds (kinds of keys that go together, such as a Telegram bot, and their sets). |
 | Documentation | These pages. |
 
 A **Create a stack** button sits on every screen.

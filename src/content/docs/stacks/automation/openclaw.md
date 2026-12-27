@@ -48,9 +48,10 @@ Core:
   [auth-sentinel](/docs/stacks/automation/auth-sentinel/) uses it to warn you before the
   token expires.
 - `TELEGRAM_BOT_TOKEN`: your bot's token, from @BotFather in Telegram. Instead of
-  typing it, the stack can pick a Telegram bot kept in **Settings** → **Telegram
-  bots**: the bot fills this and `TELEGRAM_ALERT_CHAT_ID` together. See
-  [Credentials](/docs/console/credentials/).
+  typing it, make a "Telegram bot" kind in **Settings** → **Set kinds** with a
+  set for your bot: the set fills this and `TELEGRAM_ALERT_CHAT_ID` together,
+  shown as one row on the stack's page. See
+  [Credentials](/docs/console/credentials/#set-kinds).
 - `TELEGRAM_ALLOWED_USER_ID`: your numeric Telegram user ID (ask @userinfobot). Only
   this account can talk to the bot.
 - `PUID`, `PGID`: the NAS user and group the container runs as.
@@ -78,15 +79,19 @@ menu opens the shared value.
 For the `mail` agent:
 
 - `GOG_CLIENT_SECRET_JSON`: an OAuth client of your own from the Google Cloud console
-  (a Desktop app with only the Gmail API turned on), pasted as one line. Publish its
-  consent screen to "In production", or the sign-in expires every week.
-- `GMAIL_ACCOUNTS`: the Gmail addresses to summarise, separated by commas.
+  (a Desktop app with only the Gmail API turned on). Paste the JSON as it is, into its
+  box of several lines. Publish its consent screen to "In production", or the sign-in
+  expires every week.
+- `GMAIL_ACCOUNTS`: the Gmail addresses to summarise, one per line. Each line is
+  checked as an email address when you save.
 
 For the `coder` agent:
 
 - `GITHUB_PAT`: a fine-grained GitHub token, limited to the repositories the agent may
-  work in, with access to contents and pull requests only. Type it, or have the stack
-  pick a Git credential kept in **Settings** → **Git credentials**.
+  work in, with access to contents and pull requests only. It comes from the stack's
+  **Git credentials** row: left on **Default**, it is the credential the stack is
+  cloned with; open the row to choose another set kept in **Settings** → **Git
+  credentials**. See [Credentials](/docs/console/credentials/#git-credentials-on-a-stack).
 - `GIT_AUTHOR_EMAIL`: required · may be saved blank. The email on the agent's commits.
 
 ## First-time setup
@@ -133,7 +138,7 @@ To update OpenClaw or its Node base:
    (`docker build --build-arg OPENCLAW_NODE_VERSION=<tag> --build-arg OPENCLAW_VERSION=<version> -t openclaw-check automation/openclaw`)
    and run `automation/openclaw/skills/run-tests.sh` and
    `automation/openclaw/tests/run-tests.sh`. Remove the test image after.
-3. In the console, open **automation**, set the new values and apply with
+3. In the console, open **automation**, set the new values, **Save**, then
    **Redeploy**.
 4. Check the version OpenClaw reports in its log. If it is still the old one,
    the image was reused and the change has not shipped.
@@ -146,7 +151,7 @@ roughly monthly, or when a security advisory appears.
 
 - To renew the Claude token (about once a year, when the auth-sentinel warns you): run
   `claude setup-token` again, update `CLAUDE_CODE_OAUTH_TOKEN` and
-  `OPENCLAW_TOKEN_MINTED_DATE` in the console, and apply.
+  `OPENCLAW_TOKEN_MINTED_DATE` in the console, **Save**, then **Redeploy**.
 - OpenClaw's own image is built from `OPENCLAW_NODE_VERSION` (its Node base) and
   `OPENCLAW_VERSION` (the openclaw package), both set in the console. Changing one
   may not rebuild the image: a redeploy can start the image already built. After

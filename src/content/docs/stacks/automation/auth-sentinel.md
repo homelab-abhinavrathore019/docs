@@ -22,15 +22,17 @@ Not reachable: internal only. It has no web page; it talks to you through Telegr
 - `TELEGRAM_ALERT_CHAT_ID`: the Telegram chat that gets the alerts. Usually your own
   user ID, the same as `TELEGRAM_ALLOWED_USER_ID`.
 - `TELEGRAM_BOT_TOKEN`: the bot that sends them (shared with openclaw).
-
-When the automation stack picks a Telegram bot from **Settings** → **Telegram bots**,
-that bot fills both values, and neither is typed. Clearing the pick leaves both
-empty. `TELEGRAM_ALERT_CHAT_ID` is required, so the next apply needs a chat ID typed
-on the stack, or another bot picked. See [Credentials](/docs/console/credentials/).
 - `OPENCLAW_GATEWAY_TOKEN`: lets it talk to OpenClaw (shared with openclaw).
 - `OPENCLAW_TOKEN_MINTED_DATE`: the date you made the Claude token. Keep it accurate, or
   the expiry warning comes at the wrong time.
 - `HOMELAB_ROOT`: where it keeps its small state file.
+
+The two Telegram values come from a set of a "Telegram bot" kind you make in
+**Settings** → **Set kinds**, shown as one row on the automation stack's page; neither
+is typed. Left on **Default**, the kind's default set fills both. Choosing **None**, or
+having no default set, leaves both empty. `TELEGRAM_ALERT_CHAT_ID` is required, so the
+next deploy then needs a set chosen or a default made. See
+[Credentials](/docs/console/credentials/#on-a-stacks-page).
 
 ## First-time setup
 
@@ -41,5 +43,6 @@ None. It starts once OpenClaw is healthy.
 - In Portainer, `auth-sentinel` is running, and its log says it is checking every
   1800 seconds.
 - To test the alert, set `OPENCLAW_TOKEN_MINTED_DATE` to a date more than 340 days ago
-  and apply: a warning arrives within about 35 minutes. Put the real date back and apply:
+  then save and redeploy: a warning arrives within about 35 minutes. Put the real date
+  back, save and redeploy:
   one "all clear" follows.
