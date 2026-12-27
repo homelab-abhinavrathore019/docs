@@ -13,8 +13,8 @@ renames the file and moves it into your TV library.
 
 ## Reach it
 
-`https://<your-nas>.<your-tailnet>.ts.net:<SONARR_HTTPS_PORT>`, after signing in with Authentik.
-Sonarr is not reachable on the LAN: its port only listens for Caddy.
+`https://<your-nas>.<your-tailnet>.ts.net:<SONARR_HTTPS_PORT>`. It asks you to sign in with your
+console account. Sonarr is not reachable on the LAN: its port only listens for Caddy.
 
 ## Before you deploy
 

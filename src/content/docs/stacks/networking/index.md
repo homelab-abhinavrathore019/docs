@@ -36,7 +36,8 @@ Compose has no fallback, so a stack missing one refuses to deploy and names it.
 
 - `auth`: Authentik, which Caddy asks before opening the apps still behind it.
 - `console`: the console, which Caddy asks for apps that use the console's
-  sign-in (Bazarr, Pi-hole, Prometheus, the homepage).
+  sign-in (Sonarr, Radarr, Prowlarr, Bazarr, Qui, Pi-hole, Prometheus, the
+  homepage).
 
 It is **step 6** of the [setup order](/docs/setup/order/), after `auth`.
 

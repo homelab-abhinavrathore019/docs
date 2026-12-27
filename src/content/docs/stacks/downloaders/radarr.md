@@ -13,8 +13,8 @@ library.
 
 ## Reach it
 
-`https://<your-nas>.<your-tailnet>.ts.net:<RADARR_HTTPS_PORT>`, after signing in with Authentik.
-Radarr is not reachable on the LAN: its port only listens for Caddy.
+`https://<your-nas>.<your-tailnet>.ts.net:<RADARR_HTTPS_PORT>`. It asks you to sign in with your
+console account. Radarr is not reachable on the LAN: its port only listens for Caddy.
 
 ## Before you deploy
 

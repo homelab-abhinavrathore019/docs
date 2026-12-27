@@ -1,6 +1,6 @@
 ---
 title: qui
-description: A fast, modern web interface for qBittorrent, with Authentik sign-in.
+description: A fast, modern web interface for qBittorrent, behind the console's sign-in.
 sidebar:
   order: 5
 ---
@@ -8,13 +8,16 @@ sidebar:
 ## What it does
 
 Qui is a web interface for qBittorrent: a cleaner, quicker way to see and manage your
-torrents than qBittorrent's own page. It signs you in with your Authentik account
-directly, so there is no separate password.
+torrents than qBittorrent's own page. It keeps its own login too: with Authentik
+sign-in turned on, that login is your Authentik account, so there is no separate
+password.
 
 ## Reach it
 
-`https://<your-nas>.<your-tailnet>.ts.net:<QUI_HTTPS_PORT>`. It is also published on the LAN at
-`http://<your-nas>:<QUI_HOST_PORT>`, but Authentik sign-in only works on the HTTPS address.
+`https://<your-nas>.<your-tailnet>.ts.net:<QUI_HTTPS_PORT>`. It asks you to sign in with your
+console account first, then Qui's own login. It is also published on the LAN at
+`http://<your-nas>:<QUI_HOST_PORT>`; there the console's sign-in does not apply,
+only Qui's own login, and Authentik sign-in only works on the HTTPS address.
 
 ## Before you deploy
 
@@ -41,11 +44,12 @@ and the address Authentik sends you back to after sign-in is
    the slug `qui` and the redirect address above. Copy its client ID and secret.
 2. Put them into the console on the downloaders stack, set `QUI_OIDC_ENABLED`
    to `true`, and apply.
-3. Open Qui and sign in with Authentik.
+3. Open Qui, sign in with your console account, then with Authentik.
 4. Add your qBittorrent instance: address `http://qbittorrent:<QBITTORRENT_CONTAINER_PORT>`, with the
    `QBITTORRENT_WEBUI_USER` and `QBITTORRENT_WEBUI_PASSWORD` you chose.
 
 ## Check it works
 
-- Opening the HTTPS address sends you to Authentik and back into Qui.
+- Opening the HTTPS address asks for your console sign-in, then sends you to
+  Authentik and back into Qui.
 - Your qBittorrent instance shows as connected, with its torrents listed.

@@ -13,8 +13,8 @@ in sync. It also shows which indexers are failing.
 
 ## Reach it
 
-`https://<your-nas>.<your-tailnet>.ts.net:<PROWLARR_HTTPS_PORT>`, after signing in with Authentik.
-Prowlarr is not reachable on the LAN: its port only listens for Caddy.
+`https://<your-nas>.<your-tailnet>.ts.net:<PROWLARR_HTTPS_PORT>`. It asks you to sign in with your
+console account. Prowlarr is not reachable on the LAN: its port only listens for Caddy.
 
 ## Before you deploy
 
