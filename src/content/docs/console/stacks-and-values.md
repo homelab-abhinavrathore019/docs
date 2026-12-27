@@ -755,10 +755,12 @@ Some values stay locked, each saying why:
 - a field using a **shared value**, which names it; **Edit `<name>`** in its
   link menu changes it;
 - a **create-only** shared value while a stack using it runs;
-- a value **the console sets** itself;
-- a database password, changed only through its own actions in the field's
-  **⋯** menu (**Change password**, **Reset password**, or
-  **Generate new**), so the database stays in step.
+- a value **the console sets** itself.
+
+A database password is typed like any other value. Its field's **⋯** menu
+also offers its own actions (**Change password**, **Reset password**, or
+**Generate new**), which change the password inside the database as well as
+the stored value.
 
 **Adding a value.** Each section card has **Add value**: a name, a value and a
 **Secret** tick. The value is filed in the card you added it from, so there is
@@ -768,8 +770,8 @@ so `grafana admin-user` becomes `GRAFANA_ADMIN_USER` (the caret stays where
 it was). It must start with a letter and be new to the stack; the rule sits
 behind the ⓘ beside the name box (a screen reader hears it with the box) and
 shows under the box as soon as the typed name breaks it. A value shared
-between stacks, one a credential pick supplies, and a password with its own
-action cannot be added by hand; the form says why. The added value joins the
+between stacks and one a credential pick supplies cannot be added by hand;
+the form says why. The added value joins the
 form: **Save** stores it, **Discard changes** drops it. Ticked **Secret**, it
 is hidden on screen, in *History* and listed under the Variables page's
 *Secrets* kind from then on.
@@ -896,8 +898,8 @@ in the *Other* section, among the stack's other values: marked *Missing*, or,
 when the file gives a default, filled with it and a small *default* tag; the
 default is stored only once you change it. A
 value supplied by a credential pick is not shown, since **Redeploy** fills it
-in. A name the console cannot hold (lower case,
-picked, or a password with its own action) is listed below the
+in. A name the console cannot hold (lower case or
+picked) is listed below the
 sections with the reason and has no field.
 
 - `${VAR}`, `$VAR`, `${VAR:?…}` and `${VAR?…}` are marked *required* (**\***).
