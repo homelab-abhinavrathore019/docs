@@ -872,7 +872,8 @@ reader hears each place. Long sections are easier to move folded: press
 fold as it is. The new order is held until **Save** like a move: a toast
 says, for example, *Redis moved to place 2, not saved yet.*, and **Discard changes**
 puts the sections back. Save stores the order with the stack, so a reload
-keeps it. *Other* has no grip and always stays last. A section only moves
+keeps it. *Other* has a grip too and moves like any section; it starts last.
+A section only moves
 when you drag it: the first time the page shows the sections they come in the
 order of their names (the untitled list first), and from then on each keeps
 its place. A renamed section stays where it was, and a new one (from **New
