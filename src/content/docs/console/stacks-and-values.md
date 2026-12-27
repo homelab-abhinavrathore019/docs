@@ -272,9 +272,8 @@ reload.
 - **A new stack takes the lab's value.** Creating a stack, a key the lab
   already keeps one value for takes that value. The create message names
   those keys.
-- **Not every field can.** A field the console sets, one a credential pick
-  fills, or a password with its own action already has a source, so it offers
-  no choice.
+- **Not every field can.** A field the console sets or one a credential pick
+  fills already has a source, so it offers no choice.
 - **Change one.** **Edit** a shared value and **Save**. When stacks use it
   and the value changed, the console first lists each of them and whether
   Portainer runs it, in a panel on top of the form
@@ -657,7 +656,6 @@ right:
 - **Collapse all** (or **Expand all**) at the right end.
 
 Values with another source cannot be ticked:
-passwords with their own action,
 a picked credential's value, and values the console sets. A field using a
 shared value can be removed; its link goes with it.
 
@@ -803,7 +801,8 @@ the end over the section's free space). With the keyboard: focus the grip,
 press Space or Enter to pick the value up, the arrow keys to step one place
 at a time (each value's place, then each other section's end), Space or Enter
 to drop it, Escape to cancel; a screen reader hears each step with the
-section and the place number, and that the move is not saved yet.
+section and the place number, and that the move is not saved yet. A drop
+shows no toast; **Move to** says the move in one.
 A move or a new order is an unsaved change, like a typed value. Until you
 press **Save** or **Discard changes**, the moved value keeps a coloured border
 and fill. A move never scrolls the page or takes you to where the value
@@ -874,8 +873,8 @@ press Space or Enter to pick the section up, the up and down arrow keys to
 choose its place, Space or Enter to drop it, Escape to cancel; a screen
 reader hears each place. Long sections are easier to move folded: press
 **Collapse all** first, then drag the short headings. A drag leaves every
-fold as it is. The new order is held until **Save** like a move: a toast
-says, for example, *Redis moved to place 2, not saved yet.*, and **Discard changes**
+fold as it is. The new order is held until **Save** like a move, with no
+toast: the sections' new places show it. **Discard changes**
 puts the sections back. Save stores the order with the stack, so a reload
 keeps it. *Other* has a grip too and moves like any section; it starts last.
 A section only moves
