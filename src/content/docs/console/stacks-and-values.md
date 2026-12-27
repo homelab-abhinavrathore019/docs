@@ -589,31 +589,36 @@ newer than the delete. Values the delete forgot have to be typed in again.
 
 ## Select, move and remove values
 
-On a stack's page, **Select** under *Configuration* puts a tick on every value
-and on each group's heading (it ticks all of that group's values). While it is
-on, a bar shows, laid out like the one under *Apps*:
+On a stack's page, *Configuration* has two rows: its title with **Save** and
+**Deploy** (or **Redeploy** and **Pull & redeploy**), then a toolbar. Every
+value has a tick box, and so does each group's heading (it ticks all of that
+group's values); there is no mode to turn on. The toolbar holds, from left to
+right:
 
-- **N selected**: how many values are ticked.
-- **Select all** ticks every value, those in folded groups too. With all of
-  them ticked it reads *All N selected*.
-- **Move to…** opens a side panel listing this stack's groups (not the one
-  every ticked value is already in) and **New group…**, which you name in the
-  panel: a blank name, one over 60 characters or one a group already has is
-  held. **Move** moves every ticked value to the end of that group, held until
-  **Save** like a single move, and one toast says *N values moved to Group,
-  not saved yet.* A value that shows its compose default is stored with its
-  group on Save, as a single move does. The ticks clear after the move.
-- **Remove** marks the ticked values removed (see below).
-- **Clear** unticks everything and keeps Select on; it is held while nothing
-  is ticked.
+- **The box over every value.** With nothing ticked, it ticks every value,
+  those in folded groups too. With some or all ticked, it clears them all; it
+  shows a dash while only some are ticked.
+- With nothing ticked, the **missing chip** (see below). With something
+  ticked:
+  - **N selected**: how many values are ticked.
+  - **Move to…** opens a side panel listing this stack's groups (not the one
+    every ticked value is already in) and **New group…**, which you name in
+    the panel: a blank name, one over 60 characters or one a group already
+    has is held. **Move** moves every ticked value to the end of that group,
+    held until **Save** like a single move, and one toast says *N values moved
+    to Group, not saved yet.* A value that shows its compose default is stored
+    with its group on Save, as a single move does. The ticks clear after the
+    move.
+  - **Remove** marks the ticked values removed (see below).
+- **Collapse all** (or **Expand all**) at the right end.
 
-Press **Select** again to leave. Values with another source cannot be ticked:
+Values with another source cannot be ticked:
 passwords with their own action,
 a picked credential's value, and values the console sets. A field using a
 shared value can be removed; its link goes with it.
 
 To remove just one value, use the **✕** at the right end of its name row,
-on every value Select could tick. It does what ticking that value alone and
+on every value that can be ticked. It does what ticking that value alone and
 **Remove** does. The value's name is then struck through, its left
 edge turns red and its box goes read-only. The ✕ becomes a **restore** arrow
 that brings back that one value, as **Discard changes** would. A toast says
@@ -865,11 +870,14 @@ sections with the reason and has no field.
   no field is marked missing; a file neither the branch nor Portainer could
   give says so below the sections, with the reason and **Try again**.
 
-When required values are missing, a note at the top of the form names them
-before anything is deployed; each name takes you to its field, and so does
-the button in the stack's alert, to the first value it names. **Redeploy** is
-not held back by it: the compose file read may be older than the branch. The note
-appears on every stack's form, stored values or not.
+When required values are missing, an amber **⚠ N missing** chip in the
+*Configuration* toolbar counts them before anything is deployed. Click it for
+a menu of their names; choosing one opens its group if it is folded and takes
+you to its field. The button in the stack's alert does the same for the first
+value it names. Each such field keeps its own **\*** and *Missing* mark.
+**Redeploy** is not held back by the chip: the compose file read may be older
+than the branch. While values are ticked the chip makes way for the selection's
+actions. It shows on every stack's form, stored values or not.
 
 **A stack with nothing stored** shows its form with every key its compose
 file reads, each one empty. A key that matches a shared value offers it, or
