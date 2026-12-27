@@ -260,7 +260,11 @@ Tailscale (the NAS on your tailnet), Caddy (HTTPS for every app) and Pi-hole
 
 Set `HOMELAB_ROOT`, `TAILSCALE_MACHINE_NAME` (the name the NAS gets on your
 tailnet), `TAILSCALE_DOMAIN` and `HOST_IP` (the NAS's LAN address), plus `PORTAINER_HOST_PORT` if
-you published Portainer on a port other than `63000` in step 1. Nothing more:
+you published Portainer on a port other than `63000` in step 1. The tailnet
+pair is best saved once in *Settings → Tailnet*, which every stack links to.
+Without Tailscale, leave it blank there: the lab runs on the NAS IP (see
+[a lab without Tailscale](/docs/console/tailscale/#a-lab-without-tailscale)).
+Nothing more:
 
 - The console writes its own proxy secret into networking's
   `CONSOLE_PROXY_SECRET` when it creates the stack, so sign-in, changes and

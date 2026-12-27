@@ -9,6 +9,40 @@ The `tailscale` container from [networking](/docs/stacks/networking/tailscale/) 
 without a login and waits. Until the NAS is on your tailnet, you reach the
 console over your home network at `http://<your-nas>:<CONSOLE_HOST_PORT>`.
 
+## The tailnet name
+
+The panel's **Tailnet name** holds two values: **Machine name** (the name the
+NAS takes on the tailnet, like `nas`) and **Tailnet domain** (like
+`example.ts.net`). **Save** stores them as the lab's shared values
+`TAILSCALE_MACHINE_NAME` and `TAILSCALE_DOMAIN`, and links every stack that uses
+them. A stack can still keep its own value instead, like any shared value. Save
+only stores: nothing is deployed.
+
+- **Both saved**: the lab is on the tailnet. Every stack that uses them needs
+  them. A stack holding one blank shows it Missing, and a deploy is refused
+  until it is filled.
+- **One typed without the other**: the blank one is Missing in the panel. Give
+  both, or leave both blank.
+- **Neither saved**: the lab runs without Tailscale (see below). No stack shows
+  them Missing.
+
+## A lab without Tailscale
+
+You can run the lab on the NAS's IP alone, for example while Caddy is giving
+trouble. Leave the tailnet name blank in the panel. Each stack then deploys
+with those values blank, and every app opens on the NAS IP at its own port,
+`http://<NAS IP>:<APP>_HOST_PORT`, with the app's own login.
+
+What you lose without Tailscale:
+
+- HTTPS through Caddy. The `https://<your-nas>.<tailnet>` addresses do not
+  answer.
+- Single sign-on through Authentik, which runs behind Caddy.
+- oCIS, which needs its HTTPS address.
+
+To move onto the tailnet later, save both parts of the name here and redeploy
+the stacks that use them.
+
 ## Register the NAS
 
 1. In *Settings*, open the **Tailnet** row (`#settings/tailnet`).
