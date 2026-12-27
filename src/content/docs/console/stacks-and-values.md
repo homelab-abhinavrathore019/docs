@@ -94,6 +94,47 @@ The same marks are in each repository's `.env.example`: `# required` and
 never a value: the values are entered in the console (compose has no default,
 except for container ports and hosts).
 
+## List values
+
+Some values hold several items joined by one character, such as a list of
+remote shares separated by `;`. A saved value's ⋯ menu has **Make it a
+list…**: pick the separator (semicolon `;`, colon `:` or comma `,`), and the
+field shows one box per item. **Make it a single value** turns it back into one
+box; the value itself does not change. Either is stored at once, and a toast
+says which.
+
+In a list field:
+
+- each item has its own box, with a ✕ that removes it;
+- the **＋** beside the name adds an empty item and puts the cursor in it;
+- **Enter** in an item adds the next one below it;
+- empty items are dropped, and items are trimmed.
+
+An item that holds the separator, or repeats an item above it, is refused: it
+says why under its box and is left out of the value until you change it.
+**Save** joins the items with the separator into the one value Portainer gets,
+and **Copy** copies that joined value. A list field using a shared value shows
+its items locked, like any linked field.
+
+## Keys required together
+
+Some keys only make sense together: remote shares need their folder, their list
+and where the NAS mounts them, or none of them. A value's ⋯ menu has
+**Required with…**, which opens a side panel listing the stack's other keys:
+tick the ones that go with it and press **Save**. Untick them all to end the
+set. **Not required with others** takes one key out of its set and leaves the
+rest together. Both are stored at once.
+
+Each key of a set says *Required with A, B* under its box. The rule:
+
+- if any key of the set holds a value, each blank key of the set is
+  **Missing**: marked like any missing value, counted in the missing chip, and
+  Deploy, Apply and Redeploy stop on it;
+- if every key of the set is blank, none of them is Missing, even one the
+  compose file requires.
+
+The rule follows what you type, before you save, as the Missing mark does.
+
 ## Shared values
 
 A value used by more than one stack is a **shared value**: kept once in the
