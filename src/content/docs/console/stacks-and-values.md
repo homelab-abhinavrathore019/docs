@@ -167,11 +167,10 @@ use the shared value, which stays as it is; Link first lists the change for
 **Confirm**, then redeploys the stack. A field you kept apart (by choosing **Type a value**)
 is not marked.
 
-**Create-only** shared values, `POSTGRES_USER` and `POSTGRES_PASSWORD`, are
-read by Postgres only at its first start. They are set when a stack using them
-is first created; while a stack using them runs (or Portainer cannot say), a
-change to the value or to a field's link is refused, with the reason, on every
-path. Only the guided password change on the databases screen gets through.
+The **create-only** shared value `POSTGRES_USER` is read by Postgres only at
+its first start. It is set when a stack using it is first created; while a
+stack using it runs (or Portainer cannot say), a change to the value or to a
+field's link is refused, with the reason, on every path.
 
 On the Variables page every variable is one list with *Variable*, *Stack* and
 *Value* columns. A dot before each name says where it stands; hover it for why:
@@ -334,12 +333,20 @@ reload.
 
 ## The database password
 
-`POSTGRES_PASSWORD` is a create-only shared value, used by `databases`, `auth`
-and `media-sync`. It is generated once, the first time a stack using it is
-created, so you never paste it. Postgres reads it only at its first start, so:
+`POSTGRES_PASSWORD` is a shared value, used by `databases`, `auth` and
+`media-sync`. It is generated once, the first time a stack using it is
+created, so you never have to paste it. You can change it in two ways:
 
-- **Once `databases` is deployed, the value is locked.** A typed value would
-  not reach Postgres.
+- **Type it** like any other value, and **Save**. Save only stores it. The
+  next deploy that reaches `databases` or a stack using the password
+  (**Redeploy**, **Pull & redeploy**, a shared value's rollout, **Deploy
+  missing**) sees that it differs from the one `databases` runs with, and
+  changes it inside Postgres first. It then checks that the new password logs
+  in, and only then redeploys the stacks in their usual order. If Postgres
+  refuses the change or the login fails, nothing is redeployed and Postgres
+  keeps its old password; the rollout panel and a red message say why. Before
+  `databases` is first deployed nothing needs changing: Postgres takes the
+  stored value when it first starts.
 - **Change password**, in the field's **⋯** menu on the databases
   screen, changes it safely.
   Type a new password or generate one; the next step lists the stacks it will
