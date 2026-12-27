@@ -234,7 +234,8 @@ reload.
   (*Shared value*) opens a short menu: **Type a value**, then each shared
   value by name under *Shared values*; a tick marks the one in use. A field
   using a shared value is read-only, shows the shared value, and its link
-  icon is filled. Its menu then ends with **Edit `<name>`**, which opens that
+  icon is filled. Its menu then has **Edit `<name>`** in a footer under the
+  list, always in view however long the list scrolls; it opens that
   shared value's side panel over the stack page, the same panel as on
   Variables: change it, Save, and redeploy the stacks using it from there.
   Closing it leaves the stack page as it was, and a saved change shows on the
@@ -277,9 +278,11 @@ reload.
 - **Not every field can.** A field the console sets or one a credential pick
   fills already has a source, so it offers no choice.
 - **Change one.** **Edit** a shared value and **Save**. When stacks use it
-  and the value changed, the console first lists each of them and whether
-  Portainer runs it, in a panel on top of the form
-  (`#variables/<id>/edit/preview`); nothing is sent yet, and × or the
+  and the value changed, the console first lists each of them in a panel on
+  top of the form (`#variables/<id>/edit/preview`), one row per stack as in
+  the deploy panel: its mark, its name, and under it a short state such as
+  *Running · takes it on redeploy* or *Not running · takes it when created*.
+  Nothing is sent yet, and × or the
   browser's Back returns to the form as you typed it. **Save** there stores
   the value, and nothing more: no stack is redeployed and nothing is sent to
   Portainer. Each stack takes it when it is next redeployed or created. Each
