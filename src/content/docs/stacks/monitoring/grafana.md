@@ -36,11 +36,11 @@ memory running low, a metrics target down, and a temperature sensor above 80 °C
 
 1. Open Grafana and sign in with the admin account above.
 2. Open **Dashboards** and then **Lab — containers and drives**.
-3. To get alerts on your phone, give the stack a Telegram bot, then apply. Either
-   pick a bot kept in the console's **Settings** → **Telegram bots** (it fills both
-   Telegram values; pick the same bot automation picks), or create one with
-   Telegram's BotFather and type its token and your chat ID. See
-   [Credentials](/docs/console/credentials/).
+3. To get alerts on your phone, pick a Telegram bot on the stack's page, then
+   apply. The bot is kept in the console's **Settings** → **Telegram bots** and
+   fills both Telegram values; pick the same bot automation picks. With no bot
+   there yet, make one with Telegram's BotFather, add it in Settings with your
+   chat ID, then pick it. See [Credentials](/docs/console/credentials/).
 
 Nothing else is needed: the data sources, dashboard and alert rules are set up
 from files in the stack.
@@ -54,8 +54,8 @@ from files in the stack.
 ## Good to know
 
 - With either Telegram value empty, alerts still run but are never sent. That
-  looks just like "nothing has fired", so set both, or pick a bot, if you want
-  alerts. Clearing a picked bot empties both values.
+  looks just like "nothing has fired", so pick a bot if you want alerts.
+  Clearing a picked bot empties both values.
 - When a picked bot's token is replaced in Settings, the stack shows **changed,
   not applied**. Grafana keeps the old token until you apply.
 - Dashboards you build in the UI are kept across redeploys. The provided data

@@ -91,9 +91,18 @@ stack:
 | `GITHUB_PAT` | a Git credential set (its token) |
 | `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALERT_CHAT_ID`, together | one Telegram bot |
 
-A stack that has these values shows a dropdown where the first of them sits on
-its page: each entry in Settings, plus **Typed on this stack**. The *Variables*
-screen holds the same dropdowns for every stack, under *Picked from Settings*.
+A stack that holds these values, or whose compose file reads them, shows a
+dropdown on its page: each entry in Settings, plus **Typed on this stack** when
+a value is typed there. A stack created in the console and never saved gets the
+dropdown too, so its compose file's Telegram pair or `GITHUB_PAT` is filled by
+picking, never typed. The *Variables* screen holds the same dropdowns for every
+stack, under *Picked from Settings*.
+
+- **Until something is picked**, each required picked value counts in the
+  stack's *missing* chip, and deploying is refused as for any other missing
+  value. Choosing it in the chip's menu takes you to the dropdown.
+- **With nothing kept in Settings yet**, the dropdown says so, and **Open
+  Settings** goes to the section to add one.
 
 - **Pick** an entry to use it. Picking, changing or clearing a pick asks a
   fresh code from your authenticator. A toast says what was done; a refusal,

@@ -909,10 +909,11 @@ the file uses that the console holds no value for shows as a field
 in the *Other* section, among the stack's other values: marked *Missing*, or,
 when the file gives a default, filled with it and a small *default* tag; the
 default is stored only once you change it. A
-value supplied by a credential pick is not shown, since **Redeploy** fills it
-in. A name the console cannot hold (lower case or
-picked) is listed below the
-sections with the reason and has no field.
+value a credential pick fills (`GITHUB_PAT`, the Telegram pair) gets no field:
+the stack's pick dropdown fills it, shown as soon as the compose file reads it,
+and **Redeploy** sends what it picks. Until something is picked, a required one
+is *Missing* in the chip above the values. A name the console cannot hold (lower
+case) is listed below the sections with the reason and has no field.
 
 - `${VAR}`, `$VAR`, `${VAR:?…}` and `${VAR?…}` are marked *required* (**\***).
   The lab's compose files use `${VAR:?…}` (a value must be set and not
