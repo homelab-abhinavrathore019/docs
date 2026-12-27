@@ -752,9 +752,9 @@ dragging it back to its old place, cancels the move.
 **Order.** Each section keeps the order you give it. A section you never
 reordered keeps the order it had before, and a value new to a
 section goes at its end. If a stored order names a value that is gone, or
-misses one, every value still shows, the ones it misses at the end. The
-sections themselves come in the order of their names (*Other* last), so
-moving values into a section, or reordering one, never moves the section.
+misses one, every value still shows, the ones it misses at the end. Moving
+values into a section, or reordering one, never moves the section; the
+sections have their own order (see *Reordering sections* below).
 
 **Save** stores the new sections and orders in one go: the values are not
 changed, nothing is applied or redeployed, and *History* gets no entry for a
@@ -791,8 +791,23 @@ back. Save stores the new name on every value in the section, a section
 built from a name prefix included. A value that only shows its compose
 default is stored with that default, so its section can be, as for a moved
 one. A value moved into or out of the section before the rename keeps its
-move. Sections cannot be put in another order: they come in the order of
-their names.
+move. A renamed section keeps its place among the sections.
+
+**Reordering sections.** Each section's heading has a grip (⋮⋮), just left
+of the card, shown when the pointer or focus is on the heading (always on a
+touch screen). Drag it up or down to put the section at another place among
+the sections, as you move a category on the Apps page; the other sections
+move aside to show where it will land. With the keyboard: focus the grip,
+press Space or Enter to pick the section up, the up and down arrow keys to
+choose its place, Space or Enter to drop it, Escape to cancel; a screen
+reader hears each place. Long sections are easier to move folded: press
+**Collapse all** first, then drag the short headings. A drag leaves every
+fold as it is. The new order is held until **Save** like a move: a toast
+says, for example, *Redis moved to place 2, not saved yet.*, and **Discard changes**
+puts the sections back. Save stores the order with the stack, so a reload
+keeps it. *Other* has no grip and always stays last. A section the stored
+order does not name yet (a new one) comes after the ordered ones, by name;
+until you first reorder, the sections come in the order of their names.
 
 **Not validated.** A value the stack's draft schema does not know (added by
 hand, filled in for the compose file, adopted from Portainer, or any value of
