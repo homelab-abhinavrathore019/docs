@@ -72,7 +72,8 @@ container names (`sonarr`, `radarr`, `prowlarr`, `bazarr`, `seerr`,
 holds for each app, all shared values downloaders holds too.
 The five API keys, Seerr's included, and qBittorrent's user name and password are
 shared values the downloaders stack uses too, generated once. On this stack they
-read **Shared value** and link to it.
+read **Shared value**, their link icon filled; **Edit `<name>`** in that icon's
+menu opens the shared value.
 
 For the `mail` agent:
 

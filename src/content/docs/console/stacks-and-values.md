@@ -56,8 +56,9 @@ tap it (it stays open until you tap away or press Escape).
   mark, and a toast says which; a value the lab declares secret, or one using
   a secret shared value, offers **Make plain** disabled, saying why.
 - **shared**, a link icon: the field uses a shared value, kept once in the
-  console. It reads **Shared value** and links to it, naming the shared value
-  only when its name is not the field's own. See
+  console. Its link icon beside the value is filled, and its lock reason reads
+  **Shared value**, naming the shared value only when its name is not the
+  field's own. See
   [shared values](#shared-values).
 - **HTTPS port**, **Host port** or **Container port**, a tag on a port value:
   which door it is (Caddy's on the tailnet, the NAS side of the mapping, or
@@ -190,7 +191,12 @@ reload.
 - **Use one on a stack.** Beside any field you can edit, the link icon
   (*Shared value*) opens a short menu: **Type a value**, then each shared
   value by name under *Shared values*; a tick marks the one in use. A field
-  using a shared value is read-only, shows the shared value, and links to it.
+  using a shared value is read-only, shows the shared value, and its link
+  icon is filled. Its menu then ends with **Edit `<name>`**, which opens that
+  shared value's side panel over the stack page, the same panel as on
+  Variables: change it, Save, and redeploy the stacks using it from there.
+  Closing it leaves the stack page as it was, and a saved change shows on the
+  field at once.
   Choosing **Type a value** again puts back what the field held before you
   picked (your unsaved edit, else the saved value). A field whose value or
   shared value you changed is marked **changed**, with an accent edge, until
@@ -687,7 +693,8 @@ stack was no longer in Portainer) is in
 
 Some values stay locked, each saying why:
 
-- a field using a **shared value**, which names and links it;
+- a field using a **shared value**, which names it; **Edit `<name>`** in its
+  link menu changes it;
 - a **create-only** shared value while a stack using it runs;
 - a value **the console sets** itself;
 - a database password, changed only through its own actions in the field's
