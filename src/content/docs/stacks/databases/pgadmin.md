@@ -28,7 +28,6 @@ and manage users. You can sign in with Authentik or with its own admin account.
 | `PGADMIN_DEFAULT_PASSWORD` | Password for that admin account. Press **Generate** in its **⋯** menu, or type one; the console never makes it on its own. |
 | `PGADMIN_OAUTH2_CLIENT_ID` | Client ID of the pgAdmin application in Authentik. |
 | `PGADMIN_OAUTH2_CLIENT_SECRET` | Client secret of that application. |
-| `SSL_CERT`, `SSL_KEY` | Paths inside the container to a certificate and key, if you have them. Caddy handles HTTPS, so these usually point at the default `/certs/cert.pem` and `/certs/key.pem`. |
 
 pgAdmin's password takes effect only when its data folder is first created. A
 newly generated value does not change the password of an existing pgAdmin.
