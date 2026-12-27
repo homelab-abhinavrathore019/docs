@@ -38,12 +38,14 @@ example `SELECT version();` and `SELECT extversion FROM pg_extension WHERE extna
 in pgAdmin.
 
 Other stacks that create their own database here (`auth`, `media-sync`) need the
-same `POSTGRES_USER` and `POSTGRES_PASSWORD`. Both are create-only shared
-values every such stack uses, so you never paste them.
+same `POSTGRES_USER` and `POSTGRES_PASSWORD`. Both are shared values every
+such stack uses, so you never paste them.
 
-Postgres reads the password only when its data folder is first created. So once
-the stack is deployed, the console locks `POSTGRES_USER` and
-`POSTGRES_PASSWORD`: a new value would not reach Postgres.
+Postgres reads both only when its data folder is first created. So once the
+stack is deployed, the console locks `POSTGRES_USER`: a new value would not
+reach Postgres. `POSTGRES_PASSWORD` can still be typed: the next deploy changes
+it inside Postgres first, then redeploys (see
+[the database password](/docs/console/stacks-and-values/#the-database-password)).
 
 ## First-time setup
 

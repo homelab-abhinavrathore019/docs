@@ -223,10 +223,10 @@ tailnet pair, `TAILSCALE_MACHINE_NAME` and `TAILSCALE_DOMAIN` (shared values
 networking holds).
 The Postgres and pgAdmin passwords
 are generated. The Postgres password is a shared value that `auth` and
-`media-sync` use too, so you never paste it. Once `databases` is
-deployed the password is locked: change it only with **Change database
-password**, in the password field's ⋯ menu on the databases screen (see
-[the database password](/docs/console/stacks-and-values/#the-database-password)).
+`media-sync` use too, so you never paste it. To change it later, type a new
+one and Save (the next deploy changes it inside Postgres first), or use
+**Change password** in the password field's ⋯ menu on the databases screen
+(see [the database password](/docs/console/stacks-and-values/#the-database-password)).
 
 **You'll know it worked when** the stack shows *Healthy* in the console and
 every service in it is running.

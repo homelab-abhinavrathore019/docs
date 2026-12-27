@@ -54,7 +54,7 @@ Not reachable: it runs once and exits.
 | Variable | Meaning |
 |---|---|
 | `POSTGRES_USER` | The shared PostgreSQL's admin account. A create-only shared value, used by `databases` too. |
-| `POSTGRES_PASSWORD` | That account's password. A create-only shared value, used by `databases` too, so you never paste it. To change it later, use **Change password** in the field's **⋯** menu on the databases screen, which updates this stack too (see [the database password](/docs/console/stacks-and-values/#the-database-password)). |
+| `POSTGRES_PASSWORD` | That account's password. A shared value, used by `databases` too, so you never paste it. To change it later, type it on the databases screen (the next deploy changes it inside Postgres first) or use **Change password** in the field's **⋯** menu there; either updates this stack too (see [the database password](/docs/console/stacks-and-values/#the-database-password)). |
 | `POSTGRES_HOST` | Name of the shared PostgreSQL. Required, for example `postgres`. |
 | `POSTGRES_CONTAINER_PORT` | Its port. Required, for example `5432`. |
 | `IMMICH_DB_NAME` | Name of Immich's database. Required, for example `immich`. |

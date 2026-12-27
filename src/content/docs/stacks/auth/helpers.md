@@ -47,7 +47,7 @@ Not reachable: internal only.
 | Variable | Meaning |
 |---|---|
 | `POSTGRES_USER` | The Postgres admin user. A create-only shared value, used by `databases` too. |
-| `POSTGRES_PASSWORD` | That admin user's password. A create-only shared value, used by `databases` too, so you never paste it. To change it later, use **Change password** in the field's **⋯** menu on the databases screen, which updates this stack too (see [the database password](/docs/console/stacks-and-values/#the-database-password)). |
+| `POSTGRES_PASSWORD` | That admin user's password. A shared value, used by `databases` too, so you never paste it. To change it later, type it on the databases screen (the next deploy changes it inside Postgres first) or use **Change password** in the field's **⋯** menu there; either updates this stack too (see [the database password](/docs/console/stacks-and-values/#the-database-password)). |
 | `POSTGRES_HOST` | The Postgres server's name on the lab's shared network (homelab-net). Required, for example `postgres`. |
 | `POSTGRES_CONTAINER_PORT` | The Postgres port on that network. Required, for example `5432`. |
 | `AUTHENTIK_DB_NAME` | The database to create for Authentik. Required, for example `authentik`. |
