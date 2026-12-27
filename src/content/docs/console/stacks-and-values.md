@@ -801,7 +801,11 @@ to drop it, Escape to cancel; a screen reader hears each step with the
 section and the place number, and that the move is not saved yet.
 A move or a new order is an unsaved change, like a typed value. Until you
 press **Save** or **Discard changes**, the moved value keeps a coloured border
-and fill and keeps the focus. A value moved to another section leaves a
+and fill. A move never scrolls the page or takes you to where the value
+went: the focus stays in the section it left, on the value that now takes its
+place (or the one before it, else the section's heading), so you keep your
+place there. Only a keyboard drag keeps the focus on the value you carried.
+A value moved to another section leaves a
 dashed slot in the same colour, with its name in faint text, where it was;
 a value only moved within its section gets the colour but no slot. Each moved
 value has its own slot, and a section its last value left stays on screen
@@ -868,9 +872,14 @@ reader hears each place. Long sections are easier to move folded: press
 fold as it is. The new order is held until **Save** like a move: a toast
 says, for example, *Redis moved to place 2, not saved yet.*, and **Discard changes**
 puts the sections back. Save stores the order with the stack, so a reload
-keeps it. *Other* has no grip and always stays last. A section the stored
-order does not name yet (a new one) comes after the ordered ones, by name;
-until you first reorder, the sections come in the order of their names.
+keeps it. *Other* has no grip and always stays last. A section only moves
+when you drag it: the first time the page shows the sections they come in the
+order of their names (the untitled list first), and from then on each keeps
+its place. A renamed section stays where it was, and a new one (from **New
+group…**, or a new name prefix in the compose file) goes last, before
+*Other*, whatever its name. Every **Save** that stores sections stores the
+whole order too, *Other* included, so a reload shows the sections exactly as
+you left them.
 
 **Not validated.** A value the stack's draft schema does not know (added by
 hand, filled in for the compose file, adopted from Portainer, or any value of
