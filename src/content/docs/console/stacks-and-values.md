@@ -81,8 +81,9 @@ read, or when it cannot be, a field claims nothing: no asterisk. Generated and s
 either way. The **Deploy missing** run reads each stack's file the same way, and
 names no missing value for a stack whose file it could not read.
 
-States you should notice, such as *unset*, *changed* or *changes deployment*,
-are still written out as badges.
+An empty value carries no tag. A required one never saved is *Missing* (the
+amber edge); one empty on purpose needs no mark. *Changes deployment* is still
+written out as a badge.
 
 A few values are **picked** rather than typed: a stack picks a Git credential
 for `GITHUB_PAT`, and a Telegram bot for `TELEGRAM_BOT_TOKEN` and
@@ -445,7 +446,8 @@ Pick a stack under *Stacks* in the menu. Its page shows:
   read, only the existing containers are listed. A helper that ran once and
   finished, such as `repo-sync`, shows a grey ✓ and *completed*; a running
   service has a green dot and a failing one a red dot.
-- **Configuration**: every value, grouped. Unset values carry an *unset* badge.
+- **Configuration**: every value, grouped. A value the deploy needs and the
+  console lacks has the amber *Missing* edge; an empty optional one has no mark.
   Secret values are masked, with a button to show them. A picked credential
   shows its dropdown here, marked **changed, not applied** until the stack is
   applied. On every stack except `automation`, each section (for example

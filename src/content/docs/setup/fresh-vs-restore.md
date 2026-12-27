@@ -85,8 +85,9 @@ Help along the way:
   `# generated` marks. It is the checklist of keys; the values go in the console.
 - **Each value has a badge.** The console marks every value *required*,
   *generated* or *shared*, every value the compose file reads and the console
-  has not saved as *Missing*, and every value that is still unset. A missing
-  value stops Apply and Redeploy, named. *Variables* in the menu counts the unset secrets
+  has not saved as *Missing*. A missing
+  value stops Apply and Redeploy, named. *Variables* in the menu counts the secrets
+  left blank that would stop a deploy
   across the lab, and its *Secrets* kind says where each value comes from: a picked Git
   credential or Telegram bot, or typed on the stack's page.
 - **Take the first backup as soon as the values are in.** From then on the
