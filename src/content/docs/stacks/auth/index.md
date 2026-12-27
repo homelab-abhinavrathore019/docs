@@ -46,6 +46,6 @@ By the console. Fill in this stack's values in the console, then create the
 stack there; the console sends the values to Portainer in the same step.
 
 `AUTHENTIK_BOOTSTRAP_TOKEN` must be in the console **before** Authentik first
-starts: the console generates it the first time the stack is created, unless
-one is already stored. Authentik reads it only on its very first start (see
+starts: press **Generate** in its **⋯** menu (or type one) and **Save** before
+the first deploy; the console never makes it on its own. Authentik reads it only on its very first start (see
 [server](/docs/stacks/auth/server/)).

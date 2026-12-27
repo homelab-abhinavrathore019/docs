@@ -115,8 +115,8 @@ More: [console stack](/docs/stacks/console/).
    key belonged to the old Portainer, and the new one refuses it.
 
 **Starting fresh:** there is nothing to restore. Any value a stack already holds
-in Portainer is taken in on the first lab read; you enter only the values that
-are yours alone, and the console fills in the rest:
+in Portainer is taken in on the first lab read; you enter the values that
+are yours alone and generate the secrets:
 
 - **Every value comes from the console.** Only container ports and hosts
   have a compose default (the image's port, the container's name); a saved
@@ -130,8 +130,9 @@ are yours alone, and the console fills in the rest:
 - **A value saved blank** is empty on purpose and goes, where the compose
   file allows it (an optional token, a sign-on client not made yet); where
   it does not, the deploy stops naming it.
-- **Generated** values are secrets the console makes the first time it creates
-  the stack: database and admin passwords, signing keys, API keys.
+- **Generated** values are secrets you make with **Generate** in the value's
+  **⋯** menu: database and admin passwords, signing keys, API keys. The console
+  never makes one on its own: an empty one stays empty and shows as *Missing*.
 - **Shared** values, such as the database password or the arr apps' API keys,
   are kept once in the console and used by every stack that needs them.
 
@@ -175,7 +176,7 @@ Each stack's row says the step it is at:
 
 1. **Checking values**: every required value is set. If one is missing, the run
    stops before creating the stack and names it. Fill it on the stack's page.
-2. **Creating**: the console generates any missing secret, fills each shared
+2. **Creating**: the console fills each shared
    value, and creates the stack in Portainer with all its values.
 3. **Starting**: waits up to 10 minutes for the containers to start.
 4. **Provisioning**: for media and downloaders, waits up to 30 minutes for the
@@ -243,8 +244,8 @@ password and its bootstrap token are generated.
 
 **The bootstrap token must be stored before Authentik first starts.** Authentik
 reads `AUTHENTIK_BOOTSTRAP_TOKEN` only on its very first start, to create its
-own API token. The console generates it when it creates the stack, unless one
-is already stored; after a restore it is already there. If Authentik ever
+own API token. Press **Generate** on it and **Save** before the first deploy;
+after a restore it is already there. The console never makes it on its own. If Authentik ever
 starts without it, you have to create an API token by hand in Authentik's admin
 screens.
 

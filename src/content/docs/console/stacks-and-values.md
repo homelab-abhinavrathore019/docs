@@ -37,10 +37,11 @@ tap it (it stays open until you tap away or press Escape).
   and sends none. A value saved blank is empty on
   purpose and goes, where the compose file allows it; where it does not, the
   deploy stops naming it.
-- **generated**: no mark of its own. A secret the console makes once, when the
-  stack is first created, from a cryptographic source. It carries the secret
-  mark, is masked on screen, never written to the activity record, and never
-  replaced: a value already stored, typed or restored, always wins. **Reveal**
+- **generated**: no mark of its own. A secret you make with **Generate** in its
+  **⋯** menu, from a cryptographic source, then **Save**. The console never
+  makes one on its own: left empty it stays empty, and a required one is
+  *Missing*. It carries the secret mark, is masked on screen and never written
+  to the activity record. **Reveal**
   shows it when you need it outside the lab.
 - **set by the console**, a robot icon: a value the console writes itself on
   every create and apply, such as networking's proxy secret. There is nothing
@@ -333,8 +334,8 @@ reload.
 ## The database password
 
 `POSTGRES_PASSWORD` is a shared value, used by `databases`, `auth` and
-`media-sync`. It is generated once, the first time a stack using it is
-created, so you never have to paste it. You can change it in two ways:
+`media-sync`. The console never makes it on its own: type it, or
+generate it, once. You can change it in two ways:
 
 - **Type it** like any other value, and **Save**. Save only stores it. The
   next deploy that reaches `databases` or a stack using the password
@@ -429,9 +430,9 @@ compose read and every **Redeploy** use what is stored. A stack with no stored
 repository says so in the rollout panel (*No repository is stored for this
 stack.*) and at the top of its page, where its compose file cannot be read.
 
-When Portainer creates it, the console generates any missing secret and
-sends every value it holds for that stack, each shared value as it is now, so
-containers never start on blank settings.
+When Portainer creates it, the console
+sends every value it holds for that stack, each shared value as it is now. A
+required value left empty is *Missing* and stops the deploy first.
 
 ## A stack's page
 

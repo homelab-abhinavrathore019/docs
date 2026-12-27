@@ -27,7 +27,7 @@ LAN at `http://<your-nas>:<SEERR_HOST_PORT>`.
 - `SEERR_HOST_PORT` (required, for example `13055`): the port Seerr is published on. A
   shared value, used by `networking` too.
 - `SEERR_VERSION` (required): the image tag to run. Change it in the console.
-- `SEERR_API_KEY` (generated): Seerr's API key. The console fills it in.
+- `SEERR_API_KEY` (generated): Seerr's API key. Press **Generate** in its **⋯** menu, or type one.
 - `JELLYFIN_ADMIN_USER`, `JELLYFIN_ADMIN_PASSWORD`: shared values the media stack
   uses too. Nothing to type.
 - `TZ`, `HOMELAB_ROOT`: as for every app in the stack.
@@ -58,7 +58,7 @@ What is left for you: under **Users**, import your Jellyfin users so they can si
 
 ## Good to know
 
-- Seerr's API key is `SEERR_API_KEY` on the downloaders stack: the console makes it,
+- Seerr's API key is `SEERR_API_KEY` on the downloaders stack: press **Generate** to make it,
   and the automation stack uses the same shared value for the arr agent. It is written into Seerr's
   `settings.json` only when Seerr has none yet; an existing Seerr keeps its own key, so
   set the console's value to the key in **Settings → General** to match.

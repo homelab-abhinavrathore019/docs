@@ -55,7 +55,7 @@ values when they were forgotten too.
 
 Open an entry (**what changed**) to see each variable's value before and after.
 Secret values are never written down: the entry shows *not stored* for the old
-value, and a fingerprint for the new one. Secrets the console generates are
+value, and a fingerprint for the new one. Secrets made with **Generate** are
 never written down either.
 
 When a [shared value](/docs/console/stacks-and-values/#shared-values) changes,

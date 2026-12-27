@@ -50,7 +50,7 @@ Listed in the order you deploy them.
   stack's page, take from Portainer or import from a backup, and a missing one
   stops the deploy and names the key. The ports follow one scheme where each
   stack owns a range.
-  The console generates the secrets.
+  Secrets you type or make with **Generate**; the console never fills an empty one.
 - **Settings live in the console.** No stack keeps a `.env` file in Git. Each
   stack's repository has an `.env.example`, a template listing its variables
   with placeholders, never values; the console holds the values and sends them to Portainer. The one thing outside any

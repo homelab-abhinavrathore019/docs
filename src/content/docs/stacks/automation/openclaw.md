@@ -38,7 +38,7 @@ Core:
 
 - `OPENCLAW_HOST_PORT` (required, for example `59789`): the gateway's port. A shared value,
   used by `networking` too.
-- `OPENCLAW_GATEWAY_TOKEN` (generated): a long random secret the console makes. It
+- `OPENCLAW_GATEWAY_TOKEN` (generated): a long random secret: press **Generate** in its **⋯** menu, or type one. It
   locks the gateway and the web interface; reveal it in the console when the web
   interface asks for it.
 - `CLAUDE_CODE_OAUTH_TOKEN`: your Claude subscription token. Run `claude setup-token`
@@ -71,7 +71,7 @@ container names (`sonarr`, `radarr`, `prowlarr`, `bazarr`, `seerr`,
 `qbittorrent`) and the ports the same `*_CONTAINER_PORT` value downloaders
 holds for each app, all shared values downloaders holds too.
 The five API keys, Seerr's included, and qBittorrent's user name and password are
-shared values the downloaders stack uses too, generated once. On this stack they
+shared values the downloaders stack uses too, generated once with **Generate**. On this stack they
 read **Shared value**, their link icon filled; **Edit `<name>`** in that icon's
 menu opens the shared value.
 

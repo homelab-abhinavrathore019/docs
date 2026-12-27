@@ -49,7 +49,7 @@ Bazarr and Seerr. What is left for you:
 
 ## Good to know
 
-- The API key needs no copying: the console generates it, the provisioner uses it to
+- The API key needs no copying: press **Generate** on it once, the provisioner uses it to
   link Prowlarr, Bazarr and Seerr, and the automation stack uses the same shared
   value (`SONARR_API_KEY`). A Sonarr that already had a config keeps its own key; see
   [repo-sync](/docs/stacks/downloaders/helpers/#repo-sync) to line the two up.
