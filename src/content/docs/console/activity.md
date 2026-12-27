@@ -98,7 +98,7 @@ change to how people sign in or what they see:
 - homepages added, changed, renamed, deleted or redeployed, a group's
   homepage picked, raw config changed (naming the file, never the text), and
   the gethomepage version changed (old and new);
-- Telegram bots saved, changed, given a new token or deleted;
+- Telegram bots saved, changed, given a new token, made the default or deleted;
 - a stack picking a Git credential or Telegram bot, or clearing its pick
   (deleting a stack and forgetting its values clears its picks, each logged);
 - stacks deleted;

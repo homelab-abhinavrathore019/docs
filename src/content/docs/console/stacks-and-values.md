@@ -912,7 +912,8 @@ default is stored only once you change it. A
 value a credential pick fills (`GITHUB_PAT`, the Telegram pair) gets no field:
 the stack's pick dropdown fills it, shown as soon as the compose file reads it,
 and **Redeploy** sends what it picks. Until something is picked, a required one
-is *Missing* in the chip above the values. A name the console cannot hold (lower
+is *Missing* in the chip above the values; the Telegram pair is not, while the
+default bot fills it or compose allows it blank. A name the console cannot hold (lower
 case) is listed below the sections with the reason and has no field.
 
 - `${VAR}`, `$VAR`, `${VAR:?…}` and `${VAR?…}` are marked *required* (**\***).

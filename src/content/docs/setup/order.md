@@ -381,9 +381,10 @@ they are set.
 Two of these can come from *Settings* instead of being typed. The stack can
 pick a Telegram bot, which fills `TELEGRAM_BOT_TOKEN` and
 `TELEGRAM_ALERT_CHAT_ID` together, and a Git credential, which fills
-`GITHUB_PAT`. A pick takes effect on the next apply. Clearing the Telegram pick
-leaves the chat ID empty too, and it is required, so the next apply needs a
-value. See [Credentials](/docs/console/credentials/).
+`GITHUB_PAT`. A pick takes effect on the next apply. Picking no bot, the stack
+follows the default bot in Settings. With no default, the chat ID is empty, and
+it is required here, so the next apply needs a value. See
+[Credentials](/docs/console/credentials/#the-default-bot).
 
 Rebuild from backup: OpenClaw's own sign-ins to outside services are not in the
 console backup. Unless OpenClaw's data folder survived, sign in to them again.

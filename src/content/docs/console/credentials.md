@@ -70,16 +70,40 @@ Bots the stacks send their alerts with.
 3. Confirm with a code from your authenticator.
 
 The bots are one table, like *Apps*: each row shows the bot's name, its chat and
-token fingerprint under it, which stacks it is **picked by** (or *no stack
-picks it yet*), and when it last changed. Click a row to edit it. From its
-**⋯** menu:
+token fingerprint under it (with **· default** on the default bot), which
+stacks it is **picked by** (or *no stack picks it yet*), and when it last
+changed. Click a row to edit it. From its **⋯** menu:
 
 - **Edit** (name and chat): renaming needs no code; a new chat changes where
   alerts go, so it asks for one.
 - **Replace token**: the new token is stored at once. Stacks that pick the bot
   get it when they are next applied.
+- **Make default**: asks a code from your authenticator, because it changes
+  where every following stack's alerts go. Held on the bot that already is
+  the default.
 - **Delete**: refused while any stack picks the bot. The refusal names those
   stacks; pick something else there first.
+
+### The default bot
+
+One bot can be the **default**. Every stack whose compose file reads the
+Telegram pair and picks no bot of its own **follows the default**: when it is
+deployed or applied, it gets the default bot's token and chat. The default is
+looked up at that moment, so a new default reaches each stack at its next
+deploy.
+
+- With exactly one bot saved, it is the default on its own.
+- Deleting the default leaves no default, unless one bot remains; that one
+  becomes the default.
+- With no bot at all, Telegram is optional: the stack deploys with both values
+  blank, and they are not *missing* where its compose file allows blank
+  (`monitoring` runs without alerts). Where compose requires a value
+  (`automation`'s chat id), it stays missing until one is picked or typed.
+- While a default is kept, it fills a following stack even over a value typed
+  there.
+
+Making a bot the default is logged on [Activity](/docs/console/activity/) →
+*Sign-ins*.
 
 ## Stacks pick a credential
 
@@ -93,14 +117,20 @@ stack:
 
 A stack that holds these values, or whose compose file reads them, shows a
 dropdown on its page: each entry in Settings, plus **Typed on this stack** when
-a value is typed there. A stack created in the console and never saved gets the
+a value is typed there. For Telegram, while a default bot is kept, the
+dropdown starts at **Default: &lt;bot name&gt;**: the stack follows the
+default. Pick another bot to use it instead; choose **Default: …** again and
+**Pick** to go back to following the default (this clears the stack's own
+pick). A stack created in the console and never saved gets the
 dropdown too, so its compose file's Telegram pair or `GITHUB_PAT` is filled by
 picking, never typed. The *Variables* screen holds the same dropdowns for every
 stack, under *Picked from Settings*.
 
 - **Until something is picked**, each required picked value counts in the
   stack's *missing* chip, and deploying is refused as for any other missing
-  value. Choosing it in the chip's menu takes you to the dropdown.
+  value. Choosing it in the chip's menu takes you to the dropdown. The
+  Telegram pair is not missing while a default bot fills it, nor, with no bot,
+  where compose allows it blank.
 - **With nothing kept in Settings yet**, the dropdown says so, and **Open
   Settings** goes to the section to add one.
 
@@ -112,9 +142,10 @@ stack, under *Picked from Settings*.
   behind a pick is replaced in Settings.
 - **Save** (under the name field) takes the value typed on the stack, saves it as a new
   entry in Settings under a name you give, and picks it, in one step.
-- **Clear pick** leaves the values empty until something is picked or typed.
-  On `automation` the chat id is required, so after clearing its Telegram pick
-  the next apply needs a value.
+- **Clear pick** leaves the values empty until something is picked or typed;
+  for Telegram, while a default bot is kept, the stack follows it instead.
+  On `automation` the chat id is required, so with no default bot, after
+  clearing its Telegram pick the next apply needs a value.
 - A pick whose entry is no longer in Settings is marked **gone from
   Settings**, and applying the stack is refused until another is picked.
 
