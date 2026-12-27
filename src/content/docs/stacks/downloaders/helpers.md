@@ -1,11 +1,11 @@
 ---
 title: Helper containers
-description: repo-sync, arr-auth-patcher and the provisioner, which run once at each deploy and then stop.
+description: repo-sync and the provisioner, which run once at each deploy and then stop.
 sidebar:
   order: 9
 ---
 
-Three containers in this stack do a job at deploy time and then exit. Seeing them as
+Two containers in this stack do a job at deploy time and then exit. Seeing them as
 **stopped** (exited without error) in Portainer is normal.
 
 ## repo-sync
@@ -49,33 +49,12 @@ Not reachable: internal only.
 In Portainer, `downloaders_repo_sync` has exited with code 0, and the other apps are
 running. `docker logs downloaders_repo_sync` has one `[arr-keys]` line per app.
 
-## arr-auth-patcher
-
-### What it does
-
-Sonarr, Radarr and Prowlarr would each ask for their own password, on top of the
-Authentik sign-in in front of them. This helper switches their own login off, so you sign
-in once, then restarts the three apps and exits.
-
-### Reach it
-
-Not reachable: internal only.
-
-### Before you deploy
-
-Nothing to set beyond `HOMELAB_ROOT`.
-
-### Check it works
-
-`arr-auth-patcher` has exited with code 0, and opening Sonarr, Radarr or Prowlarr after
-the Authentik sign-in goes straight to the app with no second login.
-
 ## provisioner
 
 ### What it does
 
 Links the apps to each other through their own APIs on every deploy, then exits. It
-starts after arr-auth-patcher, waits up to 10 minutes for each app to answer, and calls
+starts once the apps have started, waits up to 10 minutes for each app to answer, and calls
 each app by its container name:
 
 | Step | What it adds, if missing |

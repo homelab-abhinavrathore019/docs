@@ -34,7 +34,9 @@ The [provisioner](/docs/stacks/downloaders/helpers/#provisioner) adds Sonarr
 (`http://sonarr:<SONARR_CONTAINER_PORT>`) and Radarr (`http://radarr:<RADARR_CONTAINER_PORT>`) under **Settings → Apps**,
 with Prowlarr server `http://prowlarr:<PROWLARR_CONTAINER_PORT>`. What is left for you:
 
-1. Open Prowlarr. It has no login of its own; Authentik protects it.
+1. Open Prowlarr. It has no login of its own (its authentication is set to External), so
+   the guard in front of it in Caddy is the only sign-in. Its port listens only on the
+   NAS itself, for Caddy: opened there directly, it asks for no login.
 2. **Indexers → Add Indexer**: add the torrent or Usenet sites you use.
 3. If an indexer shows a browser check, add FlareSolverr under **Settings → Indexers**
    as an indexer proxy, host `http://flaresolverr:<FLARESOLVERR_CONTAINER_PORT>`, and give it a tag. Put the same

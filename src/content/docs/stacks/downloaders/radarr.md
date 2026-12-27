@@ -36,7 +36,9 @@ The [provisioner](/docs/stacks/downloaders/helpers/#provisioner) adds the root f
 `/media/Movies` and qBittorrent as the download client, and adds Radarr to Prowlarr,
 Bazarr and Seerr. What is left for you:
 
-1. Open Radarr. It has no login of its own; Authentik protects it.
+1. Open Radarr. It has no login of its own (its authentication is set to External), so
+   the guard in front of it in Caddy is the only sign-in. Its port listens only on the
+   NAS itself, for Caddy: opened there directly, it asks for no login.
 2. Set up your quality profiles, then add films. Indexers arrive from Prowlarr.
 
 ## Check it works

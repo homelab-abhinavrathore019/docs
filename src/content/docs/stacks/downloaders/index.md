@@ -25,7 +25,7 @@ the library that Jellyfin reads. Bazarr then adds subtitles.
 | [flaresolverr](/docs/stacks/downloaders/flaresolverr/) | Gets Prowlarr past indexer sites that show a browser check | Not reachable: internal only |
 | [bazarr](/docs/stacks/downloaders/bazarr/) | Downloads subtitles for your films and shows | `https://<your-nas>.<your-tailnet>.ts.net:<BAZARR_HTTPS_PORT>` |
 | [seerr](/docs/stacks/downloaders/seerr/) | Seerr: where Jellyfin users request films and shows | `https://<your-nas>.<your-tailnet>.ts.net:<SEERR_HTTPS_PORT>` |
-| [Helper containers](/docs/stacks/downloaders/helpers/) | `repo-sync`, `arr-auth-patcher` and the `provisioner`, which links the apps: run once at deploy, then stop | Not reachable: internal only |
+| [Helper containers](/docs/stacks/downloaders/helpers/) | `repo-sync` and the `provisioner`, which links the apps: run once at deploy, then stop | Not reachable: internal only |
 
 The addresses above name each app's HTTPS port, set in `networking`. Each
 app's own port (for example `SONARR_HOST_PORT` `19989`) is a shared value
@@ -53,8 +53,7 @@ refuses to deploy and names it.
   shared network.
 - Sonarr, Radarr, Prowlarr, Bazarr, qBittorrent, Qui and Seerr join
   `homelab-net`, so homepages can show their widgets and automation can reach
-  them. The provisioner, the auth patcher and Byparr stay on the stack's own
-  network. The console makes sure of `homelab-net` before it creates or updates
+  them. The provisioner and Byparr stay on the stack's own network. The console makes sure of `homelab-net` before it creates or updates
   the stack: nothing to deploy first.
 
 It is step 9 of [the setup order](/docs/setup/order/), after media.
