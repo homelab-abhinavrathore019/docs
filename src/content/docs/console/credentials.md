@@ -125,8 +125,9 @@ stack uses:
 - **Mail relay · None**: the stack chose nothing, or the kind has no
   default.
 
-Kinds of message, such as Grafana alerts, also show as one line, but it is
-read-only: the stack picks nothing, and the channel comes from the routes in
+A kind of message, such as Grafana alerts, is also one row, whose value is a
+route pick: **None**, your routes, then **Add route…**. **Save** stores the
+pick, like any value. See
 [Alerts](/docs/console/alerts/#on-a-stacks-page).
 
 The kind's keys never show as fields while a set fills them. The *Missing*
