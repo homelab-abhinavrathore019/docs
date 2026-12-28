@@ -34,8 +34,8 @@ memory running low, a metrics target down, and a temperature sensor above 80 °C
 The *Grafana alerts* kind of message also fills `GRAFANA_ALERTS_APP`,
 `GRAFANA_ALERTS_TO` (the chat: a user's id or a group id) and
 `GRAFANA_ALERTS_TOPIC` (a topic in that group, or blank for the whole group).
-They show on the stack's page as one read-only line, such as
-**Grafana alerts · Ops**, never as boxes.
+They show on the stack's page as one row, *Grafana alerts*, that picks a
+named route, never as boxes.
 
 ## First-time setup
 
@@ -47,10 +47,12 @@ They show on the stack's page as one read-only line, such as
       (your Telegram id, such as `123456789`), the bot on **Bots**, and a
       channel on **Channels**: that bot, and a place (you, or a group id such
       as `-1001234567890`, with a topic if you like).
-   3. In **Settings** → **Alerts** → **Routes**, pick that channel for
-      *Grafana alerts*.
-   4. **Redeploy** the stack. The line on its page reads
-      **Grafana alerts · &lt;channel name&gt;**.
+   3. In **Settings** → **Alerts** → **Routes**, add a route: a name, such
+      as "Ops pager", and that channel.
+   4. On monitoring's page, pick that route on the *Grafana alerts* row (or
+      use **Add route…** there for step 3), then **Save**.
+   5. **Redeploy** the stack. It fills the keys from pick → route → channel
+      → bot.
 
    See [Alerts](/docs/console/alerts/).
 

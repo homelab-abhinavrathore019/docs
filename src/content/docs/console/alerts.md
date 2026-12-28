@@ -79,7 +79,9 @@ a bot or a user changes nothing else.
 Every picker that needs a bot, a user, a channel or a route is the same
 dropdown: **None** (where nothing is allowed), the items, then, under a rule,
 an action to add one: **Add bot…**, **Add user…**, **Add channel…** or
-**Add route…**. With nothing to pick yet, it opens to just that action.
+**Add route…**. With nothing to pick yet it is still that dropdown: it opens
+to **None** (where None is allowed) and the Add action, with no line or
+button beside it.
 
 The action opens that thing's own form in a side panel on top of the one
 you are in. **Save** closes it and picks the new item, keeping the rest of

@@ -66,7 +66,7 @@ very few of them yourself:
 | Database and admin passwords, Authentik's secret key and bootstrap token, the arr apps' API keys and Seerr's API key, qBittorrent's password | The console *generates* them the first time it creates the stack. |
 | The database password, the arr keys, an app's port: any value more than one stack uses | Kept once in the console as a *shared value*, under one name, and used by every stack that needs it. |
 | Single sign-on client IDs and secrets | Created in Authentik once it is up. Optional until then. |
-| Telegram bot token, Claude token, Google OAuth client | BotFather, `claude setup-token`, Google Cloud console. In *Settings* → *Alerts* → *Telegram*, add yourself on **Users**, the bot on **Bots** with its token, and a channel on **Channels**; then route each kind of message to a channel in *Settings* → *Alerts* → **Routes**, which every stack follows (see [Alerts](/docs/console/alerts/)). A GitHub token is a Git credential (see [Credentials](/docs/console/credentials/)). |
+| Telegram bot token, Claude token, Google OAuth client | BotFather, `claude setup-token`, Google Cloud console. In *Settings* → *Alerts* → *Telegram*, add yourself on **Users**, the bot on **Bots** with its token, and a channel on **Channels**; then build a named route (a name and a channel) in *Settings* → *Alerts* → **Routes**, pick it on each stack's row for that kind of message, **Save**, and **Redeploy**, which fills the keys from pick → route → channel → bot (see [Alerts](/docs/console/alerts/)). A GitHub token is a Git credential (see [Credentials](/docs/console/credentials/)). |
 
 So the rhythm is:
 

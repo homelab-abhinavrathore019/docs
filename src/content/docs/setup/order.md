@@ -292,9 +292,10 @@ because Prometheus also reads Caddy's metrics.
 Fresh setup: set `HOMELAB_ROOT`, `HOST_IP` and the tailnet pair
 (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`); compose builds Grafana's address
 from the pair and `GRAFANA_HTTPS_PORT`. Grafana's admin password is generated.
-Grafana's alerts reach Telegram once the *Grafana alerts* kind is routed to a
-channel in *Settings → Alerts → Routes*; until then they stay off and the
-stack deploys as usual (see [Alerts](/docs/console/alerts/)).
+Grafana's alerts reach Telegram once monitoring's *Grafana alerts* row picks
+a named route (a name and a channel, built in *Settings → Alerts → Routes*),
+is saved and redeployed; until then they stay off and the stack deploys as
+usual (see [Alerts](/docs/console/alerts/)).
 
 **You'll know it worked when** Grafana opens and its dashboards show data from
 the NAS.
@@ -385,16 +386,20 @@ deploys without them; the OpenClaw features that use them (Claude, Google,
 GitHub) won't work until they are set.
 
 Telegram needs nothing typed on the stack. Automation reads three kinds of
-message, shown as read-only lines on its page: *AI sign-in alerts*, *Gmail
-digest* and *OpenClaw chat*. To turn them on:
+message, each a row on its page that picks a route: *AI sign-in alerts*,
+*Gmail digest* and *OpenClaw chat*. To turn them on:
 
 1. In *Settings* → *Alerts* → *Telegram*, add yourself on **Users**, your bot
    on **Bots**, and a channel on **Channels**: the bot, the place (you, or a
    group such as `-1001234567890`), and who may talk to OpenClaw.
-2. In *Settings* → *Alerts* → **Routes**, pick that channel for each kind.
-3. **Redeploy** automation.
+2. In *Settings* → *Alerts* → **Routes**, add a named route: a name, such as
+   "Lab alerts", and that channel.
+3. On automation's page, pick that route on each kind's row (or use **Add
+   route…** there for step 2), then **Save**.
+4. **Redeploy** automation. It fills each kind's keys from pick → route →
+   channel → bot.
 
-A kind with no route is off: OpenClaw keeps working and logs one
+A kind with no route picked is off: OpenClaw keeps working and logs one
 *no route configured* line for it. See [Alerts](/docs/console/alerts/).
 
 The GitHub token comes from a Git credential rather than being typed: one row

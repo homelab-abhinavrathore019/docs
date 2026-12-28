@@ -34,7 +34,8 @@ message no other agent takes.
 - Web interface: `https://<your-nas>.<your-tailnet>.ts.net:<OPENCLAW_HTTPS_PORT>`, after signing in
   with Authentik. It asks for the gateway token (`OPENCLAW_GATEWAY_TOKEN`) the first
   time.
-- Telegram: message the bot of the channel *OpenClaw chat* is routed to, from an
+- Telegram: message the bot of the channel behind the route automation picks
+  for *OpenClaw chat*, from an
   account in that channel's who may talk, or from the owner's
   (`TELEGRAM_OWNER_USER_ID`). See [Telegram](#telegram).
 - The gateway is also published on the LAN at `http://<your-nas>:<OPENCLAW_HOST_PORT>`.
@@ -65,9 +66,11 @@ Core:
 - `OPENCLAW_AI_AUTH_CONTAINER_PORT`: the port `ai-auth` listens on inside the
   container. It has a default, so you rarely change it. The console reaches `ai-auth`
   on it over the automation link.
-- Telegram: nothing to type. The three kinds of message automation reads show as
-  read-only lines on its page, filled from **Settings** → **Alerts** → **Routes**
-  at each Redeploy. See [Telegram](#telegram).
+- Telegram: nothing to type. The three kinds of message automation reads are
+  rows on its page, each picking a named route (a name and a channel, built in
+  **Settings** → **Alerts** → **Routes**). **Save** stores the picks, and each
+  Redeploy fills their keys from pick → route → channel → bot. See
+  [Telegram](#telegram).
 - `TELEGRAM_OWNER_USER_ID`: you, one user picked by name from **Settings** →
   **Alerts** → **Telegram** → **Users** (each a name and a Telegram id such as
   `123456789`; ask @userinfobot for yours). Only the owner gets owner-only
@@ -146,10 +149,11 @@ For the `coder` agent:
 
 ## Telegram
 
-Automation reads three kinds of message. Each is routed to a channel in
-**Settings** → **Alerts** → **Routes**, and shows on automation's page as one
-read-only line, such as *OpenClaw chat · Lab chat*. See
-[Alerts](/docs/console/alerts/).
+Automation reads three kinds of message. Each is a row on automation's page
+that picks a named route: build the route (a name and a channel) in
+**Settings** → **Alerts** → **Routes**, pick it on the kind's row (or use
+**Add route…** there), **Save**, and **Redeploy**. Redeploy fills the kind's
+keys from pick → route → channel → bot. See [Alerts](/docs/console/alerts/).
 
 | Kind | What it is | Keys |
 |---|---|---|
@@ -159,7 +163,7 @@ read-only line, such as *OpenClaw chat · Lab chat*. See
 
 ### OpenClaw chat is a channel
 
-The channel *OpenClaw chat* is routed to decides everything about the chat:
+The channel of the route *OpenClaw chat* picks decides everything about the chat:
 
 - **Its bot** is the one OpenClaw listens on.
 - **Its who may talk** is OpenClaw's allow list. The owner may always talk too.
@@ -187,7 +191,7 @@ route needs only a **Redeploy**. With no route, the job is removed.
 A kind with no route is off. OpenClaw keeps working and logs one line for it,
 for example
 `[entrypoint] no route configured: GMAIL_DIGEST is off (GMAIL_DIGEST_TO is blank)`.
-With *OpenClaw chat* unrouted, the agents still answer in the web interface.
+With *OpenClaw chat* set to **None**, the agents still answer in the web interface.
 
 ## First-time setup
 
@@ -231,8 +235,8 @@ the gateway's models probe.
 
 `ai-auth` sends one Telegram message each time a sign-in OpenClaw was using breaks:
 expired, expiring (under 30 days left), or sign in again. If the same bad state lasts
-24 hours, it sends again. It sends to the channel *AI sign-in alerts* is routed to,
-through that channel's bot, so alerts still arrive while the OpenClaw gateway is
+24 hours, it sends again. It sends to the channel of the route *AI sign-in alerts*
+picks, through that channel's bot, so alerts still arrive while the OpenClaw gateway is
 down. With no route it sends nothing, and logs
 `[ai-auth] no route configured: SIGNIN_ALERTS is off (…)`. A disabled provider is
 never alerted on, and neither is one that was never signed in: *Not signed in* sends
@@ -254,8 +258,8 @@ the AI subscriptions. It has one row for Claude and one for ChatGPT. Each row ha
   (both below).
 
 One line names the channel sign-in alerts go to (*Sign-in alerts go to Lab
-chat.*), or says *Sign-in alerts go nowhere: no channel is routed for them.*,
-with a link to **Settings → Alerts → Routes**. It shows even while OpenClaw
+chat.*), or says *Sign-in alerts go nowhere: automation picks no route for them.*,
+with **Pick route**, a link to automation's page. It shows even while OpenClaw
 cannot be asked.
 
 When OpenClaw cannot be asked (automation is not deployed yet, or has no gateway
