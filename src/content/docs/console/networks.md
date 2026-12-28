@@ -113,11 +113,13 @@ the list has answered.
 For the console's own network keys, **New network** ends the list. Networks
 are made in one place, **Settings → Lab networks**, so **New network** opens
 that side panel over the page, with what you typed in the key's box. Its
-**Save** makes the network, stores the name and joins the console, as it
-always does. The name then goes into the box you started from as an unsaved
-change: **Save** on the page stores it, and **Redeploy** moves the stack onto
-it. If the network cannot be made, a red toast says why and the panel stays
-open.
+**Save** makes the network, stores the name in every stack that holds the key
+and joins the console, as it always does. That is the only save: the page
+shows the stored name, with nothing left to save there, and **Redeploy** moves
+the stack onto it. In a shared value's editor the name goes into the value,
+and the editor's own **Save** stores it, since a shared value changes only in
+its panel. If the network cannot be made, a red toast says why and the panel
+stays open. Closing the panel puts the cursor back in the box.
 
 The box is the same everywhere a network is named: in the shared value's
 editor and in **Settings → Lab networks** it lists only networks Docker has
