@@ -451,8 +451,6 @@ Pick a stack under *Stacks* in the menu. Its page shows:
   **Click a service row** to see only the values that service reads (and the
   set rows whose keys it reads); **Show all**, or clicking the row again,
   shows every value. Groups keep their place while narrowed.
-- **Cards** some stacks add above their values, such as the ChatGPT login on
-  `automation`.
 - **Configuration**: every value, grouped. A value the deploy needs and the
   console lacks has the amber *Missing* edge; an empty optional one has no mark.
   Secret values are masked, with a button to show them. Each set kind the
@@ -1010,9 +1008,11 @@ imports. The passphrase is used once and never stored.
 
 `automation` uses the same page as every other stack:
 [change values and save](#change-values-and-save), then **Redeploy**. It has
-no settings form and no **Apply** of its own. What it adds:
+no settings form, no **Apply** and no cards of its own: its required values come
+from its compose file, as on every stack. The Claude and ChatGPT sign-ins are in
+**Settings → AI sign-ins** (see
+[AI sign-ins](/docs/stacks/automation/openclaw/#ai-sign-ins)). What it adds:
 
-- **The ChatGPT login** is a card above its values.
 - **`GMAIL_ACCOUNTS`** is always a [list](#list-values) of addresses, edited
   one per line, and each line is checked as an email address. **Save**
   refuses a line that is not one.

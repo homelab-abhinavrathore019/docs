@@ -77,8 +77,8 @@ The rest are required too, filled on the console stack's own page:
 | `DOCS_URL` | Where these docs are published; the console's Docs row and help links go there. |
 
 Nothing else goes on this stack. The console keeps its proxy secret in its own
-store and gives it to `networking` itself, and reads OpenClaw's sign-in helper
-address from `automation`'s values. The addresses the console takes changes at
+store and gives it to `networking` itself, and reads the address of OpenClaw's
+`ai-auth` (the AI sign-ins check) from `automation`'s values. The addresses the console takes changes at
 are a list in **Settings → Console addresses**, not a value of this stack.
 
 ## Create the stack

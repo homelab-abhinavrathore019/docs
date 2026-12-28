@@ -8,9 +8,12 @@ sidebar:
 ## What it does
 
 OpenClaw runs AI agents on your NAS and connects them to a Telegram bot that only you
-can message. It signs in with your Claude subscription, and can also use your ChatGPT
-subscription. It has a web interface too, for chatting with the agents and checking
-their state.
+can message. It uses your Claude subscription, your ChatGPT subscription, or both:
+`AI_PROVIDERS` says which. It never uses API keys. It has a web interface too, for
+chatting with the agents and checking their state.
+
+Inside the same container runs `ai-auth`, which watches each enabled sign-in and
+warns you on Telegram before one breaks. See [AI sign-ins](#ai-sign-ins).
 
 ### The agents
 
@@ -21,8 +24,10 @@ their state.
 | `storyboard` | Turns your ideas into images and short videos with Kling. |
 | `coder` | Writes code in your repositories, runs the tests and opens pull requests. It can use the shared [Chromium](/docs/stacks/automation/chromium/) browser. |
 
-Claude is the default model for every agent. In Telegram, `/model` shows or switches
-the model for the current conversation.
+The default model comes from the enabled providers, Claude first. A disabled
+provider's models are not offered. In Telegram, `/model` shows or switches the model
+for the current conversation. The `main` agent owns the sign-ins and answers any
+message no other agent takes.
 
 ## Reach it
 
@@ -41,17 +46,27 @@ Core:
 - `OPENCLAW_GATEWAY_TOKEN` (generated): a long random secret: press **Generate** in its **⋯** menu, or type one. It
   locks the gateway and the web interface; reveal it in the console when the web
   interface asks for it.
+- `AI_PROVIDERS` (required): which subscriptions OpenClaw uses, as a comma list of
+  `anthropic` (Claude) and `openai` (ChatGPT), for example `anthropic,openai`. The
+  **Enabled** switches in **Settings → AI sign-ins** edit it too. A provider left out
+  is never checked, never alerted on, and its models are not offered.
 - `CLAUDE_CODE_OAUTH_TOKEN`: your Claude subscription token. Run `claude setup-token`
   on a computer with a browser (it needs a Pro, Max, Team or Enterprise plan) and paste
   the result. It lasts about a year.
-- `OPENCLAW_TOKEN_MINTED_DATE`: the date you made that token, as `YYYY-MM-DD`. The
-  [auth-sentinel](/docs/stacks/automation/auth-sentinel/) uses it to warn you before the
-  token expires.
+- `OPENCLAW_TOKEN_MINTED_DATE` (required · may be saved blank): the date you made that
+  token, as `YYYY-MM-DD`. `ai-auth` uses it to warn you about 30 days before the token
+  runs out. Left blank, that warning cannot come.
+- `OPENCLAW_AI_AUTH_CONTAINER_PORT`: the port `ai-auth` listens on inside the
+  container. It has a default, so you rarely change it. The console reaches `ai-auth`
+  on it over the automation link.
 - `TELEGRAM_BOT_TOKEN`: your bot's token, from @BotFather in Telegram. Instead of
   typing it, make a "Telegram bot" kind in **Settings** → **Set kinds** with a
   set for your bot: the set fills this and `TELEGRAM_ALERT_CHAT_ID` together,
   shown as one row on the stack's page. See
   [Credentials](/docs/console/credentials/#set-kinds).
+- `TELEGRAM_ALERT_CHAT_ID` (required · may be saved blank): the Telegram chat that
+  gets the sign-in alerts. Usually your own user ID, the same as
+  `TELEGRAM_ALLOWED_USER_ID`. With no bot token or no chat, no alert is sent.
 - `TELEGRAM_ALLOWED_USER_ID`: your numeric Telegram user ID (ask @userinfobot). Only
   this account can talk to the bot.
 - `PUID`, `PGID`: the NAS user and group the container runs as.
@@ -99,10 +114,8 @@ For the `coder` agent:
 1. Deploy the stack and wait for the container to show **healthy**. The first start
    takes several minutes.
 2. Message your bot in Telegram. It should answer.
-3. **ChatGPT, if OpenClaw should use it:** in the console, open the automation stack and find the
-   **ChatGPT sign-in** card. Click **Connect ChatGPT**, open the link it shows on any
-   device, sign in to ChatGPT and enter the code. The card turns **Connected** once
-   OpenClaw can use it.
+3. **ChatGPT, if OpenClaw should use it:** in the console, open **Settings → AI
+   sign-ins** and follow [Connect ChatGPT](#connect-chatgpt).
 4. **mail agent:** each Gmail address needs a one-time browser sign-in before the
    digest can read it.
 5. **storyboard agent:** Kling needs a one-time browser sign-in.
@@ -117,6 +130,59 @@ means signing in again.
 - The web interface loads after the Authentik sign-in.
 - The bot answers you in Telegram, and ignores any other account.
 - `/model status` in Telegram shows the model in use.
+- In the console, **Settings → AI sign-ins** shows each enabled provider as
+  **Signed in**. **Check** asks OpenClaw again.
+
+## AI sign-ins
+
+`ai-auth` runs inside the `openclaw` container. It is not a container of its own. It
+checks each enabled provider through OpenClaw's own commands: the status comes from
+the gateway's models probe.
+
+- **Claude** uses the fixed token from `claude setup-token`. It lasts about a year and
+  does not renew itself. `ai-auth` warns you about 30 days before it runs out, counted
+  from `OPENCLAW_TOKEN_MINTED_DATE`.
+- **ChatGPT** uses a sign-in stored inside OpenClaw, which renews itself.
+
+### Alerts
+
+`ai-auth` sends one Telegram message each time a provider goes into a bad state:
+expired, expiring, or sign in again. If the same bad state lasts 24 hours, it sends
+again. It uses automation's own `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALERT_CHAT_ID`. With
+no bot set, it sends nothing. A disabled provider is never alerted on.
+
+### In the console
+
+**Settings → AI sign-ins** (in the *Connections* group) has one row for Claude and one
+for ChatGPT. Each row has:
+
+- **Enabled**: a switch that edits `AI_PROVIDERS`. **Save** stores it; it reaches
+  OpenClaw at the next **Redeploy** of automation.
+- A status: *Signed in*, *Expiring in N days*, *Expired*, *Sign in again*, *Not
+  signed in* or *At its limit* (amber), or *Off* or *openclaw not running* (grey).
+- **Check**: asks OpenClaw for the status now.
+- For ChatGPT, **Connect** (see below). For Claude, the renewal steps.
+- Where alerts go, or *no alert bot set*.
+
+The **AI sign-ins** row in Settings turns red when an enabled provider needs you.
+
+### Connect ChatGPT
+
+1. Enable ChatGPT in **Settings → AI sign-ins**, **Save**, then **Redeploy**
+   automation. Until then **Connect** says *Save first* or *Redeploy automation first*.
+2. Click **Connect**. It runs `openclaw models auth login --provider openai
+   --device-code` and shows a code and a link.
+3. Open the link on any device, sign in to ChatGPT and enter the code. The row turns
+   **Signed in** once OpenClaw can use it.
+
+### Renew the Claude token
+
+About once a year, when `ai-auth` warns you:
+
+1. Run `claude setup-token` on a computer with a browser.
+2. In the console, open **automation**. Put the new token in
+   `CLAUDE_CODE_OAUTH_TOKEN` and today's date in `OPENCLAW_TOKEN_MINTED_DATE`.
+3. **Save**, then **Redeploy**.
 
 ## Image versions
 
@@ -149,13 +215,14 @@ roughly monthly, or when a security advisory appears.
 
 ## Good to know
 
-- To renew the Claude token (about once a year, when the auth-sentinel warns you): run
-  `claude setup-token` again, update `CLAUDE_CODE_OAUTH_TOKEN` and
-  `OPENCLAW_TOKEN_MINTED_DATE` in the console, **Save**, then **Redeploy**.
+- To renew the Claude token, see [Renew the Claude token](#renew-the-claude-token).
 - OpenClaw's own image is built from `OPENCLAW_NODE_VERSION` (its Node base) and
   `OPENCLAW_VERSION` (the openclaw package), both set in the console. Changing one
   may not rebuild the image: a redeploy can start the image already built. After
   changing either and applying with **Redeploy**, check the version OpenClaw
   reports in its log; if it is still the old one, the change has not shipped.
 - Which model each agent uses is set in the automation repository. To move an agent to
-  ChatGPT, connect ChatGPT first, then change that agent's model there and push.
+  ChatGPT, enable and connect ChatGPT first, then change that agent's model there and
+  push.
+- `ai-auth` is built for OpenClaw 2026.12.22. Before moving `OPENCLAW_VERSION` on,
+  check that the AI sign-ins still show their status.

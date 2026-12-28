@@ -365,16 +365,17 @@ Fresh setup: set `HOMELAB_ROOT`, `CHROMIUM_ROOT` (the browser's data folder),
 the tailnet pair (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`), `HOST_IP`,
 `GITHUB_ORG`, `DEFAULT_BRANCH` and `DEV_WORKTREE_NAME` (the coder agent's org,
 target branch and your own worktree), `TELEGRAM_ALLOWED_USER_ID` (your Telegram user ID),
-`TELEGRAM_ALERT_CHAT_ID` (where alerts go, usually the same),
-`OPENCLAW_TOKEN_MINTED_DATE` (the day you made the Claude token) and
-`GMAIL_ACCOUNTS` (the addresses the mail agent reads). The downloaders apps' API
+`AI_PROVIDERS` (`anthropic`, `openai` or both, comma-separated: the subscriptions
+OpenClaw uses), `TELEGRAM_ALERT_CHAT_ID` (where alerts go, usually the same; may be
+saved blank), `OPENCLAW_TOKEN_MINTED_DATE` (the day you made the Claude token; may be
+saved blank) and `GMAIL_ACCOUNTS` (the addresses the mail agent reads). The downloaders apps' API
 keys and qBittorrent's login are shared values `downloaders` uses too, and the gateway
 token is generated. The **Deploy missing** run waits only for these required values.
 
 The tokens may stay empty: the Telegram bot token, the Claude token from
 `claude setup-token`, the Google OAuth client and the GitHub token. The stack
 deploys without them. Without the Telegram bot token, Telegram (OpenClaw's chat
-interface) and sentinel alerts won't work until it's set; without the others,
+interface) and the AI sign-in alerts won't work until it's set; without the others,
 the OpenClaw features that use them (Claude, Google, GitHub) won't work until
 they are set.
 
@@ -433,10 +434,10 @@ missing** run with them, each with a link to where it is done:
 
 - **Put the NAS on your tailnet** (step 6), in the Tailnet panel in Settings. It ticks
   itself once the NAS is connected.
-- **Sign OpenClaw in to ChatGPT** (optional), on the automation stack's ChatGPT
-  sign-in card. It ticks itself once OpenClaw can use ChatGPT.
+- **Sign OpenClaw in to ChatGPT** (optional), in **Settings → AI sign-ins**. It
+  ticks itself once OpenClaw can use ChatGPT.
 - **Sign each Gmail address in** for the mail agent, and **sign in to Kling**
-  for the storyboard agent. These have no card: the link opens
+  for the storyboard agent. These have no row in Settings: the link opens
   [openclaw's first-time setup](/docs/stacks/automation/openclaw/#first-time-setup).
   The console cannot see whether they are done, so they say *check yourself*.
 
