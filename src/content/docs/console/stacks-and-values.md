@@ -87,10 +87,11 @@ written out as a badge.
 
 A few values come from a **set** kept in Settings rather than being typed: a
 Git credential fills `GITHUB_PAT`, a set of a kind you made fills that kind's
-keys, and a Telegram bot from [Alerts](/docs/console/alerts/) fills the
-Telegram keys. Those fields give way to one row per kind, such as
-*Bot · Default: Lab alerts*, which opens a side panel to choose. See
-[on a stack's page](/docs/console/credentials/#on-a-stacks-page).
+keys. Those fields give way to one row per kind, which opens a side panel to
+choose. See [on a stack's page](/docs/console/credentials/#on-a-stacks-page).
+The keys of a kind of message (such as `GRAFANA_ALERTS_TOKEN`) show as one
+read-only line, *Grafana alerts · Ops*, filled from the routes in
+[Alerts](/docs/console/alerts/#on-a-stacks-page).
 
 The same marks are in each repository's `.env.example`: `# required` and
 `# generated` on the line above a key. Every key there holds a placeholder,
@@ -912,12 +913,15 @@ the file uses that the console holds no value for shows as a field
 in the *Other* section, among the stack's other values: marked *Missing*, or,
 when the file gives a default, filled with it and a small *default* tag; the
 default is stored only once you change it. A
-key of a set kind (`GITHUB_PAT`, a kind you made, or the Telegram bot's
-pair) gets no field: the kind's row fills it, shown as soon as the compose
-file reads it, and **Redeploy** fills the keys from the chosen set, else the
-default set, else blank. A required key left blank that way is *Missing* in
-the chip above the values, and the chip leads to the row; it is not Missing
-while a set fills it or compose allows it blank. A name the console cannot hold (lower
+key of a set kind (`GITHUB_PAT`, or a kind you made) gets no field: the
+kind's row fills it, shown as soon as the compose file reads it, and
+**Redeploy** fills the keys from the chosen set, else the default set, else
+blank. A required key left blank that way is *Missing* in the chip above the
+values, and the chip leads to the row; it is not Missing while a set fills it
+or compose allows it blank. A kind of message's keys (`<NAME>_APP` and the
+keys named after it) get no field either: they show as the kind's line, are
+never Missing, and Redeploy fills them from the kind's route (see
+[Alerts](/docs/console/alerts/#what-redeploy-sends)). A name the console cannot hold (lower
 case) is listed below the sections with the reason and has no field.
 
 - `${VAR}`, `$VAR`, `${VAR:?…}` and `${VAR?…}` are marked *required* (**\***).
@@ -1020,9 +1024,18 @@ from its compose file, as on every stack. The Claude and ChatGPT sign-ins are in
   one line tall, as high as the values beside it, grows a line for each line
   you type or paste up to ten, then scrolls, and shrinks back as lines go. A
   hidden one stays masked until you show it.
-- **Telegram** comes from Settings → Alerts → Telegram: one **Bot** row, and
-  the allowed users and the owner picked by name; see
-  [Alerts](/docs/console/alerts/#on-a-stacks-page).
+- **`AI_PROVIDERS`** opens a panel with one switch per provider, Claude and
+  ChatGPT, and a link to **Settings → AI sign-ins**, whose switches change
+  the same value. Turning every switch off is allowed: **Save** stores a
+  blank value, which the row shows as *None*, and automation deploys with no
+  provider on. As with any value, **Save** stores it and **Redeploy** sends
+  it.
+- **Kinds of message** show as read-only lines above the values, one per
+  kind automation reads: *AI sign-in alerts*, *Gmail digest* and *OpenClaw
+  chat*, each followed by its channel or *none*. They link to Settings →
+  Alerts → Routes, where you choose the channel. The only Telegram pick left
+  on the page is the **owner** (`TELEGRAM_OWNER_USER_ID`), one user by name;
+  see [Alerts](/docs/console/alerts/#on-a-stacks-page).
 - Its values are checked when you save: whole numbers for user and group IDs
   and container ports, published ports from 1024 to 65535, absolute folder
   paths, the Claude token's form and its mint date (`YYYY-MM-DD`), the Google

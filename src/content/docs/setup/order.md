@@ -292,6 +292,9 @@ because Prometheus also reads Caddy's metrics.
 Fresh setup: set `HOMELAB_ROOT`, `HOST_IP` and the tailnet pair
 (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`); compose builds Grafana's address
 from the pair and `GRAFANA_HTTPS_PORT`. Grafana's admin password is generated.
+Grafana's alerts reach Telegram once the *Grafana alerts* kind is routed to a
+channel in *Settings → Alerts → Routes*; until then they stay off and the
+stack deploys as usual (see [Alerts](/docs/console/alerts/)).
 
 **You'll know it worked when** Grafana opens and its dashboards show data from
 the NAS.
@@ -364,10 +367,10 @@ the console's automation link (`automation-net`), and reaches the
 Fresh setup: set `HOMELAB_ROOT`, `CHROMIUM_ROOT` (the browser's data folder),
 the tailnet pair (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`), `HOST_IP`,
 `GITHUB_ORG`, `DEFAULT_BRANCH` and `DEV_WORKTREE_NAME` (the coder agent's org,
-target branch and your own worktree), `TELEGRAM_ALLOWED_USER_IDS` (the people who
-may talk to OpenClaw) and `TELEGRAM_OWNER_USER_ID` (you), both picked by name from
-the users in *Settings → Alerts → Telegram*, `AI_PROVIDERS` (`anthropic`,
-`openai` or both, comma-separated: the subscriptions OpenClaw uses), `CLAUDE_CODE_OAUTH_TOKEN_DATE` (the day you made the Claude token, set
+target branch and your own worktree), `TELEGRAM_OWNER_USER_ID` (you, picked by
+name from the users in *Settings → Alerts → Telegram*), `AI_PROVIDERS` (the
+subscriptions OpenClaw uses: `anthropic`, `openai`, both comma-separated, or
+blank for none; set with its switches), `CLAUDE_CODE_OAUTH_TOKEN_DATE` (the day you made the Claude token, set
 with the token in *Settings → AI sign-ins → Claude*; may be saved blank), and
 the optional agents' values: `KLING_CLI_VERSION` for `storyboard`, and
 `GOGCLI_VERSION`, `GOG_CLIENT_SECRET_JSON` and `GMAIL_ACCOUNTS` (the addresses the
@@ -376,26 +379,29 @@ mail agent reads) for `mail`. Each may be saved blank, which turns that agent of
 keys and qBittorrent's login are shared values `downloaders` uses too, and the gateway
 token is generated. The **Deploy missing** run waits only for these required values.
 
-The tokens may stay empty: the Telegram bot token, the Claude token from
+The tokens may stay empty: the Claude token from
 `claude setup-token` (pasted in *Settings → AI sign-ins → Claude*), the Google OAuth client and the GitHub token. The stack
-deploys without them. Without the Telegram bot token, Telegram (OpenClaw's chat
-interface) and the AI sign-in alerts won't work until it's set; without the others,
-the OpenClaw features that use them (Claude, Google, GitHub) won't work until
-they are set.
+deploys without them; the OpenClaw features that use them (Claude, Google,
+GitHub) won't work until they are set.
 
-Two of these come from *Settings* instead of being typed. Each shows as one
-row on the stack's page, which opens a side panel to choose:
+Telegram needs nothing typed on the stack. Automation reads three kinds of
+message, shown as read-only lines on its page: *AI sign-in alerts*, *Gmail
+digest* and *OpenClaw chat*. To turn them on:
 
-- a **Bot** from *Settings* → *Alerts* → *Telegram* → *Bots*, which fills
-  `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALERT_CHAT_ID` (the bot's chat: you, or a
-  group) together. See [Alerts](/docs/console/alerts/);
-- a Git credential, which fills `GITHUB_PAT`. See
-  [Credentials](/docs/console/credentials/#on-a-stacks-page).
+1. In *Settings* → *Alerts* → *Telegram*, add yourself on **Users**, your bot
+   on **Bots**, and a channel on **Channels**: the bot, the place (you, or a
+   group such as `-1001234567890`), and who may talk to OpenClaw.
+2. In *Settings* → *Alerts* → **Routes**, pick that channel for each kind.
+3. **Redeploy** automation.
 
-A choice is stored by **Save**, with no code, and takes effect on the next
-**Redeploy**. Left on **Default**, the stack follows the default bot or
-credential. With no default bot, both Telegram values stay empty and no alert
-is sent.
+A kind with no route is off: OpenClaw keeps working and logs one
+*no route configured* line for it. See [Alerts](/docs/console/alerts/).
+
+The GitHub token comes from a Git credential rather than being typed: one row
+on the stack's page, which opens a side panel to choose (see
+[Credentials](/docs/console/credentials/#on-a-stacks-page)). A choice is
+stored by **Save**, with no code, and takes effect on the next **Redeploy**.
+Left on **Default**, the stack follows the default credential.
 
 Rebuild from backup: OpenClaw's own sign-ins to outside services are not in the
 console backup. Unless OpenClaw's data folder survived, sign in to them again.

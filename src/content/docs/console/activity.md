@@ -100,8 +100,10 @@ change to how people sign in or what they see:
   the gethomepage version changed (old and new);
 - set kinds and their sets created, changed, deleted or reordered, and a set
   made the default;
-- alert bots added, changed, deleted or made the default, and alert users
-  added, changed or deleted, naming the bot or user, never a token;
+- alert bots, users and channels added, changed or deleted, naming the bot,
+  user or channel, never a token or an id;
+- routes set, cleared, removed or reordered, naming the kind of message and
+  its channel;
 - a stack's chosen sets cleared when the stack is deleted and its values
   forgotten, each logged. Choosing a set on a stack's page is not logged here:
   it is a value change, shown in the stack's *History* like any other;

@@ -18,8 +18,8 @@ A backup is an encrypted copy of the **whole console database**. It holds:
 - every stack's values;
 - Git credentials, set kinds and their sets (secrets included), and which set
   each stack chooses;
-- alert bots (tokens included) and users, and which bot and users each stack
-  picks;
+- alert bots (tokens included), users and channels, the routes, and the
+  owner automation picks;
 - the Portainer key, the Tailscale auth key and this backup repository's token;
 - the console's settings;
 - the activity record and the sign-in log.

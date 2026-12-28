@@ -29,22 +29,30 @@ memory running low, a metrics target down, and a temperature sensor above 80 °C
 | `GRAFANA_ADMIN_USER` | Username of Grafana's admin account. |
 | `GRAFANA_ADMIN_PASSWORD` | Password of that account. |
 | `TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`, `GRAFANA_HTTPS_PORT` | Your NAS's tailnet name in two parts and Grafana's Caddy port (for example `20043`), all required shared values held by `networking` too. Compose builds the address you open Grafana at from them, such as `https://<your-nas>.<your-tailnet>.ts.net:<GRAFANA_HTTPS_PORT>/`, and Grafana builds its links from it. |
-| `TELEGRAM_BOT_TOKEN` | Token of the Telegram bot that sends alerts. Optional: may be blank. Filled by the default bot in the console's **Settings** → **Alerts** → **Telegram**, unless the stack picks another bot. |
-| `TELEGRAM_ALERT_CHAT_ID` | The Telegram chat the bot sends alerts to: the bot's chat, a user or a group. Optional: may be blank. Filled with the token. Alerts go to Telegram only when both values are set. |
+| `GRAFANA_ALERTS_TOKEN` | Token of the bot that sends Grafana's alerts. Not typed: filled at Redeploy from the *Grafana alerts* route (see below). May be blank. |
+
+The *Grafana alerts* kind of message also fills `GRAFANA_ALERTS_APP`,
+`GRAFANA_ALERTS_TO` (the chat: a user's id or a group id) and
+`GRAFANA_ALERTS_TOPIC` (a topic in that group, or blank for the whole group).
+They show on the stack's page as one read-only line, such as
+**Grafana alerts · Ops**, never as boxes.
 
 ## First-time setup
 
 1. Open Grafana and sign in with the admin account above.
 2. Open **Dashboards** and then **Lab — containers and drives**.
-3. To get alerts on your phone, keep a Telegram bot in the console. Make the
-   bot with Telegram's BotFather. In **Settings** → **Alerts** → **Telegram**,
-   add yourself on **Users** (your Telegram id, such as `123456789`), then add
-   the bot on **Bots** with its token and its chat: you, or a group id such as
-   `-1001234567890`. The first bot is the default. Then redeploy the stack.
-   The default bot fills both Telegram values on its own; the stack's page
-   shows the row **Bot · Default: &lt;bot name&gt;**. To send with another
-   bot, open the row, choose it and **Save**. Use the same bot automation
-   uses. See [Alerts](/docs/console/alerts/).
+3. To get alerts on your phone, route them to a Telegram channel:
+   1. Make a bot with Telegram's BotFather.
+   2. In **Settings** → **Alerts** → **Telegram**, add yourself on **Users**
+      (your Telegram id, such as `123456789`), the bot on **Bots**, and a
+      channel on **Channels**: that bot, and a place (you, or a group id such
+      as `-1001234567890`, with a topic if you like).
+   3. In **Settings** → **Alerts** → **Routes**, pick that channel for
+      *Grafana alerts*.
+   4. **Redeploy** the stack. The line on its page reads
+      **Grafana alerts · &lt;channel name&gt;**.
+
+   See [Alerts](/docs/console/alerts/).
 
 Nothing else is needed: the data sources, dashboard and alert rules are set up
 from files in the stack.
@@ -57,12 +65,15 @@ from files in the stack.
 
 ## Good to know
 
-- Telegram is optional. With either value empty, the stack still deploys and
-  monitoring keeps working; the Telegram contact point is left out, so alerts
-  run but are never sent. That looks just like "nothing has fired", so keep a
-  bot in Settings if you want alerts. Removing the stack's choice goes back to
-  the default bot, or to blank with no default.
-- When the picked bot's token is replaced in Settings, the stack shows **changed,
-  not redeployed**. Grafana keeps the old token until you redeploy.
+- Telegram is optional. With no route (the line reads
+  **Grafana alerts · none**), the stack still deploys and monitoring keeps
+  working; the Telegram contact point is left out, so alerts run but are never
+  sent. repo-sync logs one line,
+  `no route configured: GRAFANA_ALERTS is off (GRAFANA_ALERTS_APP is blank)`.
+  That looks just like "nothing has fired", so route the kind if you want
+  alerts.
+- When the route moves, or its channel's bot, token or place changes, the line
+  shows **changed, not redeployed**. Grafana keeps the old values until you
+  redeploy.
 - Dashboards you build in the UI are kept across redeploys. The provided data
   sources and the lab dashboard are reset from the stack's files on each deploy.

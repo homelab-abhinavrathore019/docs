@@ -78,9 +78,9 @@ Each kind holds **sets**: one value for each of its keys. For the mail relay
 kind, each set is one relay, such as "home relay", with its password and
 host. A key belongs to at most one kind.
 
-Telegram is built in, and is not a set kind: its bots and users are kept in
-*Settings* → [Alerts](/docs/console/alerts/). A kind holding a Telegram key
-is refused.
+Telegram is built in, and is not a set kind: its bots, users and channels
+are kept in *Settings* → [Alerts](/docs/console/alerts/). A kind holding a
+Telegram key is refused.
 
 ### Make a kind and its sets
 
@@ -125,7 +125,8 @@ stack uses:
 - **Mail relay · None**: the stack chose nothing, or the kind has no
   default.
 
-A Telegram bot shows the same way, as **Bot · &lt;name&gt;**: see
+Kinds of message, such as Grafana alerts, also show as one line, but it is
+read-only: the stack picks nothing, and the channel comes from the routes in
 [Alerts](/docs/console/alerts/#on-a-stacks-page).
 
 The kind's keys never show as fields while a set fills them. The *Missing*

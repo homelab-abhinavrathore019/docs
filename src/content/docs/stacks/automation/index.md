@@ -45,7 +45,8 @@ to deploy and names it. Before changing OpenClaw's, read
 
 It is step 11, the last, of [the setup order](/docs/setup/order/).
 
-Before the first deploy you need a few things from outside the lab: a Telegram bot, a
+Before the first deploy you need a few things from outside the lab: a Telegram bot (kept
+in the console's [Alerts](/docs/console/alerts/), not on this stack), a
 Claude subscription token if Claude is enabled, and, for the agents you want, a Google OAuth client and a
 GitHub token. Each is listed on the container's page. The downloaders apps' API keys
 (Seerr's included) and qBittorrent's login are not on that list: they are shared values

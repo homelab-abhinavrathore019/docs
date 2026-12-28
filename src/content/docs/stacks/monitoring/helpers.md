@@ -28,7 +28,14 @@ Not reachable: it runs once on each deploy and exits.
 | `HOMELAB_ROOT` | Folder on the NAS where the lab keeps each stack's config and data. |
 | `PUID`, `PGID` | User and group ID on the NAS that will own the stack's folders. |
 | `HOST_IP` | Your NAS's LAN address, written into Prometheus's settings. |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALERT_CHAT_ID` | Both optional; either may be blank. Only when both are set does repo-sync place Grafana's Telegram contact point and alert policy. Filled by the default bot in the console's **Settings** → **Alerts** → **Telegram**, or the bot picked on the stack's page. See [grafana](/docs/stacks/monitoring/grafana/). |
+| `GRAFANA_ALERTS_APP`, `GRAFANA_ALERTS_TO`, `GRAFANA_ALERTS_TOPIC` | Filled at Redeploy from the *Grafana alerts* route in the console's **Settings** → **Alerts** → **Routes**; never typed, and all may be blank. repo-sync writes the place and topic into Grafana's contact point. |
+| `GRAFANA_ALERTS` | A switch, not a value of its own: `on` when the route gives a token (`${GRAFANA_ALERTS_TOKEN:+on}`), empty otherwise. The token itself never reaches repo-sync. |
+
+repo-sync places Grafana's Telegram contact point and alert policy only when
+the app is `telegram` and the switch and the place are set. Otherwise it
+leaves both out and logs one line, such as
+`no route configured: GRAFANA_ALERTS is off (GRAFANA_ALERTS_APP is blank)`.
+See [grafana](/docs/stacks/monitoring/grafana/).
 
 ### First-time setup
 
