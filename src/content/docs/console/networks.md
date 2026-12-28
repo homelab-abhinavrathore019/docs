@@ -110,19 +110,20 @@ stack being deployed holds. While the list is read the row says it is reading,
 and if it cannot be read it says that; it never says a name is missing before
 the list has answered.
 
-**New network** ends the list, and sits beside the row's *Docker has no
-network named …* line. It opens a side panel filled with what you typed (or
-the missing name); **Create** (or Enter) makes the network now, as the stack
-declaring the key would, and puts its name in the box as an unsaved change:
-**Save** stores it, and **Redeploy** moves the stack onto it. A name Docker
-already has, its own `bridge`, `host` and `none` included, is refused with
-the reason; if Docker refuses the name, its own words show in a red toast and
-the panel stays open.
+For the console's own network keys, **New network** ends the list. Networks
+are made in one place, **Settings → Lab networks**, so **New network** opens
+that side panel over the page, with what you typed in the key's box. Its
+**Save** makes the network, stores the name and joins the console, as it
+always does. The name then goes into the box you started from as an unsaved
+change: **Save** on the page stores it, and **Redeploy** moves the stack onto
+it. If the network cannot be made, a red toast says why and the panel stays
+open.
 
 The box is the same everywhere a network is named: in the shared value's
 editor and in **Settings → Lab networks** it lists only networks Docker has
 (Lab networks lists every one, not only the lab's), never the text typed, and
-ends with the same **New network**.
+ends with the same **New network**. Inside Lab networks it keeps the typed name
+in the box for that panel's **Save**.
 
 A network key two stacks hold alike is linked by the console to a shared
 value, and its row is locked. It is picked in the shared value's editor on
