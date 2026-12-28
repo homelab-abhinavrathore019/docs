@@ -1,14 +1,14 @@
 ---
 title: Alerts
-description: The bots, people and channels in Settings, and the routes that send each kind of message the lab makes to a channel.
+description: The bots, people, channels and routes in Settings, and how each stack picks a route for every kind of message it makes.
 sidebar:
   order: 7
 ---
 
-*Settings* → **Alerts** decides where every message the lab sends lands:
-sign-in alerts, Grafana alerts, the daily Gmail digest, and your chat with
-OpenClaw. You set it up once here. Stacks pick nothing: each one follows the
-routes at its next Redeploy.
+*Settings* → **Alerts** holds the building blocks for every message the lab
+sends: sign-in alerts, Grafana alerts, the daily Gmail digest, and your chat
+with OpenClaw. Each stack then picks, on its own page, the route each of its
+kinds of message goes to.
 
 It is built in levels, each one using the level above:
 
@@ -18,7 +18,10 @@ Settings → Alerts
 │   ├─ Bots          name, token
 │   ├─ Users         name, Telegram id
 │   └─ Channels      a bot, a place, who may talk, how it answers
-└─ Routes            each kind of message → one channel, or none
+└─ Routes            a name and a channel
+
+Stack page
+└─ one row per kind of message → a route, or None
 ```
 
 **Telegram** is the only app today. Discord or WhatsApp would each be a row
@@ -73,10 +76,10 @@ a bot or a user changes nothing else.
 
 ### Adding the level above from a picker
 
-Every picker that needs a bot, a user or a channel ends with an action to add
-one: **Add bot…**, **Add user…** or **Add channel…**. When there is nothing
-to pick yet, the picker says so, such as *No users yet.*, with the same
-action next to it.
+Every picker that needs a bot, a user, a channel or a route is the same
+dropdown: **None** (where nothing is allowed), the items, then, under a rule,
+an action to add one: **Add bot…**, **Add user…**, **Add channel…** or
+**Add route…**. With nothing to pick yet, it opens to just that action.
 
 The action opens that thing's own form in a side panel on top of the one
 you are in. **Save** closes it and picks the new item, keeping the rest of
@@ -91,28 +94,55 @@ uses it:
 - a bot a channel talks through;
 - a user a channel names, as its place or in who may talk, or a user a stack
   picks (automation's owner);
-- a channel a route uses.
+- a channel a route uses;
+- a route a stack picks.
 
 Change those first.
 
 ## Settings → Alerts → Routes
 
-The **Routes** row (`#settings/alert-routes`) sits under the app rows. It
-lists every **kind of message** the lab's stacks send or listen for, one line
-each:
+A **route** is a name and a channel, such as "Lab alerts" → "Lab chat". You
+build the routes here; the stacks pick them. The **Routes** row
+(`#settings/alert-routes`) sits under the app rows and lists your routes, one
+line each:
 
-- the kind's label, such as "Grafana alerts";
-- under it, the stacks that read it ("Read by monitoring");
-- a **channel** pick: **None**, every channel of every app (shown as
-  "Ops · Telegram"), then **Add channel…**.
+- the route's name;
+- under it, the stacks that pick it ("Picked by automation, monitoring"), or
+  *Not picked yet*;
+- its channel, shown as "Lab chat · Telegram".
 
-Picking a channel, or **None**, asks for your code, then says so in a toast
-and logs it on Activity. Drag a line by its grip to change the order; that
-asks no code, as it changes nothing a stack is sent.
+**Add route** opens the route form; so does clicking a line, or **Edit** in
+its **⋯** menu. The form asks for:
+
+- a **name**, unique, such as "Lab alerts" or "Ops pager";
+- a **channel**: every channel of every app, then **Add channel…**.
+
+Saving or deleting a route asks for your code, then says so in a toast and
+logs it on Activity. Drag a line by its grip to change the order; that asks
+no code, and it is the order the stack pages list routes in.
+
+## On a stack's page
+
+Each kind of message a stack makes is one row among its values, like any
+other value: its grip, its tick, its label (such as "AI sign-in alerts"),
+the hint `SIGNIN_ALERTS_*` under it, and a **route** pick: **None**, your
+routes, then **Add route…**.
+
+- Picking a route is a change on the page, like typing a value: the row
+  shows *changed*, **Save** stores it with the stack's other values (no
+  code), and **Discard** drops it.
+- **Add route…** opens the route form on top of the page; once saved, the
+  new route is picked on the row.
+- Move the row to another group with its **⋯** menu or by dragging, as with
+  any value. Until you do, it sits in *Other*.
+- Removing the row (its tick, or remove) sets it back to **None** at Save.
+  The row stays while the compose file reads the kind.
+
+The kind's keys never show as boxes and are never *Missing*.
 
 ### Kinds at launch
 
-| Kind | Read by |
+| Kind | Stack |
 |---|---|
 | AI sign-in alerts | automation: the sign-in checker, when a Claude or ChatGPT sign-in goes bad |
 | Gmail digest | automation: the mail agent's daily digest |
@@ -121,19 +151,18 @@ asks no code, as it changes nothing a stack is sent.
 
 ### Where kinds come from
 
-Nobody adds or names a kind by hand. The console finds them in the stacks'
-compose files: a stack whose compose reads `<NAME>_APP` declares the kind
-`<NAME>`. It reads the files the way a stack page does, so nothing needs to be
-running. A kind added to a compose file and pushed shows the next time Routes
-is opened.
+Nobody adds or names a kind by hand. The console finds them in the stack's
+compose file: a stack whose compose reads `<NAME>_APP` declares the kind
+`<NAME>`. A kind added to a compose file and pushed shows as a row the next
+time the stack page reads it. A kind the file stops reading loses its row,
+and its pick is dropped at the next Save.
 
 A kind's label is its name in plain words (`GMAIL_DIGEST` is "Gmail digest"),
-unless the stack's code gives a nicer one. A new kind joins the end of the
-list.
+unless the stack's code gives a nicer one.
 
-### No route means off
+### None means off
 
-A kind with no route, or whose channel was deleted, is off:
+A kind with no route picked is off:
 
 - its keys go blank at the next Redeploy;
 - the service logs one line, such as
@@ -141,38 +170,19 @@ A kind with no route, or whose channel was deleted, is off:
   keeps working;
 - the stack never shows it as *Missing*, and it never blocks a Redeploy.
 
-### Unused kinds
-
-A kind you have routed, cleared or moved stays on the list after the last
-stack stops reading it, marked *Unused: no stack reads it*. Its **⋯** menu
-holds **Remove** (asks your code). It is never dropped on its own. A kind you
-never touched just leaves the list. While a stack's compose file can't be
-read, a line names that stack, and the kinds no read file names can't be
-removed: nobody can tell whether they are unused.
-
-## On a stack's page
-
-A stack that reads a kind shows it as one line above its values, linking to
-Routes:
-
-- **Grafana alerts · Ops**: the kind is routed to the channel Ops;
-- **Gmail digest · none**: no route, so it is off.
-
-The kind's keys never show as boxes and are never *Missing*. There is
-nothing to pick on the stack.
-
 ### Changed, not redeployed
 
-When what a route would send differs from what the stack was last sent, the
-line carries an amber **changed, not redeployed** tag. That happens when the
-route moves or is cleared, or the channel's bot, its token, its place or who
-may talk changes. **Redeploy** (or Pull & redeploy, Apply, Deploy missing)
+When what a row's route would send differs from what the stack was last
+sent, the row carries an amber **changed, not redeployed** tag. That happens
+when the pick changes, or the route's channel, its bot, its token, its place
+or who may talk changes. A change to a route shows the tag on every stack
+that picks it. **Redeploy** (or Pull & redeploy, Apply, Deploy missing)
 sends the new values and clears the tag.
 
 ### What Redeploy sends
 
-At each send to Portainer, the console follows route → channel → bot and
-fills each kind's keys:
+At each send to Portainer, the console follows pick → route → channel → bot
+and fills each kind's keys:
 
 | Key | Filled with |
 |---|---|
@@ -183,16 +193,15 @@ fills each kind's keys:
 | `<NAME>_ALLOWED` | the ids of who may talk, comma-separated, in order |
 | `<NAME>_ANSWERS` | `every` or `tagged` |
 
-With no route, every one is sent blank. A value typed for one of these keys
-is never sent.
+With no route picked, every one is sent blank. A value typed for one of
+these keys is never sent.
 
 ### The owner (automation)
 
-Automation still has one pick of its own: **`TELEGRAM_OWNER_USER_ID`**, one
-user by name. Only they get OpenClaw's owner-only commands, and they may
-always chat with OpenClaw, even when left out of the chat channel's who may
-talk. Choosing the owner is a draft change: **Save** stores it,
-**Redeploy** sends it.
+Automation also picks **`TELEGRAM_OWNER_USER_ID`**, one user by name. Only
+they get OpenClaw's owner-only commands, and they may always chat with
+OpenClaw, even when left out of the chat channel's who may talk. Choosing
+the owner is a draft change: **Save** stores it, **Redeploy** sends it.
 
 Keep the chat channel's who may talk short on purpose: anyone in it can ask
 OpenClaw's agents to read the owner's Gmail and push with the owner's GitHub
@@ -215,10 +224,9 @@ reading its own keys, named after it. For a service called `BACKUP_REPORT`:
    `no route configured: BACKUP_REPORT is off (<reason>)`, and keep working.
    Pass `_TOPIC`, when set, as the message thread.
 4. Add the keys to `.env.example` with placeholders, as for any key.
-5. Push. The next time Routes is opened, the console lists "Backup report"
-   with no channel. For a nicer label, add one to the stack's draft in the
-   console's code.
-6. Route it to a channel, then **Redeploy** the stack.
+5. Push. The stack's page shows a "Backup report" row set to **None**. For a
+   nicer label, add one to the stack's draft in the console's code.
+6. Pick a route on the row, **Save**, then **Redeploy** the stack.
 
 The console's compose check fails a stack that reads `<NAME>_APP` without
 `<NAME>_TOKEN` and at least one of `<NAME>_TO` and `<NAME>_ALLOWED`, or that
@@ -226,13 +234,14 @@ reads any of them with a marker other than `?` (the `:+on` switch apart).
 
 ## Where else it shows
 
-- *Settings* → **AI sign-ins** names the channel sign-in alerts are routed
-  to (*Sign-in alerts go to Lab chat.*), or says no channel is routed, with
-  a link to Routes. See
+- *Settings* → **AI sign-ins** names the channel sign-in alerts go to
+  (*Sign-in alerts go to Lab chat.*), or says automation picks no route for
+  them, with a **Pick route** link to automation's page. See
   [AI sign-ins](/docs/stacks/automation/openclaw/#ai-sign-ins).
-- Adding, changing and deleting bots, users and channels are logged on
-  [Activity](/docs/console/activity/) → *Sign-ins*, naming the bot, user or
-  channel, never a token or an id. So are routes set, cleared, removed or
-  reordered, naming the kind and its channel.
-- [Backups](/docs/console/backups/) carry the bots, users, channels and
-  routes, tokens included.
+- Adding, changing and deleting bots, users, channels and routes are logged
+  on [Activity](/docs/console/activity/) → *Sign-ins*, naming the bot, user,
+  channel or route, never a token or an id. So is reordering the routes, and
+  each pick a stack's Save changes, as "AI sign-in alerts → Lab alerts on
+  automation".
+- [Backups](/docs/console/backups/) carry the bots, users, channels, routes
+  and each stack's picks, tokens included.

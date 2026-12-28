@@ -89,8 +89,9 @@ A few values come from a **set** kept in Settings rather than being typed: a
 Git credential fills `GITHUB_PAT`, a set of a kind you made fills that kind's
 keys. Those fields give way to one row per kind, which opens a side panel to
 choose. See [on a stack's page](/docs/console/credentials/#on-a-stacks-page).
-The keys of a kind of message (such as `GRAFANA_ALERTS_TOKEN`) show as one
-read-only line, *Grafana alerts · Ops*, filled from the routes in
+The keys of a kind of message (such as `GRAFANA_ALERTS_TOKEN`) give way to
+one row, *Grafana alerts*, that picks a route: **None**, your routes, or
+**Add route…**. The pick is a change like any other, stored by **Save**. See
 [Alerts](/docs/console/alerts/#on-a-stacks-page).
 
 The same marks are in each repository's `.env.example`: `# required` and
@@ -919,8 +920,9 @@ kind's row fills it, shown as soon as the compose file reads it, and
 blank. A required key left blank that way is *Missing* in the chip above the
 values, and the chip leads to the row; it is not Missing while a set fills it
 or compose allows it blank. A kind of message's keys (`<NAME>_APP` and the
-keys named after it) get no field either: they show as the kind's line, are
-never Missing, and Redeploy fills them from the kind's route (see
+keys named after it) get no field either: they show as the kind's row with
+its route pick, are never Missing, and Redeploy fills them from the route
+picked (see
 [Alerts](/docs/console/alerts/#what-redeploy-sends)). A name the console cannot hold (lower
 case) is listed below the sections with the reason and has no field.
 
@@ -1030,12 +1032,12 @@ from its compose file, as on every stack. The Claude and ChatGPT sign-ins are in
   blank value, which the row shows as *None*, and automation deploys with no
   provider on. As with any value, **Save** stores it and **Redeploy** sends
   it.
-- **Kinds of message** show as read-only lines above the values, one per
-  kind automation reads: *AI sign-in alerts*, *Gmail digest* and *OpenClaw
-  chat*, each followed by its channel or *none*. They link to Settings →
-  Alerts → Routes, where you choose the channel. The only Telegram pick left
-  on the page is the **owner** (`TELEGRAM_OWNER_USER_ID`), one user by name;
-  see [Alerts](/docs/console/alerts/#on-a-stacks-page).
+- **Kinds of message** are rows among the values, one per kind automation
+  reads: *AI sign-in alerts*, *Gmail digest* and *OpenClaw chat*, each
+  picking a route (**None**, your routes, or **Add route…**). Routes are
+  built in Settings → Alerts → Routes. The only other Telegram pick on the
+  page is the **owner** (`TELEGRAM_OWNER_USER_ID`), one user by name; see
+  [Alerts](/docs/console/alerts/#on-a-stacks-page).
 - Its values are checked when you save: whole numbers for user and group IDs
   and container ports, published ports from 1024 to 65535, absolute folder
   paths, the Claude token's form and its mint date (`YYYY-MM-DD`), the Google
