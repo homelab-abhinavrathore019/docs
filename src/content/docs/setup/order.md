@@ -364,7 +364,8 @@ the console's automation link (`automation-net`), and reaches the
 Fresh setup: set `HOMELAB_ROOT`, `CHROMIUM_ROOT` (the browser's data folder),
 the tailnet pair (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`), `HOST_IP`,
 `GITHUB_ORG`, `DEFAULT_BRANCH` and `DEV_WORKTREE_NAME` (the coder agent's org,
-target branch and your own worktree), `TELEGRAM_ALLOWED_USER_ID` (your Telegram user ID),
+target branch and your own worktree), `TELEGRAM_ALLOWED_USER_IDS` (the Telegram user
+IDs that may talk to OpenClaw, comma-separated), `TELEGRAM_OWNER_USER_ID` (your own),
 `AI_PROVIDERS` (`anthropic`, `openai` or both, comma-separated: the subscriptions
 OpenClaw uses), `TELEGRAM_ALERT_CHAT_ID` (where alerts go, usually the same; may be
 saved blank), `CLAUDE_CODE_OAUTH_TOKEN_DATE` (the day you made the Claude token, set

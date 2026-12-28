@@ -34,7 +34,8 @@ message no other agent takes.
 - Web interface: `https://<your-nas>.<your-tailnet>.ts.net:<OPENCLAW_HTTPS_PORT>`, after signing in
   with Authentik. It asks for the gateway token (`OPENCLAW_GATEWAY_TOKEN`) the first
   time.
-- Telegram: message your bot from the account set in `TELEGRAM_ALLOWED_USER_ID`.
+- Telegram: message your bot from an account listed in `TELEGRAM_ALLOWED_USER_IDS`, or
+  from the owner's (`TELEGRAM_OWNER_USER_ID`).
 - The gateway is also published on the LAN at `http://<your-nas>:<OPENCLAW_HOST_PORT>`.
 
 ## Before you deploy
@@ -67,9 +68,16 @@ Core:
   [Credentials](/docs/console/credentials/#set-kinds).
 - `TELEGRAM_ALERT_CHAT_ID` (required · may be saved blank): the Telegram chat that
   gets the sign-in alerts. Usually your own user ID, the same as
-  `TELEGRAM_ALLOWED_USER_ID`. With no bot token or no chat, no alert is sent.
-- `TELEGRAM_ALLOWED_USER_ID`: your numeric Telegram user ID (ask @userinfobot). Only
-  this account can talk to the bot.
+  `TELEGRAM_OWNER_USER_ID`. With no bot token or no chat, no alert is sent.
+- `TELEGRAM_ALLOWED_USER_IDS`: everyone who may talk to the bot, as numeric Telegram
+  user IDs, comma separated (ask @userinfobot for an ID; spaces and empty entries are
+  ignored). Anyone listed can ask the agents to read your Gmail or push with the
+  coder's GitHub token, so list only people you trust.
+- `TELEGRAM_OWNER_USER_ID`: your own numeric Telegram user ID, exactly one. Only the
+  owner gets owner-only commands (such as `/model -a`) and the daily Gmail digest, and
+  the owner may always talk to the bot, even when left off the list above.
+- An ID that is not all digits, or an owner that is not one ID, stops OpenClaw at
+  start: its log names the value to fix.
 - `PUID`, `PGID`: the NAS user and group the container runs as.
 - `TZ`: your time zone. `HOMELAB_ROOT`: the folder on the NAS that holds app data.
 
