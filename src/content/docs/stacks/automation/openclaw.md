@@ -92,14 +92,44 @@ shared values the downloaders stack uses too, generated once with **Generate**. 
 read **Shared value**, their link icon filled; **Edit `<name>`** in that icon's
 menu opens the shared value.
 
-For the `mail` agent:
+For the `storyboard` agent (optional):
 
+- `KLING_CLI_VERSION` (required · may be saved blank): the `@klingai/cli-global`
+  release built into the image. Leave it blank if you don't use Kling: see
+  [Optional agents](#optional-agents).
+
+For the `mail` agent (optional; any of its three values blank turns it off, see
+[Optional agents](#optional-agents)):
+
+- `GOGCLI_VERSION` (required · may be saved blank): the gog CLI release built into
+  the image.
 - `GOG_CLIENT_SECRET_JSON`: an OAuth client of your own from the Google Cloud console
   (a Desktop app with only the Gmail API turned on). Paste the JSON as it is, into its
   box of several lines. Publish its consent screen to "In production", or the sign-in
   expires every week.
-- `GMAIL_ACCOUNTS`: the Gmail addresses to summarise, one per line. Each line is
-  checked as an email address when you save.
+- `GMAIL_ACCOUNTS` (required · may be saved blank): the Gmail addresses to
+  summarise, one per line. Each line is checked as an email address when you save.
+
+### Optional agents
+
+`storyboard` (Kling) and `mail` (Gmail) are optional. Leave their values blank and
+they are off; the rest of OpenClaw deploys and runs as usual.
+
+| Agent | Off when blank | What off means |
+|---|---|---|
+| `storyboard` | `KLING_CLI_VERSION` | No Kling CLI in the image, no Kling skill, no `storyboard` agent. |
+| `mail` | `GOGCLI_VERSION`, `GOG_CLIENT_SECRET_JSON` or `GMAIL_ACCOUNTS` | No `mail` agent and no daily Gmail digest; no gog CLI in the image when its version is blank. |
+
+- Like every value that may be blank, save each one once (blank is fine) before
+  **Redeploy**.
+- OpenClaw's log says which agent is off and why, one line each:
+  `[entrypoint] Optional part mail is off: GMAIL_ACCOUNTS is blank`.
+- Turning an agent off after using it removes it on the next start: the agent and
+  its scheduled jobs (the Gmail digest) are deleted, and its skill is turned off.
+  Your Kling and Gmail sign-ins stay in OpenClaw's data folder on the NAS, so
+  turning it back on (fill the values, **Save**, **Redeploy**) needs no new sign-in.
+- The `arr` agent's values are always filled: they are shared values the
+  `downloaders` stack holds.
 
 For the `coder` agent:
 
@@ -118,9 +148,9 @@ For the `coder` agent:
 3. **Sign in to the AI subscriptions** in the console, in **Settings → AI sign-ins**:
    [Sign in to Claude](#sign-in-to-claude) and, if OpenClaw should use it,
    [Connect ChatGPT](#connect-chatgpt).
-4. **mail agent:** each Gmail address needs a one-time browser sign-in before the
-   digest can read it.
-5. **storyboard agent:** Kling needs a one-time browser sign-in.
+4. **mail agent** (if on): each Gmail address needs a one-time browser sign-in
+   before the digest can read it.
+5. **storyboard agent** (if on): Kling needs a one-time browser sign-in.
 
 The ChatGPT, Gmail and Kling sign-ins are kept in OpenClaw's own data folder on the NAS.
 They are not in git and not in the console backup, so a rebuild without that folder
@@ -211,8 +241,10 @@ rebuild is repeatable:
   npm `openclaw` package, are automation values set **in the console**. Compose
   has no fallback for either, so the stack refuses to deploy without them.
   OpenClaw needs Node 24.16 or newer.
-- gogcli's version is pinned in `automation/openclaw/Dockerfile`, checked
-  against that release's checksums.
+- `GOGCLI_VERSION` (gog, checked against that release's checksums) and
+  `KLING_CLI_VERSION` (the Kling CLI) are automation values too. Blank, the image
+  is built without that CLI and its agent is off (see
+  [Optional agents](#optional-agents)).
 
 To update OpenClaw or its Node base:
 
@@ -227,8 +259,8 @@ To update OpenClaw or its Node base:
 4. Check the version OpenClaw reports in its log. If it is still the old one,
    the image was reused and the change has not shipped.
 
-To update gogcli, change its version in the Dockerfile, build and test as in
-step 2, and push to the automation repository. Check for a newer OpenClaw
+To update gog or the Kling CLI, set its new version in the console, **Save**, then
+**Redeploy**. Check for a newer OpenClaw
 roughly monthly, or when a security advisory appears.
 
 ## Good to know

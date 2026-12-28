@@ -368,7 +368,11 @@ target branch and your own worktree), `TELEGRAM_ALLOWED_USER_ID` (your Telegram 
 `AI_PROVIDERS` (`anthropic`, `openai` or both, comma-separated: the subscriptions
 OpenClaw uses), `TELEGRAM_ALERT_CHAT_ID` (where alerts go, usually the same; may be
 saved blank), `CLAUDE_CODE_OAUTH_TOKEN_DATE` (the day you made the Claude token, set
-with the token in *Settings → AI sign-ins → Claude*; may be saved blank) and `GMAIL_ACCOUNTS` (the addresses the mail agent reads). The downloaders apps' API
+with the token in *Settings → AI sign-ins → Claude*; may be saved blank), and
+the optional agents' values: `KLING_CLI_VERSION` for `storyboard`, and
+`GOGCLI_VERSION`, `GOG_CLIENT_SECRET_JSON` and `GMAIL_ACCOUNTS` (the addresses the
+mail agent reads) for `mail`. Each may be saved blank, which turns that agent off
+(see [Optional agents](/docs/stacks/automation/openclaw/#optional-agents)). The downloaders apps' API
 keys and qBittorrent's login are shared values `downloaders` uses too, and the gateway
 token is generated. The **Deploy missing** run waits only for these required values.
 
