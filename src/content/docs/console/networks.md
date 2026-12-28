@@ -100,11 +100,29 @@ once no container is on them.
 
 ## Picking a network for a stack
 
-On a stack's page, a network key is a box that offers the lab's networks
-Docker has, plus the value held now; it still takes any name typed. A name
-Docker has no network for says so on its row. While the list is read the row
-says it is reading, and if it cannot be read it says that; it never says a
-name is missing before the list has answered.
+On a stack's page, a network key is a box whose list opens when you click it,
+its arrow, or Tab into it, and narrows as you type. It lists only the lab's
+networks Docker has, never the text you typed, and it still takes any name
+typed. A name Docker has no network for says so on its row. For the console's
+own network keys (`HOMELAB_NETWORK`, `AUTOMATION_NETWORK`) the row adds
+*Redeploy makes it*: every deploy makes those networks first, by the name the
+stack being deployed holds. While the list is read the row says it is reading,
+and if it cannot be read it says that; it never says a name is missing before
+the list has answered.
+
+**New network** ends the list, and sits beside the row's *Docker has no
+network named …* line. It opens a side panel filled with what you typed (or
+the missing name); **Create** (or Enter) makes the network now, as the stack
+declaring the key would, and puts its name in the box as an unsaved change:
+**Save** stores it, and **Redeploy** moves the stack onto it. A name Docker
+already has, its own `bridge`, `host` and `none` included, is refused with
+the reason; if Docker refuses the name, its own words show in a red toast and
+the panel stays open.
+
+The box is the same everywhere a network is named: in the shared value's
+editor and in **Settings → Lab networks** it lists only networks Docker has
+(Lab networks lists every one, not only the lab's), never the text typed, and
+ends with the same **New network**.
 
 A network key two stacks hold alike is linked by the console to a shared
 value, and its row is locked. It is picked in the shared value's editor on

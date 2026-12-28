@@ -1016,8 +1016,10 @@ from its compose file, as on every stack. The Claude and ChatGPT sign-ins are in
 - **`GMAIL_ACCOUNTS`** is always a [list](#list-values) of addresses, edited
   one per line, and each line is checked as an email address. **Save**
   refuses a line that is not one.
-- **`GOG_CLIENT_SECRET_JSON`** (the Google client JSON) has a box of several
-  lines that grows as you paste.
+- **`GOG_CLIENT_SECRET_JSON`** (the Google client JSON) has a box that starts
+  one line tall, as high as the values beside it, grows a line for each line
+  you type or paste up to ten, then scrolls, and shrinks back as lines go. A
+  hidden one stays masked until you show it.
 - **Telegram** comes from a set kind you make, such as "Telegram bot", shown
   as one row; see
   [on a stack's page](/docs/console/credentials/#on-a-stacks-page).
