@@ -146,10 +146,12 @@ the gateway's models probe.
 
 ### Alerts
 
-`ai-auth` sends one Telegram message each time a provider goes into a bad state:
-expired, expiring, or sign in again. If the same bad state lasts 24 hours, it sends
-again. It uses automation's own `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALERT_CHAT_ID`. With
-no bot set, it sends nothing. A disabled provider is never alerted on.
+`ai-auth` sends one Telegram message each time a sign-in OpenClaw was using breaks:
+expired, expiring (under 30 days left), or sign in again. If the same bad state lasts
+24 hours, it sends again. It uses automation's own `TELEGRAM_BOT_TOKEN` and
+`TELEGRAM_ALERT_CHAT_ID`. With no bot set, it sends nothing. A disabled provider is
+never alerted on, and neither is one that was never signed in: *Not signed in* sends
+nothing, and signing in for the first time sends nothing either.
 
 ### In the console
 
@@ -158,13 +160,15 @@ for ChatGPT. Each row has:
 
 - **Enabled**: a switch that edits `AI_PROVIDERS`. **Save** stores it; it reaches
   OpenClaw at the next **Redeploy** of automation.
-- A status: *Signed in*, *Expiring in N days*, *Expired*, *Sign in again*, *Not
-  signed in* or *At its limit* (amber), or *Off* or *openclaw not running* (grey).
+- A status: *Signed in* (green); *Expiring in N days*, *Expired* or *Sign in again*
+  (red: a sign-in in use that broke); *Not signed in* (never connected) or *At its
+  limit* (amber, no alert); or *Off* or *openclaw not running* (grey).
 - **Check**: asks OpenClaw for the status now.
 - For ChatGPT, **Connect** (see below). For Claude, the renewal steps.
 - Where alerts go, or *no alert bot set*.
 
-The **AI sign-ins** row in Settings turns red when an enabled provider needs you.
+The **AI sign-ins** row in Settings turns red only when an enabled provider's sign-in
+broke (expired, expiring or sign in again), never for one not signed in yet.
 
 ### Connect ChatGPT
 
