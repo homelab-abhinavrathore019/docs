@@ -1,6 +1,6 @@
 ---
 title: Credentials
-description: Git credentials and set kinds kept in Settings, and how a stack chooses a set instead of typing the values.
+description: Git credentials and set kinds kept in Settings, and how a stack chooses a set instead of typing the values. Telegram bots are under Alerts.
 sidebar:
   order: 6
 ---
@@ -68,18 +68,19 @@ On a stack's page, Git credentials work like any set kind: see
 ## Set kinds
 
 A **set kind** is a few keys that always go together. You make the kinds
-yourself in *Settings* → *Set kinds*. For example, a kind "Telegram bot" with
+yourself in *Settings* → *Set kinds*. For example, a kind "Mail relay" with
 two keys:
 
-- `TELEGRAM_BOT_TOKEN`, marked secret;
-- `TELEGRAM_ALERT_CHAT_ID`, plain.
+- `SMTP_PASSWORD`, marked secret;
+- `SMTP_HOST`, plain.
 
-Each kind holds **sets**: one value for each of its keys. For the Telegram
-bot kind, each set is one bot, such as "family alerts bot", with its token and
-the chat it writes to. A key belongs to at most one kind.
+Each kind holds **sets**: one value for each of its keys. For the mail relay
+kind, each set is one relay, such as "home relay", with its password and
+host. A key belongs to at most one kind.
 
-Telegram is not built in: to keep Telegram bots, create the "Telegram bot"
-kind above, then add a set for each bot.
+Telegram is built in, and is not a set kind: its bots and users are kept in
+*Settings* → [Alerts](/docs/console/alerts/). A kind holding a Telegram key
+is refused.
 
 ### Make a kind and its sets
 
@@ -119,11 +120,13 @@ Each kind whose keys the stack's compose file reads, Git credentials
 included, shows as **one row** among the stack's values. The row says what the
 stack uses:
 
-- **Telegram bot · family alerts bot**: the stack chose that set;
-- **Telegram bot · Default: family alerts bot**: the stack follows the
-  default set;
-- **Telegram bot · None**: the stack chose nothing, or the kind has no
+- **Mail relay · home relay**: the stack chose that set;
+- **Mail relay · Default: home relay**: the stack follows the default set;
+- **Mail relay · None**: the stack chose nothing, or the kind has no
   default.
+
+A Telegram bot shows the same way, as **Bot · &lt;name&gt;**: see
+[Alerts](/docs/console/alerts/#on-a-stacks-page).
 
 The kind's keys never show as fields while a set fills them. The *Missing*
 chip for one of those keys takes you to the row.

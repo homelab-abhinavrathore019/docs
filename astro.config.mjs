@@ -46,6 +46,7 @@ export default defineConfig({
             { label: 'Apps and homepages', slug: 'console/apps-and-homepages' },
             { label: 'Networks', slug: 'console/networks' },
             { label: 'Credentials', slug: 'console/credentials' },
+            { label: 'Alerts', slug: 'console/alerts' },
             { label: 'Backups', slug: 'console/backups' },
             { label: 'Tailscale', slug: 'console/tailscale' },
             { label: 'Activity and logs', slug: 'console/activity' },

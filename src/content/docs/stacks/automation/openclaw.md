@@ -61,19 +61,19 @@ Core:
 - `OPENCLAW_AI_AUTH_CONTAINER_PORT`: the port `ai-auth` listens on inside the
   container. It has a default, so you rarely change it. The console reaches `ai-auth`
   on it over the automation link.
-- `TELEGRAM_BOT_TOKEN`: your bot's token, from @BotFather in Telegram. Instead of
-  typing it, make a "Telegram bot" kind in **Settings** → **Set kinds** with a
-  set for your bot: the set fills this and `TELEGRAM_ALERT_CHAT_ID` together,
-  shown as one row on the stack's page. See
-  [Credentials](/docs/console/credentials/#set-kinds).
-- `TELEGRAM_ALERT_CHAT_ID` (required · may be saved blank): the Telegram chat that
-  gets the sign-in alerts. Usually your own user ID, the same as
-  `TELEGRAM_OWNER_USER_ID`. With no bot token or no chat, no alert is sent.
-- `TELEGRAM_ALLOWED_USER_IDS`: everyone who may talk to the bot, as numeric Telegram
-  user IDs, comma separated (ask @userinfobot for an ID; spaces and empty entries are
-  ignored). Anyone listed can ask the agents to read your Gmail or push with the
-  coder's GitHub token, so list only people you trust.
-- `TELEGRAM_OWNER_USER_ID`: your own numeric Telegram user ID, exactly one. Only the
+- `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALERT_CHAT_ID`: your bot's token, from
+  @BotFather in Telegram, and the chat its alerts go to (you, or a group id such
+  as `-1001234567890`). Both come from a bot in **Settings** → **Alerts** →
+  **Telegram** → **Bots**, shown as one **Bot** row on the stack's page: the bot
+  you pick, else the default bot. With no bot, no alert is sent. The same bot is
+  the one you chat with OpenClaw through. See [Alerts](/docs/console/alerts/).
+- `TELEGRAM_ALLOWED_USER_IDS`: everyone who may talk to the bot. Pick them by name
+  from the users in **Settings** → **Alerts** → **Telegram** → **Users** (each a
+  name and a Telegram id such as `123456789`; ask @userinfobot for yours).
+  Redeploy sends their ids, comma separated. Anyone listed can ask the agents to
+  read your Gmail or push with the coder's GitHub token, so list only people you
+  trust.
+- `TELEGRAM_OWNER_USER_ID`: you, one user picked by name the same way. Only the
   owner gets owner-only commands (such as `/model -a`) and the daily Gmail digest, and
   the owner may always talk to the bot, even when left off the list above.
 - An ID that is not all digits, or an owner that is not one ID, stops OpenClaw at
@@ -188,8 +188,8 @@ the gateway's models probe.
 
 `ai-auth` sends one Telegram message each time a sign-in OpenClaw was using breaks:
 expired, expiring (under 30 days left), or sign in again. If the same bad state lasts
-24 hours, it sends again. It uses automation's own `TELEGRAM_BOT_TOKEN` and
-`TELEGRAM_ALERT_CHAT_ID`. With no bot set, it sends nothing. A disabled provider is
+24 hours, it sends again. It sends through automation's bot (picked on its page,
+else the default bot), to that bot's chat. With no bot, it sends nothing. A disabled provider is
 never alerted on, and neither is one that was never signed in: *Not signed in* sends
 nothing, and signing in for the first time sends nothing either.
 
@@ -206,7 +206,9 @@ the AI sign-ins. It has one row for Claude and one for ChatGPT. Each row has:
 - **Check**: asks OpenClaw for the status now.
 - Open the row to sign in: for Claude, the token form; for ChatGPT, **Connect**
   (both below).
-- Where alerts go, or *Alerts are off* with a link to add a Telegram bot.
+- Which bot alerts go through (*Alerts go to the Telegram bot Lab alerts.*), or
+  *Alerts are off: automation has no Telegram bot.*, with a link to
+  **Settings → Alerts → Telegram**. It shows even while OpenClaw cannot be asked.
 
 When OpenClaw cannot be asked (automation is not deployed yet, or has no gateway
 token), one grey line at the top says why, with a link to automation's page. A real

@@ -18,7 +18,7 @@ moving to a new machine.
 The backup is the console's whole database: every stack's values and the sets
 each stack chooses, the people who can sign in,
 groups, apps, homepages and their raw config, Git credentials, set kinds and
-their sets, the console's settings, the sign-in log and the history. Restoring it
+their sets, the alert bots and users, the console's settings, the sign-in log and the history. Restoring it
 brings all of that back at once. Custom icons are files, not part of the
 database, so they are not in it.
 
@@ -66,7 +66,7 @@ very few of them yourself:
 | Database and admin passwords, Authentik's secret key and bootstrap token, the arr apps' API keys and Seerr's API key, qBittorrent's password | The console *generates* them the first time it creates the stack. |
 | The database password, the arr keys, an app's port: any value more than one stack uses | Kept once in the console as a *shared value*, under one name, and used by every stack that needs it. |
 | Single sign-on client IDs and secrets | Created in Authentik once it is up. Optional until then. |
-| Telegram bot token, Claude token, Google OAuth client | BotFather, `claude setup-token`, Google Cloud console. In *Settings* → *Set kinds*, make a "Telegram bot" kind with the bot's token and chat as its keys, then save the bot once as a set of it; each stack follows the default set or chooses another. A GitHub token can be a Git credential the same way. See [Credentials](/docs/console/credentials/). |
+| Telegram bot token, Claude token, Google OAuth client | BotFather, `claude setup-token`, Google Cloud console. In *Settings* → *Alerts* → *Telegram*, add yourself on **Users** and the bot on **Bots**, with its token and chat; each stack follows the default bot or picks another (see [Alerts](/docs/console/alerts/)). A GitHub token is a Git credential (see [Credentials](/docs/console/credentials/)). |
 
 So the rhythm is:
 

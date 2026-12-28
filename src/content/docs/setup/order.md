@@ -364,11 +364,10 @@ the console's automation link (`automation-net`), and reaches the
 Fresh setup: set `HOMELAB_ROOT`, `CHROMIUM_ROOT` (the browser's data folder),
 the tailnet pair (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`), `HOST_IP`,
 `GITHUB_ORG`, `DEFAULT_BRANCH` and `DEV_WORKTREE_NAME` (the coder agent's org,
-target branch and your own worktree), `TELEGRAM_ALLOWED_USER_IDS` (the Telegram user
-IDs that may talk to OpenClaw, comma-separated), `TELEGRAM_OWNER_USER_ID` (your own),
-`AI_PROVIDERS` (`anthropic`, `openai` or both, comma-separated: the subscriptions
-OpenClaw uses), `TELEGRAM_ALERT_CHAT_ID` (where alerts go, usually the same; may be
-saved blank), `CLAUDE_CODE_OAUTH_TOKEN_DATE` (the day you made the Claude token, set
+target branch and your own worktree), `TELEGRAM_ALLOWED_USER_IDS` (the people who
+may talk to OpenClaw) and `TELEGRAM_OWNER_USER_ID` (you), both picked by name from
+the users in *Settings → Alerts → Telegram*, `AI_PROVIDERS` (`anthropic`,
+`openai` or both, comma-separated: the subscriptions OpenClaw uses), `CLAUDE_CODE_OAUTH_TOKEN_DATE` (the day you made the Claude token, set
 with the token in *Settings → AI sign-ins → Claude*; may be saved blank), and
 the optional agents' values: `KLING_CLI_VERSION` for `storyboard`, and
 `GOGCLI_VERSION`, `GOG_CLIENT_SECRET_JSON` and `GMAIL_ACCOUNTS` (the addresses the
@@ -384,18 +383,19 @@ interface) and the AI sign-in alerts won't work until it's set; without the othe
 the OpenClaw features that use them (Claude, Google, GitHub) won't work until
 they are set.
 
-Two of these can come from *Settings* instead of being typed. Each shows as
-one row on the stack's page, which opens a side panel to choose a set:
+Two of these come from *Settings* instead of being typed. Each shows as one
+row on the stack's page, which opens a side panel to choose:
 
-- a set of a "Telegram bot" kind you make in *Settings* → *Set kinds*, which
-  fills `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALERT_CHAT_ID` together;
-- a Git credential, which fills `GITHUB_PAT`.
+- a **Bot** from *Settings* → *Alerts* → *Telegram* → *Bots*, which fills
+  `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALERT_CHAT_ID` (the bot's chat: you, or a
+  group) together. See [Alerts](/docs/console/alerts/);
+- a Git credential, which fills `GITHUB_PAT`. See
+  [Credentials](/docs/console/credentials/#on-a-stacks-page).
 
 A choice is stored by **Save**, with no code, and takes effect on the next
-**Redeploy**. Left on **Default**, the stack follows the kind's default set.
-With no default, the chat ID is empty, and it is required here, so the next
-deploy needs a set chosen or a default made. See
-[Credentials](/docs/console/credentials/#on-a-stacks-page).
+**Redeploy**. Left on **Default**, the stack follows the default bot or
+credential. With no default bot, both Telegram values stay empty and no alert
+is sent.
 
 Rebuild from backup: OpenClaw's own sign-ins to outside services are not in the
 console backup. Unless OpenClaw's data folder survived, sign in to them again.

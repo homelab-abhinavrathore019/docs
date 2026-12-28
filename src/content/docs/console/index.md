@@ -34,9 +34,11 @@ once [networking](/docs/stacks/networking/) is up.
   container, and each group picks one, or none. See
   [apps and homepages](/docs/console/apps-and-homepages/).
 - **Keeps the lab's shared secrets**: Git credentials, and sets of keys that
-  go together (such as a Telegram bot's token and chat), which stacks choose
-  instead of typing them. See
+  go together, which stacks choose instead of typing them. See
   [credentials](/docs/console/credentials/).
+- **Keeps the alert bots and the people they reach**: Telegram bots, each
+  with the chat its alerts go to, and the users stacks pick by name. See
+  [alerts](/docs/console/alerts/).
 - **Backs itself up**, encrypted, to a private repository off the NAS. See
   [backups](/docs/console/backups/).
 - **Puts the NAS on your tailnet**, without reading container logs. See
@@ -60,7 +62,7 @@ The menu on the left holds:
 | Groups | Groups of people, and so the personas they can sign in as; what each may open and which homepage it picks. |
 | Apps | The app catalogue every homepage takes its apps from. |
 | Homepages | Every homepage: its apps, look and icon, and which groups pick it. |
-| Settings | One table in three groups, each row saying its state now and opening its own side panel (`#settings/<section>`). *Console*: General (name, default branch and lab address). The lab layout itself (stacks, menus, tables) comes from the console's build and has no editor. *Security*: Your sign-in, Console addresses (the addresses the console takes changes at; empty means the check is off), Backups. *Connections*: Tailnet, Git credentials, Lab networks (each lab network's name; saving them makes and joins the networks, and a failed join shows on the row), Set kinds (kinds of keys that go together, such as a Telegram bot, and their sets), AI sign-ins (Claude and ChatGPT: each one's **On** switch, status, **Check**, ChatGPT's **Connect** and Claude's sign-in form, where its setup token and the day it was made are saved; the row turns red when an enabled provider needs you, see [AI sign-ins](/docs/stacks/automation/openclaw/#ai-sign-ins)). |
+| Settings | One table in four groups, each row saying its state now and opening its own side panel (`#settings/<section>`). *Console*: General (name, default branch and lab address). The lab layout itself (stacks, menus, tables) comes from the console's build and has no editor. *Security*: Your sign-in, Console addresses (the addresses the console takes changes at; empty means the check is off), Backups. *Connections*: Tailnet, Git credentials, Lab networks (each lab network's name; saving them makes and joins the networks, and a failed join shows on the row), Set kinds (kinds of keys that go together, such as a mail relay's password and host, and their sets), AI sign-ins (Claude and ChatGPT: each one's **On** switch, status, **Check**, ChatGPT's **Connect** and Claude's sign-in form, where its setup token and the day it was made are saved; the row turns red when an enabled provider needs you, see [AI sign-ins](/docs/stacks/automation/openclaw/#ai-sign-ins)). *Alerts*: Telegram (its **Bots** and **Users** tabs: the bots that send alerts and the people they reach, see [Alerts](/docs/console/alerts/)). |
 | Documentation | These pages. |
 
 A **Create a stack** button sits on every screen.

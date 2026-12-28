@@ -86,10 +86,10 @@ amber edge); one empty on purpose needs no mark. *Changes deployment* is still
 written out as a badge.
 
 A few values come from a **set** kept in Settings rather than being typed: a
-Git credential fills `GITHUB_PAT`, and a set of a kind you made, such as a
-"Telegram bot", fills that kind's keys. Those fields give way to one row per
-kind, such as *Telegram bot · Default: family alerts bot*, which opens a side
-panel to choose the set. See
+Git credential fills `GITHUB_PAT`, a set of a kind you made fills that kind's
+keys, and a Telegram bot from [Alerts](/docs/console/alerts/) fills the
+Telegram keys. Those fields give way to one row per kind, such as
+*Bot · Default: Lab alerts*, which opens a side panel to choose. See
 [on a stack's page](/docs/console/credentials/#on-a-stacks-page).
 
 The same marks are in each repository's `.env.example`: `# required` and
@@ -912,7 +912,7 @@ the file uses that the console holds no value for shows as a field
 in the *Other* section, among the stack's other values: marked *Missing*, or,
 when the file gives a default, filled with it and a small *default* tag; the
 default is stored only once you change it. A
-key of a set kind (`GITHUB_PAT`, or a kind you made, such as the Telegram
+key of a set kind (`GITHUB_PAT`, a kind you made, or the Telegram bot's
 pair) gets no field: the kind's row fills it, shown as soon as the compose
 file reads it, and **Redeploy** fills the keys from the chosen set, else the
 default set, else blank. A required key left blank that way is *Missing* in
@@ -1020,9 +1020,9 @@ from its compose file, as on every stack. The Claude and ChatGPT sign-ins are in
   one line tall, as high as the values beside it, grows a line for each line
   you type or paste up to ten, then scrolls, and shrinks back as lines go. A
   hidden one stays masked until you show it.
-- **Telegram** comes from a set kind you make, such as "Telegram bot", shown
-  as one row; see
-  [on a stack's page](/docs/console/credentials/#on-a-stacks-page).
+- **Telegram** comes from Settings → Alerts → Telegram: one **Bot** row, and
+  the allowed users and the owner picked by name; see
+  [Alerts](/docs/console/alerts/#on-a-stacks-page).
 - Its values are checked when you save: whole numbers for user and group IDs
   and container ports, published ports from 1024 to 65535, absolute folder
   paths, the Claude token's form and its mint date (`YYYY-MM-DD`), the Google
