@@ -48,14 +48,15 @@ Core:
   interface asks for it.
 - `AI_PROVIDERS` (required): which subscriptions OpenClaw uses, as a comma list of
   `anthropic` (Claude) and `openai` (ChatGPT), for example `anthropic,openai`. The
-  **Enabled** switches in **Settings → AI sign-ins** edit it too. A provider left out
+  **On** switches in **Settings → AI sign-ins** edit it too. A provider left out
   is never checked, never alerted on, and its models are not offered.
-- `CLAUDE_CODE_OAUTH_TOKEN`: your Claude subscription token. Run `claude setup-token`
-  on a computer with a browser (it needs a Pro, Max, Team or Enterprise plan) and paste
-  the result. It lasts about a year.
-- `CLAUDE_CODE_OAUTH_TOKEN_DATE` (required · may be saved blank): the date you made that
-  token, as `YYYY-MM-DD`. `ai-auth` uses it to warn you about 30 days before the token
-  runs out. Left blank, that warning cannot come.
+- `CLAUDE_CODE_OAUTH_TOKEN`: your Claude subscription token. Set it in
+  **Settings → AI sign-ins** (see [Sign in to Claude](#sign-in-to-claude)); it is the
+  same automation value. It lasts about a year.
+- `CLAUDE_CODE_OAUTH_TOKEN_DATE` (required · may be saved blank): the day you made that
+  token. It is a date box: click it for a calendar, or type the day; it is stored as
+  `YYYY-MM-DD`. `ai-auth` uses it to warn you about 30 days before the token runs out.
+  Left blank, that warning cannot come.
 - `OPENCLAW_AI_AUTH_CONTAINER_PORT`: the port `ai-auth` listens on inside the
   container. It has a default, so you rarely change it. The console reaches `ai-auth`
   on it over the automation link.
@@ -114,8 +115,9 @@ For the `coder` agent:
 1. Deploy the stack and wait for the container to show **healthy**. The first start
    takes several minutes.
 2. Message your bot in Telegram. It should answer.
-3. **ChatGPT, if OpenClaw should use it:** in the console, open **Settings → AI
-   sign-ins** and follow [Connect ChatGPT](#connect-chatgpt).
+3. **Sign in to the AI subscriptions** in the console, in **Settings → AI sign-ins**:
+   [Sign in to Claude](#sign-in-to-claude) and, if OpenClaw should use it,
+   [Connect ChatGPT](#connect-chatgpt).
 4. **mail agent:** each Gmail address needs a one-time browser sign-in before the
    digest can read it.
 5. **storyboard agent:** Kling needs a one-time browser sign-in.
@@ -155,17 +157,22 @@ nothing, and signing in for the first time sends nothing either.
 
 ### In the console
 
-**Settings → AI sign-ins** (in the *Connections* group) has one row for Claude and one
-for ChatGPT. Each row has:
+**Settings → AI sign-ins** (in the *Connections* group) is the one place to set up
+the AI sign-ins. It has one row for Claude and one for ChatGPT. Each row has:
 
-- **Enabled**: a switch that edits `AI_PROVIDERS`. **Save** stores it; it reaches
+- **On**: a switch that edits `AI_PROVIDERS`. **Save** stores it; it reaches
   OpenClaw at the next **Redeploy** of automation.
 - A status: *Signed in* (green); *Expiring in N days*, *Expired* or *Sign in again*
   (red: a sign-in in use that broke); *Not signed in* (never connected) or *At its
-  limit* (amber, no alert); or *Off* or *openclaw not running* (grey).
+  limit* (amber, no alert); *Not checked* or *Off* (grey); or *Could not check* (red).
 - **Check**: asks OpenClaw for the status now.
-- For ChatGPT, **Connect** (see below). For Claude, the renewal steps.
-- Where alerts go, or *no alert bot set*.
+- Open the row to sign in: for Claude, the token form; for ChatGPT, **Connect**
+  (both below).
+- Where alerts go, or *Alerts are off* with a link to add a Telegram bot.
+
+When OpenClaw cannot be asked (automation is not deployed yet, or has no gateway
+token), one grey line at the top says why, with a link to automation's page. A real
+error from OpenClaw shows once, in red, with its message.
 
 The **AI sign-ins** row in Settings turns red only when an enabled provider's sign-in
 broke (expired, expiring or sign in again), never for one not signed in yet.
@@ -179,14 +186,21 @@ broke (expired, expiring or sign in again), never for one not signed in yet.
 3. Open the link on any device, sign in to ChatGPT and enter the code. The row turns
    **Signed in** once OpenClaw can use it.
 
-### Renew the Claude token
+### Sign in to Claude
 
-About once a year, when `ai-auth` warns you:
+The first time, and again about once a year when `ai-auth` warns you:
 
-1. Run `claude setup-token` on a computer with a browser.
-2. In the console, open **automation**. Put the new token in
-   `CLAUDE_CODE_OAUTH_TOKEN` and today's date in `CLAUDE_CODE_OAUTH_TOKEN_DATE`.
-3. **Save**, then **Redeploy**.
+1. Run `claude setup-token` on any computer with a browser (it needs a Pro, Max, Team
+   or Enterprise plan).
+2. In the console, open **Settings → AI sign-ins** and click the Claude row.
+3. Paste the token into **Setup token**, and pick the day you ran it in **Made on**.
+4. **Save**. The token and the day are stored as automation's
+   `CLAUDE_CODE_OAUTH_TOKEN` and `CLAUDE_CODE_OAUTH_TOKEN_DATE`, like every other value.
+5. **Redeploy** automation. A new token takes effect only then.
+
+The form shows what is saved: the token is saved (it is never shown), the day it was
+made and the days left of its year; or that no token is saved yet. It works whether
+Claude is switched on or not; with Claude off its status stays *Off*.
 
 ## Image versions
 
@@ -219,7 +233,7 @@ roughly monthly, or when a security advisory appears.
 
 ## Good to know
 
-- To renew the Claude token, see [Renew the Claude token](#renew-the-claude-token).
+- To renew the Claude token, see [Sign in to Claude](#sign-in-to-claude).
 - OpenClaw's own image is built from `OPENCLAW_NODE_VERSION` (its Node base) and
   `OPENCLAW_VERSION` (the openclaw package), both set in the console. Changing one
   may not rebuild the image: a redeploy can start the image already built. After
