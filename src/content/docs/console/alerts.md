@@ -12,7 +12,7 @@ one today; Discord or WhatsApp would each be a row of their own.
 ## Settings → Alerts → Telegram
 
 The **Telegram** row (`#settings/telegram`) opens a side panel with two tabs,
-**Bots** and **Users**. Each tab is a list with an **Add** button. Opening or
+**Bots** and **Users**. Each tab is a list with its own button: **Add bot** or **Add user**. Opening or
 adding one opens its form in a second panel on top. Creating, editing and
 deleting ask for a code from your authenticator, and every outcome is said in
 a toast.
