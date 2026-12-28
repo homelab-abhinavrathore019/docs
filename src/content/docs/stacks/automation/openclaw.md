@@ -53,7 +53,7 @@ Core:
 - `CLAUDE_CODE_OAUTH_TOKEN`: your Claude subscription token. Run `claude setup-token`
   on a computer with a browser (it needs a Pro, Max, Team or Enterprise plan) and paste
   the result. It lasts about a year.
-- `OPENCLAW_TOKEN_MINTED_DATE` (required · may be saved blank): the date you made that
+- `CLAUDE_CODE_OAUTH_TOKEN_DATE` (required · may be saved blank): the date you made that
   token, as `YYYY-MM-DD`. `ai-auth` uses it to warn you about 30 days before the token
   runs out. Left blank, that warning cannot come.
 - `OPENCLAW_AI_AUTH_CONTAINER_PORT`: the port `ai-auth` listens on inside the
@@ -141,7 +141,7 @@ the gateway's models probe.
 
 - **Claude** uses the fixed token from `claude setup-token`. It lasts about a year and
   does not renew itself. `ai-auth` warns you about 30 days before it runs out, counted
-  from `OPENCLAW_TOKEN_MINTED_DATE`.
+  from `CLAUDE_CODE_OAUTH_TOKEN_DATE`.
 - **ChatGPT** uses a sign-in stored inside OpenClaw, which renews itself.
 
 ### Alerts
@@ -185,7 +185,7 @@ About once a year, when `ai-auth` warns you:
 
 1. Run `claude setup-token` on a computer with a browser.
 2. In the console, open **automation**. Put the new token in
-   `CLAUDE_CODE_OAUTH_TOKEN` and today's date in `OPENCLAW_TOKEN_MINTED_DATE`.
+   `CLAUDE_CODE_OAUTH_TOKEN` and today's date in `CLAUDE_CODE_OAUTH_TOKEN_DATE`.
 3. **Save**, then **Redeploy**.
 
 ## Image versions

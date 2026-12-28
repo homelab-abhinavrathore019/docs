@@ -367,7 +367,7 @@ the tailnet pair (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`), `HOST_IP`,
 target branch and your own worktree), `TELEGRAM_ALLOWED_USER_ID` (your Telegram user ID),
 `AI_PROVIDERS` (`anthropic`, `openai` or both, comma-separated: the subscriptions
 OpenClaw uses), `TELEGRAM_ALERT_CHAT_ID` (where alerts go, usually the same; may be
-saved blank), `OPENCLAW_TOKEN_MINTED_DATE` (the day you made the Claude token; may be
+saved blank), `CLAUDE_CODE_OAUTH_TOKEN_DATE` (the day you made the Claude token; may be
 saved blank) and `GMAIL_ACCOUNTS` (the addresses the mail agent reads). The downloaders apps' API
 keys and qBittorrent's login are shared values `downloaders` uses too, and the gateway
 token is generated. The **Deploy missing** run waits only for these required values.
