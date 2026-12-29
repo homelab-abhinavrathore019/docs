@@ -157,7 +157,7 @@ keys from pick → route → channel → bot. See [Alerts](/docs/console/alerts/
 
 | Kind | What it is | Keys |
 |---|---|---|
-| `OPENCLAW_CHAT_SEND` | where you talk to the agents, and who may | `OPENCLAW_CHAT_SEND_*` |
+| `OPENCLAW_CHAT_SEND` | where you talk to the agents, and whose messages it answers | `OPENCLAW_CHAT_SEND_*` |
 | `GMAIL_DIGEST_SEND` | the `mail` agent's daily digest | `GMAIL_DIGEST_SEND_*` |
 | `SIGNIN_ALERTS_SEND` | `ai-auth`'s warnings (see [Alerts](#alerts)) | `SIGNIN_ALERTS_SEND_*` |
 
@@ -166,17 +166,17 @@ keys from pick → route → channel → bot. See [Alerts](/docs/console/alerts/
 The channel of the route `OPENCLAW_CHAT_SEND` picks decides everything about the chat:
 
 - **Its bot** is the one OpenClaw listens on.
-- **Its Answers messages from** is OpenClaw's allow list. The owner may always talk too.
+- **The channel's Answers messages from** is OpenClaw's allow list. The owner may always talk too.
   Anyone on the list can ask the agents to read your Gmail or push with the
   coder's GitHub token, so list only people you trust.
-- **Its Sends to** is where OpenClaw answers. A user: direct chats only. A group
+- **The channel's Sends to** is where OpenClaw answers. A user: direct chats only. A group
   (such as `-1001234567890`): that group too, for the same people, and direct
   chats keep working. A group and a topic: OpenClaw answers in that topic.
 - **Its answers** setting says whether OpenClaw answers every message in the
   group or only when tagged.
 
 The bot token is never written to disk: OpenClaw's config names it, and reads
-it from the container's environment at start. A Sends to that is not a chat id,
+it from the container's environment at start. A channel's **Sends to** that is not a chat id,
 a topic without a group or that is not a whole number from 1, an answers
 value other than `every` or `tagged`, or an allowed id that is not all digits
 turns the chat off, exactly as with no route: OpenClaw logs one line naming
@@ -187,7 +187,7 @@ digit-only id stops OpenClaw at start, with a `FATAL` line.
 
 ### `GMAIL_DIGEST_SEND`
 
-The digest goes to the Sends to of its route's channel, through that channel's
+The digest goes where its route's channel sends (the channel's **Sends to**), through that channel's
 bot. On every start, the digest job is pointed at the route, so a changed
 route needs only a **Redeploy**. With no route, the job is removed.
 
