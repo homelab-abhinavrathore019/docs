@@ -176,9 +176,14 @@ The channel of the route `OPENCLAW_CHAT_SEND` picks decides everything about the
   group or only when tagged.
 
 The bot token is never written to disk: OpenClaw's config names it, and reads
-it from the container's environment at start. A place, topic or answers value
-that cannot be right, or an allowed id that is not all digits, stops OpenClaw
-at start with a `FATAL` line naming the key.
+it from the container's environment at start. A place that is not a chat id,
+a topic without a group or that is not a whole number from 1, an answers
+value other than `every` or `tagged`, or an allowed id that is not all digits
+turns the chat off, exactly as with no route: OpenClaw logs one line naming
+the key, such as
+`[entrypoint] no route configured: OPENCLAW_CHAT_SEND is off (OPENCLAW_CHAT_SEND_TO is not a chat id)`,
+and keeps starting. Only an owner (`TELEGRAM_OWNER_USER_ID`) that is not one
+digit-only id stops OpenClaw at start, with a `FATAL` line.
 
 ### `GMAIL_DIGEST_SEND`
 

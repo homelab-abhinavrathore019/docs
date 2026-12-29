@@ -215,27 +215,35 @@ token.
 ## How a new service adds a kind
 
 A service that sends messages, or that people chat with, declares a kind by
-reading its own keys, named after it. For a service called `BACKUP_REPORT`:
+reading its own keys, named after it. The kind's name must end `_SEND`, so
+its keys never read like an ordinary `_TOKEN` value. For a backup report,
+the kind `BACKUP_REPORT_SEND`:
 
-1. In the stack's compose file, read `BACKUP_REPORT_APP`, `BACKUP_REPORT_TOKEN`,
-   and `BACKUP_REPORT_TO` (where it sends) and/or `BACKUP_REPORT_ALLOWED` (who
-   may talk to it). Add `BACKUP_REPORT_TOPIC` if it can post into a topic, and
-   `BACKUP_REPORT_ANSWERS` if it answers people.
+1. In the stack's compose file, read `BACKUP_REPORT_SEND_APP`,
+   `BACKUP_REPORT_SEND_TOKEN`, and `BACKUP_REPORT_SEND_TO` (where it sends)
+   and/or `BACKUP_REPORT_SEND_ALLOWED` (who may talk to it). Add
+   `BACKUP_REPORT_SEND_TOPIC` if it can post into a topic, and
+   `BACKUP_REPORT_SEND_ANSWERS` if it answers people. Read no other key that
+   starts with `BACKUP_REPORT_SEND_`.
 2. Write every one as `${KEY?KEY is required}`, so it may be blank. A
    container that only needs to know whether the kind is on may read
-   `${BACKUP_REPORT_TOKEN:+on}` instead of the token.
+   `${BACKUP_REPORT_SEND_TOKEN:+on}` instead of the token.
 3. In the service, treat the kind as on only when `_APP` is an app it knows,
    and the token and (for a sender) `_TO` are filled. Otherwise log one line,
-   `no route configured: BACKUP_REPORT is off (<reason>)`, and keep working.
-   Pass `_TOPIC`, when set, as the message thread.
+   `no route configured: BACKUP_REPORT_SEND is off (<reason>)`, and keep
+   working. Pass `_TOPIC`, when set, as the message thread.
 4. Add the keys to `.env.example` with placeholders, as for any key.
-5. Push. The stack's page shows a `BACKUP_REPORT` row set to **None**. To
-   show another name, rename the keys.
+5. Push. The stack's page shows a `BACKUP_REPORT_SEND` row set to **None**.
+   To show another name, rename the keys (the new name still ends `_SEND`).
 6. Pick a route on the row, **Save**, then **Redeploy** the stack.
 
 The console's compose check fails a stack that reads `<NAME>_APP` without
 `<NAME>_TOKEN` and at least one of `<NAME>_TO` and `<NAME>_ALLOWED`, or that
 reads any of them with a marker other than `?` (the `:+on` switch apart).
+It also fails a stack that reads `<X>_APP` together with another kind key of
+`<X>` (`<X>_TOKEN`, `_TO`, `_TOPIC`, `_ALLOWED` or `_ANSWERS`) when `<X>`
+does not end `_SEND`, and one that reads a key starting with a kind's name
+that is not one of its keys (such as `BACKUP_REPORT_SEND_FOO`).
 
 ## Where else it shows
 
