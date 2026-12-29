@@ -125,7 +125,7 @@ stack uses:
 - **Mail relay · None**: the stack chose nothing, or the kind has no
   default.
 
-A kind of message, such as Grafana alerts, is also one row, whose value is a
+A kind of message, such as `GRAFANA_ALERTS`, is also one row, whose value is a
 route pick: **None**, your routes, then **Add route…**. **Save** stores the
 pick, like any value. See
 [Alerts](/docs/console/alerts/#on-a-stacks-page).

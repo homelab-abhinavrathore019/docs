@@ -29,12 +29,12 @@ memory running low, a metrics target down, and a temperature sensor above 80 °C
 | `GRAFANA_ADMIN_USER` | Username of Grafana's admin account. |
 | `GRAFANA_ADMIN_PASSWORD` | Password of that account. |
 | `TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`, `GRAFANA_HTTPS_PORT` | Your NAS's tailnet name in two parts and Grafana's Caddy port (for example `20043`), all required shared values held by `networking` too. Compose builds the address you open Grafana at from them, such as `https://<your-nas>.<your-tailnet>.ts.net:<GRAFANA_HTTPS_PORT>/`, and Grafana builds its links from it. |
-| `GRAFANA_ALERTS_TOKEN` | Token of the bot that sends Grafana's alerts. Not typed: filled at Redeploy from the *Grafana alerts* route (see below). May be blank. |
+| `GRAFANA_ALERTS_TOKEN` | Token of the bot that sends Grafana's alerts. Not typed: filled at Redeploy from the route the `GRAFANA_ALERTS` row picks (see below). May be blank. |
 
-The *Grafana alerts* kind of message also fills `GRAFANA_ALERTS_APP`,
+The `GRAFANA_ALERTS` kind of message also fills `GRAFANA_ALERTS_APP`,
 `GRAFANA_ALERTS_TO` (the chat: a user's id or a group id) and
 `GRAFANA_ALERTS_TOPIC` (a topic in that group, or blank for the whole group).
-They show on the stack's page as one row, *Grafana alerts*, that picks a
+They show on the stack's page as one row, `GRAFANA_ALERTS`, that picks a
 named route, never as boxes.
 
 ## First-time setup
@@ -49,7 +49,7 @@ named route, never as boxes.
       as `-1001234567890`, with a topic if you like).
    3. In **Settings** → **Alerts** → **Routes**, add a route: a name, such
       as "Ops pager", and that channel.
-   4. On monitoring's page, pick that route on the *Grafana alerts* row (or
+   4. On monitoring's page, pick that route on the `GRAFANA_ALERTS` row (or
       use **Add route…** there for step 3), then **Save**.
    5. **Redeploy** the stack. It fills the keys from pick → route → channel
       → bot.
@@ -67,8 +67,8 @@ from files in the stack.
 
 ## Good to know
 
-- Telegram is optional. With no route (the line reads
-  **Grafana alerts · none**), the stack still deploys and monitoring keeps
+- Telegram is optional. With no route (the `GRAFANA_ALERTS` row set to
+  **None**), the stack still deploys and monitoring keeps
   working; the Telegram contact point is left out, so alerts run but are never
   sent. repo-sync logs one line,
   `no route configured: GRAFANA_ALERTS is off (GRAFANA_ALERTS_APP is blank)`.

@@ -90,7 +90,7 @@ Git credential fills `GITHUB_PAT`, a set of a kind you made fills that kind's
 keys. Those fields give way to one row per kind, which opens a side panel to
 choose. See [on a stack's page](/docs/console/credentials/#on-a-stacks-page).
 The keys of a kind of message (such as `GRAFANA_ALERTS_TOKEN`) give way to
-one row, *Grafana alerts*, that picks a route: **None**, your routes, or
+one row, `GRAFANA_ALERTS`, that picks a route: **None**, your routes, or
 **Add route…**. The pick is a change like any other, stored by **Save**. See
 [Alerts](/docs/console/alerts/#on-a-stacks-page).
 

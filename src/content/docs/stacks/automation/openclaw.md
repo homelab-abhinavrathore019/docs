@@ -161,7 +161,7 @@ keys from pick → route → channel → bot. See [Alerts](/docs/console/alerts/
 | `GMAIL_DIGEST` | the `mail` agent's daily digest | `GMAIL_DIGEST_*` |
 | `SIGNIN_ALERTS` | `ai-auth`'s warnings (see [Alerts](#alerts)) | `SIGNIN_ALERTS_*` |
 
-### OpenClaw chat is a channel
+### `OPENCLAW_CHAT` is a channel
 
 The channel of the route `OPENCLAW_CHAT` picks decides everything about the chat:
 
@@ -180,7 +180,7 @@ it from the container's environment at start. A place, topic or answers value
 that cannot be right, or an allowed id that is not all digits, stops OpenClaw
 at start with a `FATAL` line naming the key.
 
-### Gmail digest
+### `GMAIL_DIGEST`
 
 The digest goes to the place of its route's channel, through that channel's
 bot. On every start, the digest job is pointed at the route, so a changed

@@ -292,7 +292,7 @@ because Prometheus also reads Caddy's metrics.
 Fresh setup: set `HOMELAB_ROOT`, `HOST_IP` and the tailnet pair
 (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`); compose builds Grafana's address
 from the pair and `GRAFANA_HTTPS_PORT`. Grafana's admin password is generated.
-Grafana's alerts reach Telegram once monitoring's *Grafana alerts* row picks
+Grafana's alerts reach Telegram once monitoring's `GRAFANA_ALERTS` row picks
 a named route (a name and a channel, built in *Settings → Alerts → Routes*),
 is saved and redeployed; until then they stay off and the stack deploys as
 usual (see [Alerts](/docs/console/alerts/)).
