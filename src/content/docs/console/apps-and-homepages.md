@@ -510,6 +510,10 @@ for gethomepage v2.6.0; on any other version the widget panel says so.
 On *Groups*, open a group's **⋯** menu and choose **Homepage**. Pick one from
 the dropdown, or **None**, and choose **Save homepage**.
 
+To use a homepage that does not exist yet, choose **Add homepage…** at the end
+of the dropdown. *Add a homepage* opens on top; once it is added, it is picked
+here, and **Save homepage** saves the pick.
+
 - Picking a homepage that shows any widget asks for your code, because the
   group's people then see that widget's data. Picking **None** asks for no
   code.

@@ -110,9 +110,9 @@ super admin's reach over every group does not.
 **Add a group** opens from **Create** by the heading. Clicking the icon
 preview opens *Pick an icon* as a second panel on top; Escape or its × closes
 only the picker. You can also make a group without leaving the
-person you are working on: **New group…** at the end of the groups pick in
-*Add a person* or *Change groups*. Either way, a toast says *Added group* and
-its name.
+person you are working on: **Add group…** at the end of the groups pick in
+*Add a person*, or **New group** in *Change groups*. Either way, a toast says
+*Added group* and its name, and the new group is ticked.
 
 **A group's ⋯ menu:**
 
