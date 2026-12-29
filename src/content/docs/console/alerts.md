@@ -127,7 +127,7 @@ no code, and it is the order the stack pages list routes in.
 
 Each kind of message a stack makes is one row among its values, like any
 other value: its grip, its tick, its label (such as "AI sign-in alerts"),
-the hint `SIGNIN_ALERTS_*` under it, and a **route** pick: **None**, your
+the hint `SIGNIN_ALERTS_*` in the ⓘ beside its name, and a **route** pick: **None**, your
 routes, then **Add route…**.
 
 - Picking a route is a change on the page, like typing a value: the row
