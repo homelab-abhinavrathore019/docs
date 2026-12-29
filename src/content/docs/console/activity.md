@@ -104,7 +104,7 @@ change to how people sign in or what they see:
   user or channel, never a token or an id;
 - routes added, changed, deleted or reordered, naming the route and its
   channel, and each route a stack's Save picks or clears for a kind of
-  message, such as "AI sign-in alerts → Lab alerts on automation";
+  message, such as "SIGNIN_ALERTS → Lab alerts on automation";
 - a stack's chosen sets cleared when the stack is deleted and its values
   forgotten, each logged. Choosing a set on a stack's page is not logged here:
   it is a value change, shown in the stack's *History* like any other;

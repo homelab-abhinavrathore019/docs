@@ -126,8 +126,8 @@ no code, and it is the order the stack pages list routes in.
 ## On a stack's page
 
 Each kind of message a stack makes is one row among its values, like any
-other value: its grip, its tick, its label (such as "AI sign-in alerts"),
-the hint `SIGNIN_ALERTS_*` in the ⓘ beside its name, and a **route** pick: **None**, your
+other value: its grip, its tick, its name exactly as its keys spell it (such
+as `SIGNIN_ALERTS`), the hint `SIGNIN_ALERTS_*` in the ⓘ beside its name, and a **route** pick: **None**, your
 routes, then **Add route…**.
 
 - Picking a route is a change on the page, like typing a value: the row
@@ -146,10 +146,10 @@ The kind's keys never show as boxes and are never *Missing*.
 
 | Kind | Stack |
 |---|---|
-| AI sign-in alerts | automation: the sign-in checker, when a Claude or ChatGPT sign-in goes bad |
-| Gmail digest | automation: the mail agent's daily digest |
-| OpenClaw chat | automation: where you chat with OpenClaw, and who may |
-| Grafana alerts | monitoring: Grafana's alert rules |
+| `SIGNIN_ALERTS` | automation: the sign-in checker, when a Claude or ChatGPT sign-in goes bad |
+| `GMAIL_DIGEST` | automation: the mail agent's daily digest |
+| `OPENCLAW_CHAT` | automation: where you chat with OpenClaw, and who may |
+| `GRAFANA_ALERTS` | monitoring: Grafana's alert rules |
 
 ### Where kinds come from
 
@@ -159,8 +159,8 @@ compose file: a stack whose compose reads `<NAME>_APP` declares the kind
 time the stack page reads it. A kind the file stops reading loses its row,
 and its pick is dropped at the next Save.
 
-A kind's label is its name in plain words (`GMAIL_DIGEST` is "Gmail digest"),
-unless the stack's code gives a nicer one.
+A kind is shown everywhere exactly as its keys spell it (`GMAIL_DIGEST`), like
+any value's name. To show it differently, rename its keys.
 
 ### None means off
 
@@ -237,13 +237,13 @@ reads any of them with a marker other than `?` (the `:+on` switch apart).
 ## Where else it shows
 
 - *Settings* → **AI sign-ins** names the channel sign-in alerts go to
-  (*Sign-in alerts go to Lab chat.*), or says automation picks no route for
+  (*SIGNIN_ALERTS go to Lab chat.*), or says automation picks no route for
   them, with a **Pick route** link to automation's page. See
   [AI sign-ins](/docs/stacks/automation/openclaw/#ai-sign-ins).
 - Adding, changing and deleting bots, users, channels and routes are logged
   on [Activity](/docs/console/activity/) → *Sign-ins*, naming the bot, user,
   channel or route, never a token or an id. So is reordering the routes, and
-  each pick a stack's Save changes, as "AI sign-in alerts → Lab alerts on
+  each pick a stack's Save changes, as "SIGNIN_ALERTS → Lab alerts on
   automation".
 - [Backups](/docs/console/backups/) carry the bots, users, channels, routes
   and each stack's picks, tokens included.

@@ -386,8 +386,8 @@ deploys without them; the OpenClaw features that use them (Claude, Google,
 GitHub) won't work until they are set.
 
 Telegram needs nothing typed on the stack. Automation reads three kinds of
-message, each a row on its page that picks a route: *AI sign-in alerts*,
-*Gmail digest* and *OpenClaw chat*. To turn them on:
+message, each a row on its page that picks a route: `SIGNIN_ALERTS`,
+`GMAIL_DIGEST` and `OPENCLAW_CHAT`. To turn them on:
 
 1. In *Settings* → *Alerts* → *Telegram*, add yourself on **Users**, your bot
    on **Bots**, and a channel on **Channels**: the bot, the place (you, or a

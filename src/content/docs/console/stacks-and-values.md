@@ -1033,7 +1033,7 @@ from its compose file, as on every stack. The Claude and ChatGPT sign-ins are in
   provider on. As with any value, **Save** stores it and **Redeploy** sends
   it.
 - **Kinds of message** are rows among the values, one per kind automation
-  reads: *AI sign-in alerts*, *Gmail digest* and *OpenClaw chat*, each
+  reads: `SIGNIN_ALERTS`, `GMAIL_DIGEST` and `OPENCLAW_CHAT`, each
   picking a route (**None**, your routes, or **Add route…**). Routes are
   built in Settings → Alerts → Routes. The only other Telegram pick on the
   page is the **owner** (`TELEGRAM_OWNER_USER_ID`), one user by name; see
