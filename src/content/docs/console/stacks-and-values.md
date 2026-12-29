@@ -89,8 +89,8 @@ A few values come from a **set** kept in Settings rather than being typed: a
 Git credential fills `GITHUB_PAT`, a set of a kind you made fills that kind's
 keys. Those fields give way to one row per kind, which opens a side panel to
 choose. See [on a stack's page](/docs/console/credentials/#on-a-stacks-page).
-The keys of a kind of message (such as `GRAFANA_ALERTS_TOKEN`) give way to
-one row, `GRAFANA_ALERTS`, that picks a route: **None**, your routes, or
+The keys of a kind of message (such as `GRAFANA_ALERTS_SEND_TOKEN`) give way to
+one row, `GRAFANA_ALERTS_SEND`, that picks a route: **None**, your routes, or
 **Add route…**. The pick is a change like any other, stored by **Save**. See
 [Alerts](/docs/console/alerts/#on-a-stacks-page).
 
@@ -1033,7 +1033,7 @@ from its compose file, as on every stack. The Claude and ChatGPT sign-ins are in
   provider on. As with any value, **Save** stores it and **Redeploy** sends
   it.
 - **Kinds of message** are rows among the values, one per kind automation
-  reads: `SIGNIN_ALERTS`, `GMAIL_DIGEST` and `OPENCLAW_CHAT`, each
+  reads: `SIGNIN_ALERTS_SEND`, `GMAIL_DIGEST_SEND` and `OPENCLAW_CHAT_SEND`, each
   picking a route (**None**, your routes, or **Add route…**). Routes are
   built in Settings → Alerts → Routes. The only other Telegram pick on the
   page is the **owner** (`TELEGRAM_OWNER_USER_ID`), one user by name; see

@@ -292,7 +292,7 @@ because Prometheus also reads Caddy's metrics.
 Fresh setup: set `HOMELAB_ROOT`, `HOST_IP` and the tailnet pair
 (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`); compose builds Grafana's address
 from the pair and `GRAFANA_HTTPS_PORT`. Grafana's admin password is generated.
-Grafana's alerts reach Telegram once monitoring's `GRAFANA_ALERTS` row picks
+Grafana's alerts reach Telegram once monitoring's `GRAFANA_ALERTS_SEND` row picks
 a named route (a name and a channel, built in *Settings → Alerts → Routes*),
 is saved and redeployed; until then they stay off and the stack deploys as
 usual (see [Alerts](/docs/console/alerts/)).
@@ -386,8 +386,8 @@ deploys without them; the OpenClaw features that use them (Claude, Google,
 GitHub) won't work until they are set.
 
 Telegram needs nothing typed on the stack. Automation reads three kinds of
-message, each a row on its page that picks a route: `SIGNIN_ALERTS`,
-`GMAIL_DIGEST` and `OPENCLAW_CHAT`. To turn them on:
+message, each a row on its page that picks a route: `SIGNIN_ALERTS_SEND`,
+`GMAIL_DIGEST_SEND` and `OPENCLAW_CHAT_SEND`. To turn them on:
 
 1. In *Settings* → *Alerts* → *Telegram*, add yourself on **Users**, your bot
    on **Bots**, and a channel on **Channels**: the bot, the place (you, or a

@@ -35,7 +35,7 @@ message no other agent takes.
   with Authentik. It asks for the gateway token (`OPENCLAW_GATEWAY_TOKEN`) the first
   time.
 - Telegram: message the bot of the channel behind the route automation picks
-  for `OPENCLAW_CHAT`, from an
+  for `OPENCLAW_CHAT_SEND`, from an
   account in that channel's who may talk, or from the owner's
   (`TELEGRAM_OWNER_USER_ID`). See [Telegram](#telegram).
 - The gateway is also published on the LAN at `http://<your-nas>:<OPENCLAW_HOST_PORT>`.
@@ -157,13 +157,13 @@ keys from pick → route → channel → bot. See [Alerts](/docs/console/alerts/
 
 | Kind | What it is | Keys |
 |---|---|---|
-| `OPENCLAW_CHAT` | where you talk to the agents, and who may | `OPENCLAW_CHAT_*` |
-| `GMAIL_DIGEST` | the `mail` agent's daily digest | `GMAIL_DIGEST_*` |
-| `SIGNIN_ALERTS` | `ai-auth`'s warnings (see [Alerts](#alerts)) | `SIGNIN_ALERTS_*` |
+| `OPENCLAW_CHAT_SEND` | where you talk to the agents, and who may | `OPENCLAW_CHAT_SEND_*` |
+| `GMAIL_DIGEST_SEND` | the `mail` agent's daily digest | `GMAIL_DIGEST_SEND_*` |
+| `SIGNIN_ALERTS_SEND` | `ai-auth`'s warnings (see [Alerts](#alerts)) | `SIGNIN_ALERTS_SEND_*` |
 
-### `OPENCLAW_CHAT` is a channel
+### `OPENCLAW_CHAT_SEND` is a channel
 
-The channel of the route `OPENCLAW_CHAT` picks decides everything about the chat:
+The channel of the route `OPENCLAW_CHAT_SEND` picks decides everything about the chat:
 
 - **Its bot** is the one OpenClaw listens on.
 - **Its who may talk** is OpenClaw's allow list. The owner may always talk too.
@@ -180,7 +180,7 @@ it from the container's environment at start. A place, topic or answers value
 that cannot be right, or an allowed id that is not all digits, stops OpenClaw
 at start with a `FATAL` line naming the key.
 
-### `GMAIL_DIGEST`
+### `GMAIL_DIGEST_SEND`
 
 The digest goes to the place of its route's channel, through that channel's
 bot. On every start, the digest job is pointed at the route, so a changed
@@ -190,14 +190,14 @@ route needs only a **Redeploy**. With no route, the job is removed.
 
 A kind with no route is off. OpenClaw keeps working and logs one line for it,
 for example
-`[entrypoint] no route configured: GMAIL_DIGEST is off (GMAIL_DIGEST_TO is blank)`.
-With `OPENCLAW_CHAT` set to **None**, the agents still answer in the web interface.
+`[entrypoint] no route configured: GMAIL_DIGEST_SEND is off (GMAIL_DIGEST_SEND_TO is blank)`.
+With `OPENCLAW_CHAT_SEND` set to **None**, the agents still answer in the web interface.
 
 ## First-time setup
 
 1. Deploy the stack and wait for the container to show **healthy**. The first start
    takes several minutes.
-2. Route `OPENCLAW_CHAT` to a channel (see [Telegram](#telegram)), **Redeploy**,
+2. Route `OPENCLAW_CHAT_SEND` to a channel (see [Telegram](#telegram)), **Redeploy**,
    then message that channel's bot in Telegram. It should answer.
 3. **Sign in to the AI subscriptions** in the console, in **Settings → AI sign-ins**:
    [Sign in to Claude](#sign-in-to-claude) and, if OpenClaw should use it,
@@ -235,10 +235,10 @@ the gateway's models probe.
 
 `ai-auth` sends one Telegram message each time a sign-in OpenClaw was using breaks:
 expired, expiring (under 30 days left), or sign in again. If the same bad state lasts
-24 hours, it sends again. It sends to the channel of the route `SIGNIN_ALERTS`
+24 hours, it sends again. It sends to the channel of the route `SIGNIN_ALERTS_SEND`
 picks, through that channel's bot, so alerts still arrive while the OpenClaw gateway is
 down. With no route it sends nothing, and logs
-`[ai-auth] no route configured: SIGNIN_ALERTS is off (…)`. A disabled provider is
+`[ai-auth] no route configured: SIGNIN_ALERTS_SEND is off (…)`. A disabled provider is
 never alerted on, and neither is one that was never signed in: *Not signed in* sends
 nothing, and signing in for the first time sends nothing either.
 
@@ -257,8 +257,8 @@ the AI subscriptions. It has one row for Claude and one for ChatGPT. Each row ha
 - Open the row to sign in: for Claude, the token form; for ChatGPT, **Connect**
   (both below).
 
-One line names the channel sign-in alerts go to (*SIGNIN_ALERTS go to Lab
-chat.*), or says *SIGNIN_ALERTS go nowhere: automation picks no route for them.*,
+One line names the channel sign-in alerts go to (*SIGNIN_ALERTS_SEND go to Lab
+chat.*), or says *SIGNIN_ALERTS_SEND go nowhere: automation picks no route for them.*,
 with **Pick route**, a link to automation's page. It shows even while OpenClaw
 cannot be asked.
 
