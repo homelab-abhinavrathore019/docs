@@ -9,8 +9,8 @@ sidebar:
 ## What this stack is for
 
 One place to see how the lab is doing. It collects metrics from the NAS and every
-container, keeps every container's logs, and shows both in Grafana, with a
-ready-made dashboard and a few alerts that can be sent to Telegram.
+container, keeps every container's logs, and shows both in Grafana, with
+ready-made dashboards and a few alerts that can be sent to Telegram.
 
 Grafana is the only part you open day to day. The rest work behind it.
 

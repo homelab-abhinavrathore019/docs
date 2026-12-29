@@ -9,7 +9,7 @@ sidebar:
 
 Prometheus collects numbers every 15 seconds from the NAS, every container,
 Loki, Alloy, Caddy and itself, and stores them. Grafana reads them from here for
-its dashboard and alerts.
+its dashboards and alerts.
 
 ## Reach it
 

@@ -23,6 +23,7 @@ No page of its own. It serves the lab's HTTPS addresses, for example:
 
 It also publishes Prometheus metrics on the LAN at
 `http://<your-nas>:<CADDY_METRICS_HOST_PORT>/metrics`, for the monitoring stack.
+The metrics are labelled per site, and feed Grafana's **Lab — sites** dashboard.
 
 ## Before you deploy
 

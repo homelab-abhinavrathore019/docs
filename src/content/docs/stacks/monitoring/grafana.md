@@ -8,9 +8,15 @@ sidebar:
 ## What it does
 
 Grafana is where you look at the lab. It comes with Prometheus (metrics) and Loki
-(logs) already connected, a dashboard called **Lab — containers and drives**, and
-five alert rules: a volume over 85% full, the NAS stalled waiting on its disks,
-memory running low, a metrics target down, and a temperature sensor above 80 °C.
+(logs) already connected, two dashboards, and five alert rules: a volume over
+85% full, the NAS stalled waiting on its disks, memory running low, a metrics
+target down, and a temperature sensor above 80 °C.
+
+- **Lab — containers and drives**: how the NAS and each container are doing.
+- **Lab — sites**: for each site behind Caddy, requests per second, the share
+  answered with client errors (4xx) and server errors (5xx), and how long
+  requests take (p50 and p95). A site returning errors looks different from one
+  nobody is using.
 
 ## Reach it
 
@@ -40,7 +46,7 @@ named route, never as boxes.
 ## First-time setup
 
 1. Open Grafana and sign in with the admin account above.
-2. Open **Dashboards** and then **Lab — containers and drives**.
+2. Open **Dashboards** and then **Lab — containers and drives** or **Lab — sites**.
 3. To get alerts on your phone, route them to a Telegram channel:
    1. Make a bot with Telegram's BotFather.
    2. In **Settings** → **Alerts** → **Telegram**, add yourself on **Users**
@@ -56,13 +62,13 @@ named route, never as boxes.
 
    See [Alerts](/docs/console/alerts/).
 
-Nothing else is needed: the data sources, dashboard and alert rules are set up
+Nothing else is needed: the data sources, dashboards and alert rules are set up
 from files in the stack.
 
 ## Check it works
 
 - **Connections → Data sources** lists Prometheus and Loki. Use **Test** on each.
-- The lab dashboard shows data in its panels.
+- The lab dashboards show data in their panels.
 - **Explore → Loki** returns recent log lines from your containers.
 
 ## Good to know
@@ -78,4 +84,4 @@ from files in the stack.
   shows **changed, not redeployed**. Grafana keeps the old values until you
   redeploy.
 - Dashboards you build in the UI are kept across redeploys. The provided data
-  sources and the lab dashboard are reset from the stack's files on each deploy.
+  sources and the lab dashboards are reset from the stack's files on each deploy.
