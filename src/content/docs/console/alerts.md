@@ -1,6 +1,6 @@
 ---
 title: Alerts
-description: The bots, people, channels and routes in Settings, and how each stack picks a route for every kind of message it makes.
+description: The bots, people, groups, channels and routes in Settings, and how each stack picks a route for every kind of message it makes.
 sidebar:
   order: 7
 ---
@@ -17,6 +17,7 @@ Settings → Alerts
 ├─ Telegram          one row per messaging app
 │   ├─ Bots          name, token
 │   ├─ Users         name, Telegram id
+│   ├─ Groups        name, Telegram group id, topics
 │   └─ Channels      a bot, Sends to, Answers messages from, how it answers
 └─ Routes            a name and a channel
 
@@ -25,13 +26,14 @@ Stack page
 ```
 
 **Telegram** is the only app today. Discord or WhatsApp would each be a row
-of their own, with the same three tabs.
+of their own, with the same four tabs.
 
 ## Settings → Alerts → Telegram
 
-The **Telegram** row (`#settings/telegram`) opens a side panel with three
-tabs, **Bots**, **Users** and **Channels**. Each tab is a list with its own
-button: **Add bot**, **Add user** or **Add channel**. Opening or adding one
+The **Telegram** row (`#settings/telegram`) opens a side panel with four
+tabs, **Bots**, **Users**, **Groups** and **Channels**. Each tab is a list
+with its own button: **Add bot**, **Add user**, **Add group** or **Add
+channel**. Opening or adding one
 opens its form in a second panel on top. Creating, editing and deleting ask
 for a code from your authenticator, and every outcome is said in a toast.
 
@@ -45,6 +47,23 @@ answers.
   @userinfobot in Telegram.
 
 A user's name can't look like a group id.
+
+### Groups
+
+A group is a Telegram group chat the bots post in, saved once so every
+channel can pick it by name:
+
+- a **name**, yours to choose, such as "Lab team";
+- its **Telegram group id**, which starts with `-100`, such as
+  `-1001234567890`. No two groups can share one;
+- its **Topics**, if the group has any: each a name ("Alerts") and its
+  number in the group (a whole number from 1), in your order. Drag a topic
+  by its grip, remove it with its ×, add one with **Add topic**. No two
+  topics can share a name or a number.
+
+The list shows each group's name, how many topics it has, its id, and the
+channels sending to it. Changing a group's id or a topic's number is picked
+up by every channel that uses it.
 
 ### Bots
 
@@ -64,11 +83,13 @@ A channel is where a bot posts messages. **Add channel** asks for:
 
 - a **name**, unique within Telegram, such as "Lab chat" or "Ops";
 - a **bot**, the one that sends and listens here;
-- **Sends to**, where the bot posts messages: one user (a direct chat), a
-  group id typed in (a Telegram group id starts with `-100`, such as
-  `-1001234567890`), or a group and a topic number (a whole number from 1)
-  for one topic of a group;
-- **Answers messages from**: users, in your order (drag to reorder), added
+- **Sends to**, where the bot posts messages, picked from two lists:
+  **Chats** (your saved users, for a direct chat), ending with **Add
+  chat…**, and **Groups** (your saved groups), ending with **Add group…**.
+  Nothing is typed in;
+- **Topic**, shown once a group is picked: **None** for the whole group (the
+  default), one of the group's topics, or **Add topic…**;
+- **Answers messages from**: users (never groups), in your order (drag to reorder), added
   from the box that reads **+ Add a person…**. It may be nobody. Only a chat
   agent such as `OPENCLAW_CHAT_SEND` uses it; alerts ignore it. Each person
   has an **Owner** tick: tick any number of them, or none, for the people
@@ -77,20 +98,22 @@ A channel is where a bot posts messages. **Add channel** asks for:
 - **answers**: every message, or only when tagged (the default). Again, only
   for a channel people chat in.
 
-The form shows the bot and users by name but stores them by id, so renaming
-a bot or a user changes nothing else.
+The form shows the bot, users, groups and topics by name but stores them by
+id, so renaming one changes nothing else.
 
 ### Adding the level above from a picker
 
-Every picker that needs a bot, a user, a channel or a route is the same
-dropdown: **None** (where nothing is allowed), the items, then, under a rule,
-an action to add one: **Add bot…**, **Add user…**, **Add channel…** or
-**Add route…**. With nothing to pick yet it is still that dropdown: it opens
-to **None** (where None is allowed) and the Add action, with no line or
-button beside it.
+Every picker that needs a bot, a user, a group, a topic, a channel or a
+route is the same dropdown: **None** (where nothing is allowed), the items,
+then, under a rule, an action to add one: **Add bot…**, **Add chat…**,
+**Add group…**, **Add topic…**, **Add user…**, **Add channel…** or **Add
+route…**. With nothing to pick yet it is still that dropdown: it opens to
+**None** (where None is allowed) and the Add action, with no line or button
+beside it.
 
 The action opens that thing's own form in a side panel on top of the one
-you are in. **Save** closes it and picks the new item, keeping the rest of
+you are in. **Add chat…** opens the Add user form; **Add topic…** opens the
+picked group's form with a new topic ready to fill in. **Save** closes it and picks the new item, keeping the rest of
 what you typed. **Cancel** changes nothing. You are never taken to another
 screen.
 
@@ -101,6 +124,8 @@ uses it:
 
 - a bot a channel talks through;
 - a user a channel names, in its Sends to or Answers messages from;
+- a group a channel sends to; in the group's form, a topic a channel sends
+  to keeps its × greyed the same way;
 - a channel a route uses;
 - a route a stack picks.
 
@@ -185,7 +210,8 @@ A kind with no route picked is off:
 When what a row's route would send differs from what the stack was last
 sent, the row carries an amber **changed, not redeployed** tag. That happens
 when the pick changes, or the route's channel, its bot, its token, its Sends
-to, its Answers messages from or its Owner ticks change. A change to a route shows the tag on every stack
+to (a group's id or a topic's number included), its Answers messages from or
+its Owner ticks change. A change to a route shows the tag on every stack
 that picks it. **Redeploy** (or Pull & redeploy, Apply, Deploy missing)
 sends the new values and clears the tag.
 
@@ -198,8 +224,8 @@ and fills each kind's keys:
 |---|---|
 | `<NAME>_APP` | the channel's app: `telegram` |
 | `<NAME>_TOKEN` | the channel's bot's token |
-| `<NAME>_TO` | the channel's Sends to: the user's id, or the group id |
-| `<NAME>_TOPIC` | the topic number, or blank for the whole chat |
+| `<NAME>_TO` | the channel's Sends to: the user's id, or the saved group's id |
+| `<NAME>_TOPIC` | the picked topic's number, or blank for the whole chat |
 | `<NAME>_ALLOWED` | the ids in its Answers messages from, comma-separated, in order |
 | `<NAME>_ANSWERS` | `every` or `tagged` |
 | `<NAME>_OWNERS` | the ids of the people ticked **Owner**, comma-separated, in order |
@@ -259,10 +285,10 @@ that is not one of its keys (such as `BACKUP_REPORT_SEND_FOO`).
   (*SIGNIN_ALERTS_SEND go to Lab chat.*), or says automation picks no route for
   them, with a **Pick route** link to automation's page. See
   [AI sign-ins](/docs/stacks/automation/openclaw/#ai-sign-ins).
-- Adding, changing and deleting bots, users, channels and routes are logged
-  on [Activity](/docs/console/activity/) → *Sign-ins*, naming the bot, user,
-  channel or route, never a token or an id. So is reordering the routes, and
+- Adding, changing and deleting bots, users, groups, channels and routes are
+  logged on [Activity](/docs/console/activity/) → *Sign-ins*, naming the bot,
+  user, group, channel or route, never a token or an id. So is reordering the routes, and
   each pick a stack's Save changes, as "SIGNIN_ALERTS_SEND → Lab alerts on
   automation".
-- [Backups](/docs/console/backups/) carry the bots, users, channels, routes
-  and each stack's picks, tokens included.
+- [Backups](/docs/console/backups/) carry the bots, users, groups, channels,
+  routes and each stack's picks, tokens included.
