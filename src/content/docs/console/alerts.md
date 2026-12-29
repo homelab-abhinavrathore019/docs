@@ -226,8 +226,8 @@ reading its own keys, named after it. For a service called `BACKUP_REPORT`:
    `no route configured: BACKUP_REPORT is off (<reason>)`, and keep working.
    Pass `_TOPIC`, when set, as the message thread.
 4. Add the keys to `.env.example` with placeholders, as for any key.
-5. Push. The stack's page shows a "Backup report" row set to **None**. For a
-   nicer label, add one to the stack's draft in the console's code.
+5. Push. The stack's page shows a `BACKUP_REPORT` row set to **None**. To
+   show another name, rename the keys.
 6. Pick a route on the row, **Save**, then **Redeploy** the stack.
 
 The console's compose check fails a stack that reads `<NAME>_APP` without
