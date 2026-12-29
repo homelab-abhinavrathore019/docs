@@ -390,8 +390,9 @@ message, each a row on its page that picks a route: `SIGNIN_ALERTS_SEND`,
 `GMAIL_DIGEST_SEND` and `OPENCLAW_CHAT_SEND`. To turn them on:
 
 1. In *Settings* → *Alerts* → *Telegram*, add yourself on **Users**, your bot
-   on **Bots**, and a channel on **Channels**: the bot, the place (you, or a
-   group such as `-1001234567890`), and who may talk to OpenClaw.
+   on **Bots**, and a channel on **Channels**: the bot, **Sends to** (you, or a
+   group such as `-1001234567890`), and **Answers messages from** (who may
+   chat with OpenClaw).
 2. In *Settings* → *Alerts* → **Routes**, add a named route: a name, such as
    "Lab alerts", and that channel.
 3. On automation's page, pick that route on each kind's row (or use **Add

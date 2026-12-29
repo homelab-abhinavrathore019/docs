@@ -17,7 +17,7 @@ Settings → Alerts
 ├─ Telegram          one row per messaging app
 │   ├─ Bots          name, token
 │   ├─ Users         name, Telegram id
-│   └─ Channels      a bot, a place, who may talk, how it answers
+│   └─ Channels      a bot, Sends to, Answers messages from, how it answers
 └─ Routes            a name and a channel
 
 Stack page
@@ -37,7 +37,8 @@ for a code from your authenticator, and every outcome is said in a toast.
 
 ### Users
 
-A user is a person: someone a channel sends to, or who may talk to OpenClaw.
+A user is a person: someone a channel sends to, or whose messages OpenClaw
+answers.
 
 - a **name**, as the console shows them, such as "Me";
 - their **Telegram id**, a number such as `123456789`. Get yours from
@@ -59,15 +60,17 @@ only through the channels that name it.
 
 ### Channels
 
-A channel is a place a bot talks in. **Add channel** asks for:
+A channel is where a bot posts messages. **Add channel** asks for:
 
 - a **name**, unique within Telegram, such as "Lab chat" or "Ops";
 - a **bot**, the one that sends and listens here;
-- a **place**: one user (a direct chat), a group id typed in (a Telegram
-  group id starts with `-100`, such as `-1001234567890`), or a group and a
-  topic number (a whole number from 1) for one topic of a group;
-- **who may talk**: users, in your order (drag to reorder). It may be nobody.
-  This matters only for a channel people chat in, such as OpenClaw's;
+- **Sends to**, where the bot posts messages: one user (a direct chat), a
+  group id typed in (a Telegram group id starts with `-100`, such as
+  `-1001234567890`), or a group and a topic number (a whole number from 1)
+  for one topic of a group;
+- **Answers messages from**: users, in your order (drag to reorder), added
+  from the box that reads **+ Add a person…**. It may be nobody. Only a chat
+  agent such as `OPENCLAW_CHAT_SEND` uses it; alerts ignore it;
 - **answers**: every message, or only when tagged (the default). Again, only
   for a channel people chat in.
 
@@ -94,7 +97,7 @@ Nothing in use can be deleted. Delete is greyed, and hovering it names what
 uses it:
 
 - a bot a channel talks through;
-- a user a channel names, as its place or in who may talk, or a user a stack
+- a user a channel names, in its Sends to or Answers messages from, or a user a stack
   picks (automation's owner);
 - a channel a route uses;
 - a route a stack picks.
@@ -148,7 +151,7 @@ The kind's keys never show as boxes and are never *Missing*.
 |---|---|
 | `SIGNIN_ALERTS_SEND` | automation: the sign-in checker, when a Claude or ChatGPT sign-in goes bad |
 | `GMAIL_DIGEST_SEND` | automation: the mail agent's daily digest |
-| `OPENCLAW_CHAT_SEND` | automation: where you chat with OpenClaw, and who may |
+| `OPENCLAW_CHAT_SEND` | automation: where you chat with OpenClaw, and whose messages it answers |
 | `GRAFANA_ALERTS_SEND` | monitoring: Grafana's alert rules |
 
 ### Where kinds come from
@@ -179,8 +182,8 @@ A kind with no route picked is off:
 
 When what a row's route would send differs from what the stack was last
 sent, the row carries an amber **changed, not redeployed** tag. That happens
-when the pick changes, or the route's channel, its bot, its token, its place
-or who may talk changes. A change to a route shows the tag on every stack
+when the pick changes, or the route's channel, its bot, its token, its Sends
+to or Answers messages from changes. A change to a route shows the tag on every stack
 that picks it. **Redeploy** (or Pull & redeploy, Apply, Deploy missing)
 sends the new values and clears the tag.
 
@@ -193,9 +196,9 @@ and fills each kind's keys:
 |---|---|
 | `<NAME>_APP` | the channel's app: `telegram` |
 | `<NAME>_TOKEN` | the channel's bot's token |
-| `<NAME>_TO` | the channel's place: the user's id, or the group id |
+| `<NAME>_TO` | the channel's Sends to: the user's id, or the group id |
 | `<NAME>_TOPIC` | the topic number, or blank for the whole chat |
-| `<NAME>_ALLOWED` | the ids of who may talk, comma-separated, in order |
+| `<NAME>_ALLOWED` | the ids in its Answers messages from, comma-separated, in order |
 | `<NAME>_ANSWERS` | `every` or `tagged` |
 
 With no route picked, every one is sent blank. A value typed for one of
@@ -205,10 +208,10 @@ these keys is never sent.
 
 Automation also picks **`TELEGRAM_OWNER_USER_ID`**, one user by name. Only
 they get OpenClaw's owner-only commands, and they may always chat with
-OpenClaw, even when left out of the chat channel's who may talk. Choosing
+OpenClaw, even when left out of the chat channel's Answers messages from. Choosing
 the owner is a draft change: **Save** stores it, **Redeploy** sends it.
 
-Keep the chat channel's who may talk short on purpose: anyone in it can ask
+Keep the chat channel's Answers messages from short on purpose: anyone in it can ask
 OpenClaw's agents to read the owner's Gmail and push with the owner's GitHub
 token.
 
@@ -221,7 +224,7 @@ the kind `BACKUP_REPORT_SEND`:
 
 1. In the stack's compose file, read `BACKUP_REPORT_SEND_APP`,
    `BACKUP_REPORT_SEND_TOKEN`, and `BACKUP_REPORT_SEND_TO` (where it sends)
-   and/or `BACKUP_REPORT_SEND_ALLOWED` (who may talk to it). Add
+   and/or `BACKUP_REPORT_SEND_ALLOWED` (whose messages it answers). Add
    `BACKUP_REPORT_SEND_TOPIC` if it can post into a topic, and
    `BACKUP_REPORT_SEND_ANSWERS` if it answers people. Read no other key that
    starts with `BACKUP_REPORT_SEND_`.

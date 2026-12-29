@@ -36,7 +36,7 @@ message no other agent takes.
   time.
 - Telegram: message the bot of the channel behind the route automation picks
   for `OPENCLAW_CHAT_SEND`, from an
-  account in that channel's who may talk, or from the owner's
+  account in that channel's Answers messages from, or from the owner's
   (`TELEGRAM_OWNER_USER_ID`). See [Telegram](#telegram).
 - The gateway is also published on the LAN at `http://<your-nas>:<OPENCLAW_HOST_PORT>`.
 
@@ -75,7 +75,7 @@ Core:
   **Alerts** → **Telegram** → **Users** (each a name and a Telegram id such as
   `123456789`; ask @userinfobot for yours). Only the owner gets owner-only
   commands (such as `/model -a`), and the owner may always talk to OpenClaw, even
-  when left out of the chat channel's who may talk. An owner that is not exactly
+  when left out of the chat channel's Answers messages from. An owner that is not exactly
   one id stops OpenClaw at start: its log names the value to fix.
 - `PUID`, `PGID`: the NAS user and group the container runs as.
 - `TZ`: your time zone. `HOMELAB_ROOT`: the folder on the NAS that holds app data.
@@ -166,17 +166,17 @@ keys from pick → route → channel → bot. See [Alerts](/docs/console/alerts/
 The channel of the route `OPENCLAW_CHAT_SEND` picks decides everything about the chat:
 
 - **Its bot** is the one OpenClaw listens on.
-- **Its who may talk** is OpenClaw's allow list. The owner may always talk too.
+- **Its Answers messages from** is OpenClaw's allow list. The owner may always talk too.
   Anyone on the list can ask the agents to read your Gmail or push with the
   coder's GitHub token, so list only people you trust.
-- **Its place** is where OpenClaw answers. A user: direct chats only. A group
+- **Its Sends to** is where OpenClaw answers. A user: direct chats only. A group
   (such as `-1001234567890`): that group too, for the same people, and direct
   chats keep working. A group and a topic: OpenClaw answers in that topic.
 - **Its answers** setting says whether OpenClaw answers every message in the
   group or only when tagged.
 
 The bot token is never written to disk: OpenClaw's config names it, and reads
-it from the container's environment at start. A place that is not a chat id,
+it from the container's environment at start. A Sends to that is not a chat id,
 a topic without a group or that is not a whole number from 1, an answers
 value other than `every` or `tagged`, or an allowed id that is not all digits
 turns the chat off, exactly as with no route: OpenClaw logs one line naming
@@ -187,7 +187,7 @@ digit-only id stops OpenClaw at start, with a `FATAL` line.
 
 ### `GMAIL_DIGEST_SEND`
 
-The digest goes to the place of its route's channel, through that channel's
+The digest goes to the Sends to of its route's channel, through that channel's
 bot. On every start, the digest job is pointed at the route, so a changed
 route needs only a **Redeploy**. With no route, the job is removed.
 
@@ -220,7 +220,7 @@ means signing in again.
 - In Portainer, `openclaw` shows **healthy**.
 - The web interface loads after the Authentik sign-in.
 - The chat channel's bot answers you in Telegram, and ignores any account not
-  in its who may talk.
+  in its Answers messages from.
 - `/model status` in Telegram shows the model in use.
 - In the console, **Settings → AI sign-ins** shows each enabled provider as
   **Signed in**. **Check** asks OpenClaw again.

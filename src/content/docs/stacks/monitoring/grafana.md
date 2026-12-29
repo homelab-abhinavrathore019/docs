@@ -45,7 +45,7 @@ named route, never as boxes.
    1. Make a bot with Telegram's BotFather.
    2. In **Settings** → **Alerts** → **Telegram**, add yourself on **Users**
       (your Telegram id, such as `123456789`), the bot on **Bots**, and a
-      channel on **Channels**: that bot, and a place (you, or a group id such
+      channel on **Channels**: that bot, and **Sends to** (you, or a group id such
       as `-1001234567890`, with a topic if you like).
    3. In **Settings** → **Alerts** → **Routes**, add a route: a name, such
       as "Ops pager", and that channel.
@@ -74,7 +74,7 @@ from files in the stack.
   `no route configured: GRAFANA_ALERTS_SEND is off (GRAFANA_ALERTS_SEND_APP is blank)`.
   That looks just like "nothing has fired", so route the kind if you want
   alerts.
-- When the route moves, or its channel's bot, token or place changes, the line
+- When the route moves, or its channel's bot, token or Sends to changes, the line
   shows **changed, not redeployed**. Grafana keeps the old values until you
   redeploy.
 - Dashboards you build in the UI are kept across redeploys. The provided data
