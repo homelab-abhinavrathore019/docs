@@ -36,8 +36,7 @@ message no other agent takes.
   time.
 - Telegram: message the bot of the channel behind the route automation picks
   for `OPENCLAW_CHAT_SEND`, from an
-  account in that channel's Answers messages from, or from the owner's
-  (`TELEGRAM_OWNER_USER_ID`). See [Telegram](#telegram).
+  account in that channel's Answers messages from. See [Telegram](#telegram).
 - The gateway is also published on the LAN at `http://<your-nas>:<OPENCLAW_HOST_PORT>`.
 
 ## Before you deploy
@@ -71,12 +70,14 @@ Core:
   **Settings** → **Alerts** → **Routes**). **Save** stores the picks, and each
   Redeploy fills their keys from pick → route → channel → bot. See
   [Telegram](#telegram).
-- `TELEGRAM_OWNER_USER_ID`: you, one user picked by name from **Settings** →
-  **Alerts** → **Telegram** → **Users** (each a name and a Telegram id such as
-  `123456789`; ask @userinfobot for yours). Only the owner gets owner-only
-  commands (such as `/model -a`), and the owner may always talk to OpenClaw, even
-  when left out of the chat channel's Answers messages from. An owner that is not exactly
-  one id stops OpenClaw at start: its log names the value to fix.
+- Owners: nothing to type either. Tick **Owner** beside yourself (and anyone
+  else who should own OpenClaw) in the chat channel's Answers messages from, in
+  **Settings** → **Alerts** → **Telegram** → **Channels**. Each person there
+  is a user on the **Users** tab (a name and a Telegram id such as
+  `123456789`; ask @userinfobot for yours). Only owners get owner-only
+  commands (such as `/model -a`); Redeploy sends their ids as
+  `OPENCLAW_CHAT_SEND_OWNERS`. With nobody ticked, OpenClaw still chats, and
+  its log says once that owner-only commands are off.
 - `PUID`, `PGID`: the NAS user and group the container runs as.
 - `TZ`: your time zone. `HOMELAB_ROOT`: the folder on the NAS that holds app data.
 
@@ -166,7 +167,8 @@ keys from pick → route → channel → bot. See [Alerts](/docs/console/alerts/
 The channel of the route `OPENCLAW_CHAT_SEND` picks decides everything about the chat:
 
 - **Its bot** is the one OpenClaw listens on.
-- **The channel's Answers messages from** is OpenClaw's allow list. The owner may always talk too.
+- **The channel's Answers messages from** is OpenClaw's allow list. The people ticked **Owner** in it own OpenClaw's
+  owner-only commands.
   Anyone on the list can ask the agents to read your Gmail or push with the
   coder's GitHub token, so list only people you trust.
 - **The channel's Sends to** is where OpenClaw answers. A user: direct chats only. A group
@@ -178,12 +180,11 @@ The channel of the route `OPENCLAW_CHAT_SEND` picks decides everything about the
 The bot token is never written to disk: OpenClaw's config names it, and reads
 it from the container's environment at start. A channel's **Sends to** that is not a chat id,
 a topic without a group or that is not a whole number from 1, an answers
-value other than `every` or `tagged`, or an allowed id that is not all digits
-turns the chat off, exactly as with no route: OpenClaw logs one line naming
-the key, such as
+value other than `every` or `tagged`, or an allowed or owner id that is not
+all digits turns the chat off, exactly as with no route: OpenClaw logs one
+line naming the key, such as
 `[entrypoint] no route configured: OPENCLAW_CHAT_SEND is off (OPENCLAW_CHAT_SEND_TO is not a chat id)`,
-and keeps starting. Only an owner (`TELEGRAM_OWNER_USER_ID`) that is not one
-digit-only id stops OpenClaw at start, with a `FATAL` line.
+and keeps starting.
 
 ### `GMAIL_DIGEST_SEND`
 

@@ -70,7 +70,10 @@ A channel is where a bot posts messages. **Add channel** asks for:
   for one topic of a group;
 - **Answers messages from**: users, in your order (drag to reorder), added
   from the box that reads **+ Add a person…**. It may be nobody. Only a chat
-  agent such as `OPENCLAW_CHAT_SEND` uses it; alerts ignore it;
+  agent such as `OPENCLAW_CHAT_SEND` uses it; alerts ignore it. Each person
+  has an **Owner** tick: tick any number of them, or none, for the people
+  who may use the agent's owner-only commands. Removing a person removes
+  their tick;
 - **answers**: every message, or only when tagged (the default). Again, only
   for a channel people chat in.
 
@@ -97,8 +100,7 @@ Nothing in use can be deleted. Delete is greyed, and hovering it names what
 uses it:
 
 - a bot a channel talks through;
-- a user a channel names, in its Sends to or Answers messages from, or a user a stack
-  picks (automation's owner);
+- a user a channel names, in its Sends to or Answers messages from;
 - a channel a route uses;
 - a route a stack picks.
 
@@ -183,7 +185,7 @@ A kind with no route picked is off:
 When what a row's route would send differs from what the stack was last
 sent, the row carries an amber **changed, not redeployed** tag. That happens
 when the pick changes, or the route's channel, its bot, its token, its Sends
-to or Answers messages from changes. A change to a route shows the tag on every stack
+to, its Answers messages from or its Owner ticks change. A change to a route shows the tag on every stack
 that picks it. **Redeploy** (or Pull & redeploy, Apply, Deploy missing)
 sends the new values and clears the tag.
 
@@ -200,16 +202,18 @@ and fills each kind's keys:
 | `<NAME>_TOPIC` | the topic number, or blank for the whole chat |
 | `<NAME>_ALLOWED` | the ids in its Answers messages from, comma-separated, in order |
 | `<NAME>_ANSWERS` | `every` or `tagged` |
+| `<NAME>_OWNERS` | the ids of the people ticked **Owner**, comma-separated, in order |
 
 With no route picked, every one is sent blank. A value typed for one of
 these keys is never sent.
 
-### The owner (automation)
+### Owners (OpenClaw)
 
-Automation also picks **`TELEGRAM_OWNER_USER_ID`**, one user by name. Only
-they get OpenClaw's owner-only commands, and they may always chat with
-OpenClaw, even when left out of the chat channel's Answers messages from. Choosing
-the owner is a draft change: **Save** stores it, **Redeploy** sends it.
+OpenClaw's owners are the people ticked **Owner** in the chat channel's
+Answers messages from. Only they get OpenClaw's owner-only commands. With
+nobody ticked, OpenClaw still chats and nobody has those commands. A tick
+changed in the channel shows **changed, not redeployed** on automation's
+`OPENCLAW_CHAT_SEND` row until you **Redeploy**.
 
 Keep the chat channel's Answers messages from short on purpose: anyone in it can ask
 OpenClaw's agents to read the owner's Gmail and push with the owner's GitHub
@@ -226,7 +230,8 @@ the kind `BACKUP_REPORT_SEND`:
    `BACKUP_REPORT_SEND_TOKEN`, and `BACKUP_REPORT_SEND_TO` (where it sends)
    and/or `BACKUP_REPORT_SEND_ALLOWED` (whose messages it answers). Add
    `BACKUP_REPORT_SEND_TOPIC` if it can post into a topic, and
-   `BACKUP_REPORT_SEND_ANSWERS` if it answers people. Read no other key that
+   `BACKUP_REPORT_SEND_ANSWERS` if it answers people, and
+   `BACKUP_REPORT_SEND_OWNERS` if some of them own commands. Read no other key that
    starts with `BACKUP_REPORT_SEND_`.
 2. Write every one as `${KEY?KEY is required}`, so it may be blank. A
    container that only needs to know whether the kind is on may read
@@ -244,7 +249,7 @@ The console's compose check fails a stack that reads `<NAME>_APP` without
 `<NAME>_TOKEN` and at least one of `<NAME>_TO` and `<NAME>_ALLOWED`, or that
 reads any of them with a marker other than `?` (the `:+on` switch apart).
 It also fails a stack that reads `<X>_APP` together with another kind key of
-`<X>` (`<X>_TOKEN`, `_TO`, `_TOPIC`, `_ALLOWED` or `_ANSWERS`) when `<X>`
+`<X>` (`<X>_TOKEN`, `_TO`, `_TOPIC`, `_ALLOWED`, `_ANSWERS` or `_OWNERS`) when `<X>`
 does not end `_SEND`, and one that reads a key starting with a kind's name
 that is not one of its keys (such as `BACKUP_REPORT_SEND_FOO`).
 
