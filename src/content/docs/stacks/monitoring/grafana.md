@@ -21,7 +21,8 @@ target down, and a temperature sensor above 80 °C.
 ## Reach it
 
 - Tailnet: `https://<your-nas>.<your-tailnet>.ts.net:<GRAFANA_HTTPS_PORT>`, through Caddy.
-  Caddy passes straight through: Grafana's own login page guards it.
+  Caddy passes straight through: Grafana's own login page guards it, with
+  **Sign in with Authentik** beside the form (see [Sign in](#sign-in)).
 - LAN: `http://<your-nas>:<GRAFANA_HOST_PORT>`.
 
 ## Before you deploy
@@ -32,8 +33,9 @@ target down, and a temperature sensor above 80 °C.
 | `PUID`, `PGID` | User and group ID on the NAS that owns Grafana's data folder. |
 | `TZ` | Your time zone, for example `Europe/London`. |
 | `GRAFANA_HOST_PORT` | Host port for the web UI. Required, for example `20000`. |
-| `GRAFANA_ADMIN_USER` | Username of Grafana's admin account. |
+| `GRAFANA_ADMIN_USER` | Username of Grafana's local admin account, for example `gfadmin`: the way in when Authentik is down. |
 | `GRAFANA_ADMIN_PASSWORD` | Password of that account. |
+| `GRAFANA_OIDC_CLIENT_ID`, `GRAFANA_OIDC_CLIENT_SECRET` | Grafana's client id and secret in Authentik. Shared values with `auth`, whose provisioner makes Grafana's Authentik app with them. **Generate** in each one's **⋯** menu makes them (the id in hex, the secret in base64url); the console never makes them on its own. Required: blank stops the deploy. |
 | `TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`, `GRAFANA_HTTPS_PORT` | Your NAS's tailnet name in two parts and Grafana's Caddy port (for example `20043`), all required shared values held by `networking` too. Compose builds the address you open Grafana at from them, such as `https://<your-nas>.<your-tailnet>.ts.net:<GRAFANA_HTTPS_PORT>/`, and Grafana builds its links from it. |
 | `GRAFANA_ALERTS_SEND_TOKEN` | Token of the bot that sends Grafana's alerts. Not typed: filled at Redeploy from the route the `GRAFANA_ALERTS_SEND` row picks (see below). May be blank. |
 
@@ -43,9 +45,32 @@ The `GRAFANA_ALERTS_SEND` kind of message also fills `GRAFANA_ALERTS_SEND_APP`,
 They show on the stack's page as one row, `GRAFANA_ALERTS_SEND`, that picks a
 named route, never as boxes.
 
+## Sign in
+
+Grafana's login page has two ways in:
+
+- **Sign in with Authentik**, beside the form: the usual way. Authentik's
+  addresses come from the tailnet name, since Authentik is served on the
+  main tailnet domain. The first time someone signs in this way, Grafana makes
+  their account as a **Viewer**.
+- **The form**, with the local admin (`GRAFANA_ADMIN_USER`, such as `gfadmin`):
+  the fallback when Authentik is down. Grafana never signs in on its own.
+
+To give someone more than Viewer, sign in as an admin, open
+**Administration** → **Users and access** → **Users**, find them by email, and
+change their role. Authentik never changes a role Grafana holds.
+
+Signing out of an Authentik session also signs you out of Authentik. Signing
+out as the local admin stays in Grafana.
+
+The Authentik app (slug `grafana`) is made by the `auth` stack's
+[provisioner](/docs/stacks/auth/helpers/#provisioner) on every deploy, with the
+same client id and secret. Deploy `auth` after both are saved.
+
 ## First-time setup
 
-1. Open Grafana and sign in with the admin account above.
+1. Open Grafana and sign in with **Sign in with Authentik**, or with the local
+   admin account above.
 2. Open **Dashboards** and then **Lab — containers and drives** or **Lab — sites**.
 3. To get alerts on your phone, route them to a Telegram channel:
    1. Make a bot with Telegram's BotFather.
@@ -67,6 +92,8 @@ from files in the stack.
 
 ## Check it works
 
+- **Sign in with Authentik** opens Authentik and comes back signed in, as a
+  Viewer the first time.
 - **Connections → Data sources** lists Prometheus and Loki. Use **Test** on each.
 - The lab dashboards show data in their panels.
 - **Explore → Loki** returns recent log lines from your containers.

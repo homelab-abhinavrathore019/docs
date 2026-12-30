@@ -242,9 +242,12 @@ Fresh setup: set `HOMELAB_ROOT`, `AUTHENTIK_BOOTSTRAP_EMAIL`,
 `GRAFANA_HTTPS_PORT` (Grafana's HTTPS port, for its sign-in) and the tailnet
 pair (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`; blank skips Grafana's
 sign-in). `POSTGRES_PASSWORD` is the shared value databases uses. Authentik's
-secret key, its admin password and its bootstrap token are generated, and so
-are Grafana's client id and secret (`GRAFANA_OIDC_CLIENT_ID`,
-`GRAFANA_OIDC_CLIENT_SECRET`, shared with `monitoring`).
+secret key, its admin password and its bootstrap token are generated.
+Grafana's client id and secret (`GRAFANA_OIDC_CLIENT_ID`,
+`GRAFANA_OIDC_CLIENT_SECRET`, shared with `monitoring`) are made by
+**Generate** in each one's **⋯** menu (the id in hex, the secret in
+base64url); the console never makes them on its own. Save both before the
+first deploy: blank stops it.
 
 **The bootstrap token must be stored before Authentik first starts.** Authentik
 reads `AUTHENTIK_BOOTSTRAP_TOKEN` only on its very first start, to create its
@@ -299,7 +302,10 @@ because Prometheus also reads Caddy's metrics.
 Fresh setup: set `HOMELAB_ROOT`, `HOST_IP` and the tailnet pair
 (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`); compose builds Grafana's address
 from the pair and `GRAFANA_HTTPS_PORT`. Grafana's admin password is generated.
-Grafana's alerts reach Telegram once monitoring's `GRAFANA_ALERTS_SEND` row picks
+Its Authentik sign-in uses the client id and secret already saved for `auth`
+(shared values, required); people sign in with **Sign in with Authentik**,
+and the local admin stays as the fallback (see
+[grafana](/docs/stacks/monitoring/grafana/#sign-in)). Grafana's alerts reach Telegram once monitoring's `GRAFANA_ALERTS_SEND` row picks
 a named route (a name and a channel, built in *Settings → Alerts → Routes*),
 is saved and redeployed; until then they stay off and the stack deploys as
 usual (see [Alerts](/docs/console/alerts/)).
