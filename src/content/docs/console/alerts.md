@@ -16,8 +16,13 @@ It is built in levels, each one using the level above:
 Settings → Alerts
 ├─ Telegram          one row per messaging app
 │   ├─ Bots          name, token
-│   ├─ Users         name, Telegram id
+│   ├─ People        name, Telegram id
 │   ├─ Groups        name, Group id, topics
+│   └─ Inboxes       a bot, Sends to, Answers messages from, how it answers
+├─ Discord
+│   ├─ Bots          name, token
+│   ├─ People        name, Discord id
+│   ├─ Servers       name, Server id, channels
 │   └─ Inboxes       a bot, Sends to, Answers messages from, how it answers
 └─ Routes            a name and an inbox
 
@@ -25,22 +30,22 @@ Stack page
 └─ one row per kind of message → a route, or None
 ```
 
-**Telegram** is the only app today. Discord or WhatsApp would each be a row
-of their own, with the same four tabs.
+There are two apps, **Telegram** and **Discord**, each a row of its own with
+the same four tabs, in that app's own words. Another app, such as WhatsApp,
+would be one more row.
 
 ## Settings → Alerts → Telegram
 
 The **Telegram** row (`#settings/telegram`) opens a side panel with four
-tabs, **Bots**, **Users**, **Groups** and **Inboxes**. Each tab is a list
-with its own button: **Add bot**, **Add user**, **Add group** or **Add
+tabs, **Bots**, **People**, **Groups** and **Inboxes**. Each tab is a list
+with its own button: **Add bot**, **Add person**, **Add group** or **Add
 inbox**. Opening or adding one
 opens its form in a second panel on top. Creating, editing and deleting ask
 for a code from your authenticator, and every outcome is said in a toast.
 
-### Users
+### People
 
-A user is a person: someone an inbox sends to, or whose messages OpenClaw
-answers.
+A person is someone an inbox sends to, or whose messages OpenClaw answers.
 
 - a **name**, as the console shows them, such as "Me";
 - their **Telegram id**, a number such as `123456789`. Get yours from
@@ -82,12 +87,12 @@ An inbox is where a bot posts messages. **Add inbox** asks for:
 - a **name**, unique within Telegram, such as "Lab chat" or "Ops";
 - a **bot**, the one that sends and listens here;
 - **Sends to**, where the bot posts messages, picked from two lists:
-  **Chats** (your saved users, for a direct chat), ending with **Add
+  **Chats** (your saved people, for a direct chat), ending with **Add
   chat…**, and **Groups** (your saved groups), ending with **Add group…**.
   Nothing is typed in;
 - **Topic**, shown once a group is picked: **None** for the whole group (the
   default), one of the group's topics, or **Add topic…**;
-- **Answers messages from**: users (never groups), in your order (drag to reorder), added
+- **Answers messages from**: people (never groups), in your order (drag to reorder), added
   from the box that reads **+ Add a person…**. It may be nobody. Only a chat
   agent such as `OPENCLAW_CHAT_SEND` uses it; alerts ignore it. Each person
   has an **Owner** tick: tick any number of them, or none, for the people
@@ -99,7 +104,7 @@ An inbox is where a bot posts messages. **Add inbox** asks for:
 The list shows each inbox's name and, under it, only when it answers:
 "answers when tagged" or "answers every message".
 
-The form shows the bot, users, groups and topics by name but stores them by
+The form shows the bot, people, groups and topics by name but stores them by
 id, so renaming one changes nothing else.
 
 ### Adding the level above from a picker
@@ -113,7 +118,7 @@ route…**. With nothing to pick yet it is still that dropdown: it opens to
 beside it.
 
 The action opens that thing's own form in a side panel on top of the one
-you are in. **Add chat…** and **Add person…** open the Add user form;
+you are in. **Add chat…** and **Add person…** open the Add person form;
 **Add topic…** opens the picked group's form with a new topic ready to fill
 in. **Save** closes it and picks the new item, keeping the rest of
 what you typed. **Cancel** changes nothing. You are never taken to another
@@ -125,13 +130,36 @@ Nothing in use can be deleted. Delete is greyed, and hovering it names what
 uses it:
 
 - a bot an inbox talks through;
-- a user an inbox names, in its Sends to or Answers messages from;
+- a person an inbox names, in its Sends to or Answers messages from;
 - a group an inbox sends to; in the group's form, a topic an inbox sends
   to keeps its × greyed the same way;
 - an inbox a route uses;
 - a route a stack picks.
 
 Change those first.
+
+## Settings → Alerts → Discord
+
+The **Discord** row (`#settings/discord`) works exactly like Telegram's, in
+Discord's words: **Bots**, **People**, **Servers** and **Inboxes**. The
+console never talks to Discord itself; it only keeps what you type.
+
+Discord's ids are long numbers, 17 to 20 digits, such as
+`123456789012345678`. Turn on *Developer Mode* in Discord (*User Settings* →
+*Advanced*), then right-click a person, a server or a channel and pick *Copy
+ID*. An id of any other shape is refused as you type it: the field says why,
+and **Create** or **Save** waits until it is fixed.
+
+- **Bots**: a name and the bot's **token**, from the Discord developer
+  portal, kept secret like a Telegram bot's.
+- **People**: a name and their **Discord id**.
+- **Servers**: a name, the **Server id**, and its **Channels**, each a name
+  and its **Channel id**, in your order. No two servers can share an id, and
+  no two channels of one server a name or an id.
+- **Inboxes**: as Telegram's, but a Discord bot cannot post to a whole
+  server. Once a server is picked under **Sends to**, its **Channel** pick has
+  no **None**: pick one of its channels (or **Add channel…**). Until you do,
+  **Create** waits, saying "Pick one of the server’s channels."
 
 ## Settings → Alerts → Routes
 
