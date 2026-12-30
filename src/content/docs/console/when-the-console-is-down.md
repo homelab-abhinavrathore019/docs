@@ -8,15 +8,15 @@ description: Get a locked lab back on the NAS, through Docker and Portainer, whe
 Apps without their own login ask the console, through Caddy, whether you may
 open them (their site file imports `console_forward_auth`). The one homepage
 address works the same way. When the console does not answer, Caddy refuses
-those apps, so they look locked.
+those apps: each answers **502** and stays closed.
 
 Still working while the console is down:
 
 - **Portainer**, at `http://<your-nas>:<PORTAINER_HOST_PORT>` on your home
   network, for example `http://192.168.1.20:<PORTAINER_HOST_PORT>`, with its
   own login. Caddy never asks the console about it.
-- Apps with their own login (Jellyfin, Immich and the like) and apps still
-  behind Authentik.
+- Apps with their own login (Jellyfin, Immich and the like), and any app you
+  moved back to Authentik (step 4).
 - The NAS itself: SSH, when you turn it on, and UGOS Pro's **Docker** app.
 
 You fix the console from those three. This page is on the docs site, off the
@@ -28,8 +28,9 @@ Open the console on your home network at its own port:
 `http://<your-nas>:<CONSOLE_HOST_PORT>`. This skips Caddy.
 
 - **It opens and you can sign in:** the console is fine; Caddy cannot reach
-  it or does not hold its current proxy secret. Apply `networking` from the
-  console (its page, **Apply**). See [Caddy](/docs/stacks/networking/caddy/).
+  it or does not hold its current proxy secret. Press **Redeploy** on
+  networking's page in the console (not Portainer's own redeploy, which does
+  not send the secret). See [Caddy](/docs/stacks/networking/caddy/).
 - **It does not open:** go on to step 2.
 
 ## 2. Look at the container
@@ -72,18 +73,19 @@ until the restore works.
 
 ## 4. If you need an app before the console is back
 
-An app's site file can go back to Authentik for a while. In the `networking`
-repository, revert the commit that moved that app's site file to
-`console_forward_auth`, and push. Portainer redeploys `networking` on the push,
-and the app signs in through Authentik again. When the console is back, revert
-the revert.
+Site files can go back to Authentik for a while. In the `networking`
+repository, revert the commit that moved that app's stack to
+`console_forward_auth` (one commit moves a whole stack's apps, so every app in
+it goes back together), and push. Portainer redeploys `networking` on the
+push, and those apps sign in through Authentik again. When the console is
+back, revert the revert.
 
 Do not open an app around Caddy instead: the console marks an app reachable
 that way **Open around Caddy**, and it skips every sign-in.
 
 ## Locked out of the console itself
 
-- **Five wrong codes** lock a username for 15 minutes. Wait, or use the
+- **Five wrong codes within 15 minutes** lock sign-in for 15 minutes. Wait, or use the
   recovery code. Another admin can **Unlock** you sooner.
 - **Lost your authenticator:** sign in with the recovery code. It takes you
   straight to pairing a new one.
