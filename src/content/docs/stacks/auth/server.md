@@ -51,4 +51,7 @@ deploy.
 ## Good to know
 
 - If you created the stack without `AUTHENTIK_BOOTSTRAP_TOKEN`, create an API
-  token by hand in the admin interface instead.
+  token by hand in the admin interface (*Directory* → *Tokens*, intent *API*)
+  and save it into `AUTHENTIK_BOOTSTRAP_TOKEN` on the stack's page: the
+  [provisioner](/docs/stacks/auth/helpers/#provisioner) calls Authentik with
+  it on every deploy.

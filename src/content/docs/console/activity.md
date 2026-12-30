@@ -19,9 +19,13 @@ days are removed each day. `#history` opens Changes.
 
 *Changes* lists every change the console made to the lab, newest first: values
 saved to the console (*stored*, or *failed* when a save was refused), values
-applied, stacks redeployed, changes reverted, backups restored, and containers
+applied, stacks redeployed, changes reverted, backups restored, containers
 of an external stack started, stopped, restarted or removed (*container*, or
-*failed* with Portainer's reason). Each stack's *History* tab shows the same
+*failed* with Portainer's reason), a shared value rolled out to the stacks
+using it (*rollout*), and the coder agent's Git credentials (*Git credential*:
+a repository's set handed out or not mapped, a repository mapped or unmapped,
+a set marked not working; under `automation`, naming the set and the
+repository, never the token). Each stack's *History* tab shows the same
 record for that stack alone.
 
 Both start with the newest 500 changes in the lab. When there may be more,

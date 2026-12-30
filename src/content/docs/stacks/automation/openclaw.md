@@ -141,12 +141,26 @@ they are off; the rest of OpenClaw deploys and runs as usual.
 
 For the `coder` agent:
 
-- `GITHUB_PAT`: a fine-grained GitHub token, limited to the repositories the agent may
-  work in, with access to contents and pull requests only. It comes from the stack's
-  **Git credentials** row: left on **Default**, it is the credential the stack is
-  cloned with; open the row to choose another set kept in **Settings** → **Git
-  credentials**. See [Credentials](/docs/console/credentials/#git-credentials-on-a-stack).
-- `GIT_AUTHOR_EMAIL`: required · may be saved blank. The email on the agent's commits.
+- **Name the repository in the message**, as `owner/repo` or its GitHub address,
+  with the task. The agent works in its own worktree and replies with the pull
+  request.
+- **Which credential pushes** is not a value here. The agent asks the console
+  for the [Git credential set](/docs/console/credentials/#repos-the-coder-agent-works-in)
+  mapped to the repository, on every clone, fetch and push. The first time, it
+  asks you in the chat which saved set to use. Give each set a fine-grained
+  GitHub token limited to the repositories it is for, with access to contents
+  and pull requests only.
+- The **Git** group:
+  - `GIT_AUTHOR_NAME`: optional. The name on the agent's commits. Blank is
+    `openclaw-coder`.
+  - `GIT_AUTHOR_EMAIL`: optional. The email on the agent's commits. Blank is
+    `openclaw-coder@homelab.invalid`. It need not be a real mailbox: an address
+    on a domain you control, or one ending `.invalid`, keeps the agent's
+    commits apart from yours.
+- The **Console** group: `CONSOLE_HOST` (the console's container name, its alias
+  on the automation network) and `CONSOLE_CONTAINER_PORT` (the port it listens
+  on inside its container). The agent asks for credentials there; both are
+  shared values the console stack holds.
 
 ## Telegram
 
@@ -169,8 +183,9 @@ The channel of the route `OPENCLAW_CHAT_SEND` picks decides everything about the
 - **Its bot** is the one OpenClaw listens on.
 - **The channel's Answers messages from** is OpenClaw's allow list. The people ticked **Owner** in it own OpenClaw's
   owner-only commands.
-  Anyone on the list can ask the agents to read your Gmail or push with the
-  coder's GitHub token, so list only people you trust.
+  Anyone on the list can ask the agents to read your Gmail, or ask the `coder`
+  agent to push to a repository with the Git credential mapped to it, and
+  answer its question about which set to map, so list only people you trust.
 - **The channel's Sends to** is where OpenClaw answers. A user: direct chats only. A group
   (such as `-1001234567890`): that group too, for the same people, and direct
   chats keep working. A group and a topic: OpenClaw answers in that topic.

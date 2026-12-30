@@ -60,5 +60,7 @@ Only for the stacks that use them. Each stack's page lists its values.
   the keys from pick → route → channel → bot. See
   [Alerts](/docs/console/alerts/).
 - For [automation](/docs/stacks/automation/): a Claude token made with
-  `claude setup-token`, and optionally a Google OAuth client and a GitHub token.
-  The GitHub token can be a Git credential the stack chooses.
+  `claude setup-token`, and optionally a Google OAuth client. For the `coder`
+  agent, a fine-grained GitHub token for the repositories it may work in,
+  saved as a [Git credential set](/docs/console/credentials/#repos-the-coder-agent-works-in);
+  the agent asks which set to use for each repository.

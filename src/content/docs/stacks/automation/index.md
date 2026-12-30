@@ -35,7 +35,8 @@ to deploy and names it. Before changing OpenClaw's, read
 
 - **console**: OpenClaw joins the automation link (`automation-net`, named by
   `AUTOMATION_NETWORK`), an internal network only the console and OpenClaw
-  join; the console uses it for **Settings → AI sign-ins**. The console makes it
+  join; the console uses it for **Settings → AI sign-ins**, and the `coder`
+  agent asks the console for Git credentials over it. The console makes it
   once `AUTOMATION_NETWORK` is saved on its page, so deploy automation after
   the console.
 - **networking** and **auth**: the web pages are reached through Caddy, behind an
@@ -47,8 +48,9 @@ It is step 11, the last, of [the setup order](/docs/setup/order/).
 
 Before the first deploy you need a few things from outside the lab: a Telegram bot (kept
 in the console's [Alerts](/docs/console/alerts/), not on this stack), a
-Claude subscription token if Claude is enabled, and, for the agents you want, a Google OAuth client and a
-GitHub token. Each is listed on the container's page. The downloaders apps' API keys
+Claude subscription token if Claude is enabled, and, for the agents you want, a Google OAuth client. Each is listed on the container's page. The `coder` agent's GitHub
+tokens are [Git credential sets](/docs/console/credentials/#repos-the-coder-agent-works-in)
+in the console's Settings, not values of this stack. The downloaders apps' API keys
 (Seerr's included) and qBittorrent's login are not on that list: they are shared values
 the downloaders stack uses too. The gateway token is generated.
 

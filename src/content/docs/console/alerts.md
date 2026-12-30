@@ -17,7 +17,7 @@ Settings → Alerts
 ├─ Telegram          one row per messaging app
 │   ├─ Bots          name, token
 │   ├─ Users         name, Telegram id
-│   ├─ Groups        name, Telegram group id, topics
+│   ├─ Groups        name, Group id, topics
 │   └─ Channels      a bot, Sends to, Answers messages from, how it answers
 └─ Routes            a name and a channel
 

@@ -238,16 +238,23 @@ More: [databases stack](/docs/stacks/databases/).
 
 Authentik, single sign-on.
 
-Fresh setup: set `HOMELAB_ROOT` and `AUTHENTIK_BOOTSTRAP_EMAIL`.
-`POSTGRES_PASSWORD` is the shared value databases uses. Authentik's secret key, its admin
-password and its bootstrap token are generated.
+Fresh setup: set `HOMELAB_ROOT`, `AUTHENTIK_BOOTSTRAP_EMAIL`,
+`GRAFANA_HTTPS_PORT` (Grafana's HTTPS port, for its sign-in) and the tailnet
+pair (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`; blank skips Grafana's
+sign-in). `POSTGRES_PASSWORD` is the shared value databases uses. Authentik's
+secret key, its admin password and its bootstrap token are generated, and so
+are Grafana's client id and secret (`GRAFANA_OIDC_CLIENT_ID`,
+`GRAFANA_OIDC_CLIENT_SECRET`, shared with `monitoring`).
 
 **The bootstrap token must be stored before Authentik first starts.** Authentik
 reads `AUTHENTIK_BOOTSTRAP_TOKEN` only on its very first start, to create its
 own API token. Press **Generate** on it and **Save** before the first deploy;
 after a restore it is already there. The console never makes it on its own. If Authentik ever
-starts without it, you have to create an API token by hand in Authentik's admin
-screens.
+starts without it, create an API token by hand in Authentik's admin screens
+and save it into `AUTHENTIK_BOOTSTRAP_TOKEN`. The stack's
+[provisioner](/docs/stacks/auth/helpers/#provisioner) calls Authentik with
+that token on every deploy to make Grafana's sign-in; a token Authentik still
+refuses after 3 minutes fails it, saying so.
 
 **You'll know it worked when** Authentik's sign-in page opens and the stack is
 *Healthy* in the console.
@@ -367,8 +374,7 @@ the console's automation link (`automation-net`), and reaches the
 
 Fresh setup: set `HOMELAB_ROOT`, `CHROMIUM_ROOT` (the browser's data folder),
 the tailnet pair (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`), `HOST_IP`,
-`GITHUB_ORG`, `DEFAULT_BRANCH` and `DEV_WORKTREE_NAME` (the coder agent's org,
-target branch and your own worktree), `AI_PROVIDERS` (the
+`AI_PROVIDERS` (the
 subscriptions OpenClaw uses: `anthropic`, `openai`, both comma-separated, or
 blank for none; set with its switches), `CLAUDE_CODE_OAUTH_TOKEN_DATE` (the day you made the Claude token, set
 with the token in *Settings → AI sign-ins → Claude*; may be saved blank), and
@@ -380,9 +386,10 @@ keys and qBittorrent's login are shared values `downloaders` uses too, and the g
 token is generated. The **Deploy missing** run waits only for these required values.
 
 The tokens may stay empty: the Claude token from
-`claude setup-token` (pasted in *Settings → AI sign-ins → Claude*), the Google OAuth client and the GitHub token. The stack
-deploys without them; the OpenClaw features that use them (Claude, Google,
-GitHub) won't work until they are set.
+`claude setup-token` (pasted in *Settings → AI sign-ins → Claude*) and the Google OAuth client. The stack
+deploys without them; the OpenClaw features that use them (Claude, Google)
+won't work until they are set. The coder agent's Git name and email
+(`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`) may be saved blank too.
 
 Telegram needs nothing typed on the stack. Automation reads three kinds of
 message, each a row on its page that picks a route: `SIGNIN_ALERTS_SEND`,
@@ -402,11 +409,10 @@ message, each a row on its page that picks a route: `SIGNIN_ALERTS_SEND`,
 A kind with no route picked is off: OpenClaw keeps working and logs one
 *no route configured* line for it. See [Alerts](/docs/console/alerts/).
 
-The GitHub token comes from a Git credential rather than being typed: one row
-on the stack's page, which opens a side panel to choose (see
-[Credentials](/docs/console/credentials/#on-a-stacks-page)). A choice is
-stored by **Save**, with no code, and takes effect on the next **Redeploy**.
-Left on **Default**, the stack follows the default credential.
+The coder agent's GitHub tokens are not on the stack's page. Save them as Git
+credential sets in *Settings* → *Git credentials*; the first time the agent
+works in a repository, it asks you in the chat which set to use (see
+[Credentials](/docs/console/credentials/#repos-the-coder-agent-works-in)).
 
 Rebuild from backup: OpenClaw's own sign-ins to outside services are not in the
 console backup. Unless OpenClaw's data folder survived, sign in to them again.

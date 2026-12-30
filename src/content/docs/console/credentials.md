@@ -62,6 +62,31 @@ red, the top banner names them and the screens that need them are held.
 - **Remove** is refused while a stack or the backup uses the set. The refusal
   names them; choose something else there first.
 
+### Repos the coder agent works in
+
+OpenClaw's `coder` agent pushes to your repositories with these sets too. The
+console keeps a **map** from each repository to one set, and only answers;
+the agent asks you in its own chat.
+
+- **The first time** the agent works in a repository, the console has no set
+  mapped for it and replies with your saved sets, in your order. The agent asks
+  you in the chat which to use, numbered, ending with **Add a new one**. Your
+  answer maps the repository to that set, and the agent carries on. **Add a new
+  one** means: save the set here, tell the agent, and it asks again with the
+  new set listed. Never paste a token into the chat.
+- **After that**, every clone, fetch and push of that repository uses the
+  mapped set. Repository names match whatever their case.
+- **When GitHub refuses the set**, the agent marks it **Not working** and asks
+  you for a pick again. The set keeps its repositories. Saving the set here
+  (a new token, for example) or mapping a repository to it clears the mark.
+- **In the list**, a set shows **N repos** beside the stacks using it, and a red
+  **Not working** mark (hover it for when and why).
+- **Repos** in a set's **⋯** menu opens a side panel
+  (`#settings/git/<set>/repos`) listing its repositories, each with the day it
+  was mapped. **×** beside one unmaps it, said in a toast; the agent asks
+  again the next time it works there. A set with none says *No repos yet*.
+- Removing a set unmaps its repositories.
+
 On a stack's page, Git credentials work like any set kind: see
 [on a stack's page](#on-a-stacks-page) below.
 
@@ -202,5 +227,9 @@ changed.
 - Kinds and sets created, changed, deleted, reordered or made default are
   logged on [Activity](/docs/console/activity/) → *Sign-ins*.
 - Git credential changes are kept in the console's activity record.
+- Each answer to the coder agent, each repository mapped or unmapped, and each
+  set marked not working is a *Git credential* entry in `automation`'s
+  *History* (and in *Changes*). It names the set and the repository, never the
+  token.
 - A choice saved on a stack's page is a value change. It shows in the stack's
   *History*, with its other values.

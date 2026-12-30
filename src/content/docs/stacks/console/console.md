@@ -51,7 +51,7 @@ redeploys the console and reloads once it answers:
 | `HOMELAB_ROOT` | The folder on the NAS that holds the lab's data, for example `/volume1/docker`. Under it, `homepage` holds one folder per homepage, named by the homepage's id; custom icons go in `homepage/icons` and uploaded backgrounds in `homepage/backgrounds`. |
 | `CONSOLE_HOST_PORT` | The port the console is published on: `9321` in the lab's port scheme. |
 | `CONSOLE_CONTAINER_PORT` | The port the console listens on inside its container. Defaults to `4321`. |
-| `CONSOLE_HOST` | The console's container name. Defaults to `console`. Homepages check their *Console* and *Switch persona* tiles at it, over the lab's shared network, and the console knows its own stack by it. The addresses the console takes changes at are a separate list, **Settings → Console addresses**. |
+| `CONSOLE_HOST` | The console's container name. Defaults to `console`. Homepages check their *Console* and *Switch persona* tiles at it, over the lab's shared network, OpenClaw's `coder` agent asks it for Git credentials on the automation network, where it is the console's alias, and the console knows its own stack by it. The addresses the console takes changes at are a separate list, **Settings → Console addresses**. |
 
 One more value says where Portainer is. It has no default; **Connect to
 Portainer** saves it, and you change it only if your Portainer moves:

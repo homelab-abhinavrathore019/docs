@@ -21,6 +21,7 @@ a request through.
 | [worker](/docs/stacks/auth/worker/) | Authentik's background tasks | Not reachable: internal only |
 | [repo-sync](/docs/stacks/auth/helpers/) | Copies this stack's files into place, then exits | Not reachable: internal only |
 | [authentik-db-setup](/docs/stacks/auth/helpers/) | Creates Authentik's database, then exits | Not reachable: internal only |
+| [provisioner](/docs/stacks/auth/helpers/#provisioner) | Makes the Authentik objects the lab's apps need (Grafana's sign-in) through Authentik's API, then exits | Not reachable: internal only |
 
 ## Versions
 
@@ -48,4 +49,6 @@ stack there; the console sends the values to Portainer in the same step.
 `AUTHENTIK_BOOTSTRAP_TOKEN` must be in the console **before** Authentik first
 starts: press **Generate** in its **⋯** menu (or type one) and **Save** before
 the first deploy; the console never makes it on its own. Authentik reads it only on its very first start (see
-[server](/docs/stacks/auth/server/)).
+[server](/docs/stacks/auth/server/)), to make its API token; the
+[provisioner](/docs/stacks/auth/helpers/#provisioner) uses that token on every
+deploy.
