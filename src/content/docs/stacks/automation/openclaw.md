@@ -1,19 +1,19 @@
 ---
 title: openclaw
-description: The AI agent gateway. You talk to its agents in Telegram or in its web interface.
+description: The AI agent gateway. You talk to its agents in Telegram, in Discord or in its web interface.
 sidebar:
   order: 1
 ---
 
 ## What it does
 
-OpenClaw runs AI agents on your NAS and connects them to Telegram, answering only
-the people you choose. It uses your Claude subscription, your ChatGPT subscription, or both:
+OpenClaw runs AI agents on your NAS and connects them to Telegram or Discord,
+answering only the people you choose. It uses your Claude subscription, your ChatGPT subscription, or both:
 `AI_PROVIDERS` says which. It never uses API keys. It has a web interface too, for
 chatting with the agents and checking their state.
 
 Inside the same container runs `ai-auth`, which watches each enabled sign-in and
-warns you on Telegram before one breaks. See [AI sign-ins](#ai-sign-ins).
+warns you on Telegram or Discord before one breaks. See [AI sign-ins](#ai-sign-ins).
 
 ### The agents
 
@@ -25,7 +25,7 @@ warns you on Telegram before one breaks. See [AI sign-ins](#ai-sign-ins).
 | `coder` | Writes code in your repositories, runs the tests and opens pull requests. It can use the shared [Chromium](/docs/stacks/automation/chromium/) browser. |
 
 The default model comes from the enabled providers, Claude first. A disabled
-provider's models are not offered. In Telegram, `/model` shows or switches the model
+provider's models are not offered. In the chat, `/model` shows or switches the model
 for the current conversation. The `main` agent owns the sign-ins and answers any
 message no other agent takes.
 
@@ -34,9 +34,10 @@ message no other agent takes.
 - Web interface: `https://<your-nas>.<your-tailnet>.ts.net:<OPENCLAW_HTTPS_PORT>`, after signing in
   with Authentik. It asks for the gateway token (`OPENCLAW_GATEWAY_TOKEN`) the first
   time.
-- Telegram: message the bot of the inbox behind the route automation picks
-  for `OPENCLAW_CHAT_SEND`, from an
-  account in that inbox's Answers messages from. See [Telegram](#telegram).
+- Telegram or Discord: message the bot of the inbox behind the route
+  automation picks for `OPENCLAW_CHAT_SEND`, from an account in that inbox's
+  Answers messages from. See [Chat and messages](#chat-and-messages) and
+  [Discord](#discord).
 - The gateway is also published on the LAN at `http://<your-nas>:<OPENCLAW_HOST_PORT>`.
 
 ## Before you deploy
@@ -65,16 +66,17 @@ Core:
 - `OPENCLAW_AI_AUTH_CONTAINER_PORT`: the port `ai-auth` listens on inside the
   container. It has a default, so you rarely change it. The console reaches `ai-auth`
   on it over the automation link.
-- Telegram: nothing to type. The three kinds of message automation reads are
+- Telegram and Discord: nothing to type. The three kinds of message automation reads are
   rows on its page, each picking a named route (a name and an inbox, built in
   **Settings** → **Alerts** → **Routes**). **Save** stores the picks, and each
   Redeploy fills their keys from pick → route → inbox → bot. See
-  [Telegram](#telegram).
+  [Chat and messages](#chat-and-messages).
 - Owners: nothing to type either. Tick **Owner** beside yourself (and anyone
   else who should own OpenClaw) in the chat inbox's Answers messages from, in
-  **Settings** → **Alerts** → **Telegram** → **Inboxes**. Each person there
-  is a person on the **People** tab (a name and a Telegram id such as
-  `123456789`; ask @userinfobot for yours). Only owners get owner-only
+  **Settings** → **Alerts** → **Telegram** (or **Discord**) → **Inboxes**.
+  Each person there is a person on that app's **People** tab: a name and a
+  Telegram id such as `123456789` (ask @userinfobot for yours), or a Discord
+  id such as `123456789012345678` (Developer Mode, then *Copy ID*). Only owners get owner-only
   commands (such as `/model -a`); Redeploy sends their ids as
   `OPENCLAW_CHAT_SEND_OWNERS`. With nobody ticked, OpenClaw still chats, and
   its log says once that owner-only commands are off.
@@ -162,13 +164,15 @@ For the `coder` agent:
   on inside its container). The agent asks for credentials there; both are
   shared values the console stack holds.
 
-## Telegram
+## Chat and messages
 
 Automation reads three kinds of message. Each is a row on automation's page
 that picks a named route: build the route (a name and an inbox) in
 **Settings** → **Alerts** → **Routes**, pick it on the kind's row (or use
 **Add route…** there), **Save**, and **Redeploy**. Redeploy fills the kind's
 keys from pick → route → inbox → bot. See [Alerts](/docs/console/alerts/).
+Each kind follows its own route, so one can be on Telegram and another on
+Discord; OpenClaw then runs both at once.
 
 | Kind | What it is | Keys |
 |---|---|---|
@@ -186,11 +190,13 @@ The inbox of the route `OPENCLAW_CHAT_SEND` picks decides everything about the c
   Anyone on the list can ask the agents to read your Gmail, or ask the `coder`
   agent to push to a repository with the Git credential mapped to it, and
   answer its question about which set to map, so list only people you trust.
-- **The inbox's Sends to** is where OpenClaw answers. A user: direct chats only. A group
+- **The inbox's Sends to** is where OpenClaw answers. A person: direct chats only. A group
   (such as `-1001234567890`): that group too, for the same people, and direct
   chats keep working. A group and a topic: OpenClaw answers in that topic.
+  On Discord, a server and its channel work the same way (see
+  [Discord](#discord)).
 - **Its answers** setting says whether OpenClaw answers every message in the
-  group or only when tagged.
+  group or channel, or only when tagged.
 
 The bot token is never written to disk: OpenClaw's config names it, and reads
 it from the container's environment at start. An inbox's **Sends to** that is not a chat id,
@@ -214,12 +220,53 @@ for example
 `[entrypoint] no route configured: GMAIL_DIGEST_SEND is off (GMAIL_DIGEST_SEND_TO is blank)`.
 With `OPENCLAW_CHAT_SEND` set to **None**, the agents still answer in the web interface.
 
+## Discord
+
+Make the bot first, as in
+[Make a Discord bot](/docs/console/alerts/#make-a-discord-bot): Message
+Content Intent on, invited to your server with **View Channels** and **Send
+Messages**. Then add it, your people, your server and its channel, and an
+inbox in **Settings** → **Alerts** → **Discord**, and point a route at that
+inbox. Every Discord id is 17 to 20 digits.
+
+- **Chat** (`OPENCLAW_CHAT_SEND`). An inbox that sends to a person: OpenClaw
+  answers direct messages only. An inbox that sends to a server's channel:
+  OpenClaw also answers in that one channel, to the same people, every
+  message or only when tagged, as the inbox says. Direct messages keep
+  working. Anyone not in the inbox's Answers messages from gets nothing,
+  even in the server. Owners are the people ticked **Owner**, as on Telegram.
+- **Gmail digest** (`GMAIL_DIGEST_SEND`). Posted to the inbox's channel, or
+  sent to its person as a direct message. When its bot is not the chat's
+  bot, OpenClaw gives the digest its own Discord account, which only sends.
+- **Sign-in alerts** (`SIGNIN_ALERTS_SEND`). `ai-auth` posts to the inbox's
+  channel, or opens a direct message with its person and posts there. It
+  does not go through the OpenClaw gateway.
+- **A direct message needs a shared server.** The bot can message a person
+  only when the two share a server.
+- **The first start with Discord needs the network.** Discord support is a
+  plugin OpenClaw installs the first time a route picks Discord, at
+  OpenClaw's own version, and keeps in its data folder. The log then says
+  `[entrypoint] Discord plugin installed (@openclaw/discord@<version>)`. If the
+  install fails, Discord stays off with one warning,
+  `[entrypoint] WARNING: could not install the Discord plugin (@openclaw/discord@<version>): Discord is off. OpenClaw said: …`,
+  and Telegram keeps working. Redeploy once the NAS can reach the internet.
+- **When Discord refuses.** The log shows Discord's own answer, and the
+  service keeps running. For example
+  `[ai-auth] alert for <provider> not sent, will try again: Discord answered 403 to the post in channel <id>: {"message": "Missing Access", "code": 50001}`.
+  `Missing Access` (code 50001): the bot is not in that server or cannot see
+  the channel. `Missing Permissions` (code 50013): it can see the channel but
+  may not post there.
+- **Ids of the wrong shape** turn that kind off with one line, as with no
+  route, such as
+  `[entrypoint] no route configured: GMAIL_DIGEST_SEND is off (GMAIL_DIGEST_SEND_TO is not a Discord id)`.
+
 ## First-time setup
 
 1. Deploy the stack and wait for the container to show **healthy**. The first start
    takes several minutes.
-2. Route `OPENCLAW_CHAT_SEND` to an inbox (see [Telegram](#telegram)), **Redeploy**,
-   then message that inbox's bot in Telegram. It should answer.
+2. Route `OPENCLAW_CHAT_SEND` to an inbox (see [Chat and messages](#chat-and-messages)),
+   **Redeploy**, then message that inbox's bot in Telegram or Discord. It
+   should answer.
 3. **Sign in to the AI subscriptions** in the console, in **Settings → AI sign-ins**:
    [Sign in to Claude](#sign-in-to-claude) and, if OpenClaw should use it,
    [Connect ChatGPT](#connect-chatgpt).
@@ -235,9 +282,9 @@ means signing in again.
 
 - In Portainer, `openclaw` shows **healthy**.
 - The web interface loads after the Authentik sign-in.
-- The chat inbox's bot answers you in Telegram, and ignores any account not
-  in its Answers messages from.
-- `/model status` in Telegram shows the model in use.
+- The chat inbox's bot answers you in Telegram or Discord, and ignores any
+  account not in its Answers messages from.
+- `/model status` in the chat shows the model in use.
 - In the console, **Settings → AI sign-ins** shows each enabled provider as
   **Signed in**. **Check** asks OpenClaw again.
 
@@ -254,7 +301,7 @@ the gateway's models probe.
 
 ### Alerts
 
-`ai-auth` sends one Telegram message each time a sign-in OpenClaw was using breaks:
+`ai-auth` sends one message, on Telegram or Discord as the route's inbox says, each time a sign-in OpenClaw was using breaks:
 expired, expiring (under 30 days left), or sign in again. If the same bad state lasts
 24 hours, it sends again. It sends to the inbox of the route `SIGNIN_ALERTS_SEND`
 picks, through that inbox's bot, so alerts still arrive while the OpenClaw gateway is

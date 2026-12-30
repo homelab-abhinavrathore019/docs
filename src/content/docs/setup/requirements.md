@@ -59,6 +59,9 @@ Only for the stacks that use them. Each stack's page lists its values.
   each stack's row for that kind of message. **Save**, then **Redeploy** fills
   the keys from pick → route → inbox → bot. See
   [Alerts](/docs/console/alerts/).
+- Or, instead of Telegram or beside it, a Discord bot from the Discord
+  developer portal, a server it is invited to, and your Discord user id. See
+  [Make a Discord bot](/docs/console/alerts/#make-a-discord-bot).
 - For [automation](/docs/stacks/automation/): a Claude token made with
   `claude setup-token`, and optionally a Google OAuth client. For the `coder`
   agent, a fine-grained GitHub token for the repositories it may work in,

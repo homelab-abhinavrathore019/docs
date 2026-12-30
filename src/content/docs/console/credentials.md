@@ -1,6 +1,6 @@
 ---
 title: Credentials
-description: Git credentials and set kinds kept in Settings, and how a stack chooses a set instead of typing the values. Telegram bots are under Alerts.
+description: Git credentials and set kinds kept in Settings, and how a stack chooses a set instead of typing the values. Telegram and Discord bots are under Alerts.
 sidebar:
   order: 6
 ---
@@ -103,8 +103,8 @@ Each kind holds **sets**: one value for each of its keys. For the mail relay
 kind, each set is one relay, such as "home relay", with its password and
 host. A key belongs to at most one kind.
 
-Telegram is built in, and is not a set kind: its bots, users and inboxes
-are kept in *Settings* → [Alerts](/docs/console/alerts/). A kind holding a
+Telegram and Discord are built in, and are not set kinds: their bots, people
+and inboxes are kept in *Settings* → [Alerts](/docs/console/alerts/). A kind holding a
 Telegram key is refused.
 
 ### Make a kind and its sets

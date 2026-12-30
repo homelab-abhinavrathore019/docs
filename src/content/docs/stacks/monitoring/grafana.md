@@ -39,9 +39,15 @@ target down, and a temperature sensor above 80 °C.
 | `TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`, `GRAFANA_HTTPS_PORT` | Your NAS's tailnet name in two parts and Grafana's Caddy port (for example `20043`), all required shared values held by `networking` too. Compose builds the address you open Grafana at from them, such as `https://<your-nas>.<your-tailnet>.ts.net:<GRAFANA_HTTPS_PORT>/`, and Grafana builds its links from it. |
 | `GRAFANA_ALERTS_SEND_TOKEN` | Token of the bot that sends Grafana's alerts. Not typed: filled at Redeploy from the route the `GRAFANA_ALERTS_SEND` row picks (see below). May be blank. |
 
-The `GRAFANA_ALERTS_SEND` kind of message also fills `GRAFANA_ALERTS_SEND_APP`,
-`GRAFANA_ALERTS_SEND_TO` (the chat: a user's id or a group id) and
-`GRAFANA_ALERTS_SEND_TOPIC` (a topic in that group, or blank for the whole group).
+The `GRAFANA_ALERTS_SEND` kind of message also fills `GRAFANA_ALERTS_SEND_APP`
+(`telegram` or `discord`), `GRAFANA_ALERTS_SEND_TO` and
+`GRAFANA_ALERTS_SEND_TOPIC`:
+
+| App | `GRAFANA_ALERTS_SEND_TO` | `GRAFANA_ALERTS_SEND_TOPIC` |
+|---|---|---|
+| Telegram | the chat: a person's id or a group id | a topic in that group, or blank for the whole group |
+| Discord | the server's id | the channel's id; always set, since Grafana posts to a channel only |
+
 They show on the stack's page as one row, `GRAFANA_ALERTS_SEND`, that picks a
 named route, never as boxes.
 
@@ -76,7 +82,8 @@ same client id and secret. Deploy `auth` after both are saved.
 1. Open Grafana and sign in with **Sign in with Authentik**, or with the local
    admin account above.
 2. Open **Dashboards** and then **Lab — containers and drives** or **Lab — sites**.
-3. To get alerts on your phone, route them to a Telegram inbox:
+3. To get alerts on your phone, route them to a Telegram inbox (or a
+   Discord one, below):
    1. Make a bot with Telegram's BotFather.
    2. In **Settings** → **Alerts** → **Telegram**, add yourself on **People**
       (your Telegram id, such as `123456789`), the bot on **Bots**, and an
@@ -88,6 +95,13 @@ same client id and secret. Deploy `auth` after both are saved.
       use **Add route…** there for step 3), then **Save**.
    5. **Redeploy** the stack. It fills the keys from pick → route → inbox
       → bot.
+
+   For Discord instead, make the bot as in
+   [Make a Discord bot](/docs/console/alerts/#make-a-discord-bot), and in
+   **Settings** → **Alerts** → **Discord** add it on **Bots**, your server
+   and its channel on **Servers**, and an inbox on **Inboxes** that sends to
+   that server's channel. Then steps 3 to 5 are the same. The bot must be
+   able to view and post in the channel.
 
    See [Alerts](/docs/console/alerts/).
 
@@ -104,15 +118,23 @@ from files in the stack.
 
 ## Good to know
 
-- Telegram is optional. With no route (the `GRAFANA_ALERTS_SEND` row set to
+- Alerts are optional. With no route (the `GRAFANA_ALERTS_SEND` row set to
   **None**), the stack still deploys and monitoring keeps
-  working; the Telegram contact point is left out, so alerts run but are never
+  working; no contact point is placed, so alerts run but are never
   sent. repo-sync logs one line,
   `no route configured: GRAFANA_ALERTS_SEND is off (GRAFANA_ALERTS_SEND_APP is blank)`.
   That looks just like "nothing has fired", so route the kind if you want
   alerts.
+- On Discord, Grafana posts to a server's channel as the inbox's bot, using
+  the same bot token as every other sender; no Discord webhook is needed. A
+  message is cut to Discord's 2000 characters and pings no one.
+- A Discord route to a person inbox gives no Grafana alerts: Grafana posts
+  to a Discord channel only. repo-sync logs
+  `no route configured: GRAFANA_ALERTS_SEND is off (GRAFANA_ALERTS_SEND_TOPIC is blank, and Grafana posts to a Discord channel only)`.
+  Point the route at a server inbox to get them.
 - When the route moves, or its inbox's bot, token or Sends to changes, the line
   shows **changed, not redeployed**. Grafana keeps the old values until you
-  redeploy.
+  redeploy. Moving the route from one app to the other drops the old app's
+  contact point at that redeploy, so Grafana never posts with the old bot.
 - Dashboards you build in the UI are kept across redeploys. The provided data
   sources and the lab dashboards are reset from the stack's files on each deploy.

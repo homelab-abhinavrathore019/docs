@@ -1,6 +1,6 @@
 ---
 title: Alerts
-description: The bots, people, groups, inboxes and routes in Settings, and how each stack picks a route for every kind of message it makes.
+description: The Telegram and Discord bots, people, groups, servers, inboxes and routes in Settings, how to make a Discord bot, and how each stack picks a route for every kind of message it makes.
 sidebar:
   order: 7
 ---
@@ -109,11 +109,11 @@ id, so renaming one changes nothing else.
 
 ### Adding the level above from a picker
 
-Every picker that needs a bot, a user, a group, a topic, an inbox or a
-route is the same dropdown: **None** (where nothing is allowed), the items,
-then, under a rule, an action to add one: **Add bot…**, **Add chat…**,
-**Add group…**, **Add topic…**, **Add person…**, **Add inbox…** or **Add
-route…**. With nothing to pick yet it is still that dropdown: it opens to
+Every picker that needs a bot, a person, a group or server, a topic or
+channel, an inbox or a route is the same dropdown: **None** (where nothing is
+allowed), the items, then, under a rule, an action to add one: **Add bot…**,
+**Add chat…**, **Add group…**, **Add topic…**, **Add person…**, **Add
+server…**, **Add channel…**, **Add inbox…** or **Add route…**. With nothing to pick yet it is still that dropdown: it opens to
 **None** (where None is allowed) and the Add action, with no line or button
 beside it.
 
@@ -131,8 +131,8 @@ uses it:
 
 - a bot an inbox talks through;
 - a person an inbox names, in its Sends to or Answers messages from;
-- a group an inbox sends to; in the group's form, a topic an inbox sends
-  to keeps its × greyed the same way;
+- a group or server an inbox sends to; in its form, a topic or channel an
+  inbox sends to keeps its × greyed the same way;
 - an inbox a route uses;
 - a route a stack picks.
 
@@ -164,6 +164,45 @@ says why, and nothing is saved until it is fixed.
   no **None**: pick one of its channels (or **Add channel…**). Until you do,
   **Create** waits, saying "Pick one of the server’s channels."
 
+### Make a Discord bot
+
+Do this once in Discord, before adding the bot in the console.
+
+1. Open the [Discord developer portal](https://discord.com/developers/applications)
+   and choose **New Application**. Give it a name, such as "Lab alerts".
+2. On its **Bot** page, choose **Reset Token** and copy the token. Discord
+   shows it once; paste it into the console's **Add bot**.
+3. On the same page, under *Privileged Gateway Intents*, turn on **Message
+   Content Intent**. OpenClaw needs it to read what people write in a
+   server's channel. **Server Members Intent** is recommended too. Save.
+4. Invite the bot to your server: on **OAuth2** → *URL Generator*, tick the
+   `bot` scope, then the **View Channels** and **Send Messages**
+   permissions. Open the link it makes and pick your server.
+5. Check the bot can see and post in the channel you will use: in Discord,
+   the channel's settings → *Permissions* must not take **View Channel** or
+   **Send Messages** away from the bot or its role.
+6. Turn on *Developer Mode* (*User Settings* → *Advanced*). Right-click
+   yourself (or another person), the server and the channel and pick *Copy
+   ID* for each. Add them in the console on **People** and **Servers**.
+
+Then add an inbox and a route as for Telegram.
+
+- **A direct message needs a shared server.** A bot can message a person
+  only if the two share a server, and the person allows direct messages
+  from that server's members. A person inbox fails otherwise.
+- **Discord's refusals** show in the sending service's log, in Discord's own
+  words. `Missing Access` (code 50001) means the bot is not in that server
+  or cannot see the channel: invite it, or give it **View Channel** there.
+  `Missing Permissions` (code 50013) means it can see the channel but may
+  not post: give it **Send Messages** there.
+- **Grafana posts to a channel only.** A route to a person inbox gives no
+  Grafana alerts (see [grafana](/docs/stacks/monitoring/grafana/#good-to-know)).
+- **The first start with Discord needs the network.** OpenClaw's Discord
+  support is a plugin it installs the first time a route picks Discord, and
+  keeps after that. If the NAS cannot reach the internet then, Discord stays
+  off and Telegram keeps working; Redeploy once it can (see
+  [openclaw](/docs/stacks/automation/openclaw/#discord)).
+
 ## Settings → Alerts → Routes
 
 A **route** is a name and an inbox, such as "Lab alerts" → "Lab chat". You
@@ -180,7 +219,10 @@ line each:
 its **⋯** menu. The form asks for:
 
 - a **name**, unique, such as "Lab alerts" or "Ops pager";
-- a **inbox**: every inbox of every app, then **Add inbox…**.
+- an **inbox**: exactly one, on Telegram or on Discord. The list shows every
+  inbox of every app with its app ("Lab chat · Telegram"), then **Add
+  inbox…** for each app. Pointing a route at another app's inbox moves every
+  kind that picks it to that app at the next send.
 
 Saving or deleting a route asks for your code, then says so in a toast and
 logs it on Activity. Drag a line by its grip to change the order; that asks
@@ -191,7 +233,8 @@ no code, and it is the order the stack pages list routes in.
 Each kind of message a stack makes is one row among its values, like any
 other value: its grip, its tick, its name exactly as its keys spell it (such
 as `SIGNIN_ALERTS_SEND`), the hint `SIGNIN_ALERTS_SEND_*` in the ⓘ beside its name, and a **route** pick: **None**, your
-routes, then **Add route…**.
+routes, each with its inbox's app ("Lab alerts · Discord"), then **Add
+route…**.
 
 - Picking a route is a change on the page, like typing a value: the row
   shows *changed*, **Save** stores it with the stack's other values (no
@@ -243,10 +286,31 @@ A kind with no route picked is off:
 When what a row's route would send differs from what the stack was last
 sent, the row carries an amber **changed, not redeployed** tag. That happens
 when the pick changes, or the route's inbox, its bot, its token, its Sends
-to (a group's id or a topic's number included), its Answers messages from or
-its Owner ticks change. A change to a route shows the tag on every stack
-that picks it. **Redeploy** (or Pull & redeploy, Apply, Deploy missing)
-sends the new values and clears the tag.
+to (a group's or server's id, a topic's number or a channel's id included),
+its Answers messages from or its Owner ticks change. A change to a route
+shows the tag on every stack that picks it. **Redeploy** (or Pull &
+redeploy, Apply, Deploy missing) sends the new values and clears the tag.
+
+### Redeploy N stacks after a change
+
+Saving a route, an inbox, a bot, a group or server, or a person in Settings
+still only stores it. Once it is saved, the panel you saved in (Routes, or
+the app's panel) names the stacks the change moves, such as "Where
+automation, monitoring send messages changed. Nothing reaches them until
+redeployed.", and offers **Redeploy N stacks**.
+
+- A stack is named only when what it would send now differs from what it
+  was last sent. A rename alone names none, and with no stack named there is
+  no offer.
+- Several saves add up: change a bot, then an inbox, and the offer covers
+  the stacks of both until you press it.
+- Pressing it runs the same rollout as a shared value: the steps panel opens
+  over **Stacks** with each stack's status, and a toast says how it ended.
+- It is refused, in a red toast, while another rollout runs, when one of the
+  stacks is locked, or when none of them needs it any more (redeployed
+  meanwhile). A stack still missing a required value is named as the
+  panel's first row, and nothing is sent.
+- Not pressing it leaves those stacks **changed, not redeployed**.
 
 ### What Redeploy sends
 
@@ -321,10 +385,10 @@ that is not one of its keys (such as `BACKUP_REPORT_SEND_FOO`).
   (*SIGNIN_ALERTS_SEND go to Lab chat.*), or says automation picks no route for
   them, with a **Pick route** link to automation's page. See
   [AI sign-ins](/docs/stacks/automation/openclaw/#ai-sign-ins).
-- Adding, changing and deleting bots, users, groups, inboxes and routes are
-  logged on [Activity](/docs/console/activity/) → *Sign-ins*, naming the bot,
-  user, group, inbox or route, never a token or an id. So is reordering the routes, and
-  each pick a stack's Save changes, as "SIGNIN_ALERTS_SEND → Lab alerts on
-  automation".
-- [Backups](/docs/console/backups/) carry the bots, users, groups, inboxes,
-  routes and each stack's picks, tokens included.
+- Adding, changing and deleting bots, people, groups, servers, inboxes and
+  routes are logged on [Activity](/docs/console/activity/) → *Sign-ins*,
+  naming the bot, person, group, server, inbox or route, never a token or an
+  id. So is reordering the routes, and each pick a stack's Save changes, as
+  "SIGNIN_ALERTS_SEND → Lab alerts on automation".
+- [Backups](/docs/console/backups/) carry the bots, people, groups, servers,
+  inboxes, routes and each stack's picks, tokens included.

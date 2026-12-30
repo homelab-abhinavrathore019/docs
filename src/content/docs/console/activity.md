@@ -104,8 +104,9 @@ change to how people sign in or what they see:
   the gethomepage version changed (old and new);
 - set kinds and their sets created, changed, deleted or reordered, and a set
   made the default;
-- alert bots, users and inboxes added, changed or deleted, naming the bot,
-  user or inbox, never a token or an id;
+- alert bots, people, groups, servers and inboxes added, changed or
+  deleted, naming the bot, person, group, server or inbox, never a token or
+  an id;
 - routes added, changed, deleted or reordered, naming the route and its
   inbox, and each route a stack's Save picks or clears for a kind of
   message, such as "SIGNIN_ALERTS_SEND → Lab alerts on automation";

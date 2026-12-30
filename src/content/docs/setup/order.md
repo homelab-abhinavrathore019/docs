@@ -125,7 +125,7 @@ are yours alone and generate the secrets:
   naming it. The values you enter: your data
   folder (`HOMELAB_ROOT`), the NAS's tailnet name and LAN address, your media
   and download folders, admin emails, every port, image version, user ID and
-  time zone, and the outside tokens a stack needs (Telegram, Claude). It is a
+  time zone, and the outside tokens a stack needs (Claude). It is a
   one-time effort: an empty form, filled once.
 - **A value saved blank** is empty on purpose and goes, where the compose
   file allows it (an optional token, a sign-on client not made yet); where
@@ -305,7 +305,7 @@ from the pair and `GRAFANA_HTTPS_PORT`. Grafana's admin password is generated:
 its own. Its Authentik sign-in uses the client id and secret already saved for `auth`
 (shared values, required); people sign in with **Sign in with Authentik**,
 and the local admin stays as the fallback (see
-[grafana](/docs/stacks/monitoring/grafana/#sign-in)). Grafana's alerts reach Telegram once monitoring's `GRAFANA_ALERTS_SEND` row picks
+[grafana](/docs/stacks/monitoring/grafana/#sign-in)). Grafana's alerts reach Telegram or a Discord channel once monitoring's `GRAFANA_ALERTS_SEND` row picks
 a named route (a name and an inbox, built in *Settings → Alerts → Routes*),
 is saved and redeployed; until then they stay off and the stack deploys as
 usual (see [Alerts](/docs/console/alerts/)).
@@ -399,14 +399,16 @@ deploys without them; the OpenClaw features that use them (Claude, Google)
 won't work until they are set. The coder agent's Git name and email
 (`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`) may be saved blank too.
 
-Telegram needs nothing typed on the stack. Automation reads three kinds of
+Telegram and Discord need nothing typed on the stack. Automation reads three kinds of
 message, each a row on its page that picks a route: `SIGNIN_ALERTS_SEND`,
 `GMAIL_DIGEST_SEND` and `OPENCLAW_CHAT_SEND`. To turn them on:
 
-1. In *Settings* → *Alerts* → *Telegram*, add yourself on **People**, your bot
-   on **Bots**, and an inbox on **Inboxes**: the bot, **Sends to** (you, or a
-   group such as `-1001234567890`), and **Answers messages from** (who may
-   chat with OpenClaw).
+1. In *Settings* → *Alerts* → *Telegram* (or *Discord*), add yourself on
+   **People**, your bot on **Bots**, and an inbox on **Inboxes**: the bot,
+   **Sends to** (you, a Telegram group such as `-1001234567890`, or a
+   Discord server and its channel), and **Answers messages from** (who may
+   chat with OpenClaw). For a Discord bot, see
+   [Make a Discord bot](/docs/console/alerts/#make-a-discord-bot) first.
 2. In *Settings* → *Alerts* → **Routes**, add a named route: a name, such as
    "Lab alerts", and that inbox.
 3. On automation's page, pick that route on each kind's row (or use **Add

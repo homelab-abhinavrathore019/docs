@@ -18,7 +18,7 @@ moving to a new machine.
 The backup is the console's whole database: every stack's values and the sets
 each stack chooses, the people who can sign in,
 groups, apps, homepages and their raw config, Git credentials, set kinds and
-their sets, the alert bots and users, the console's settings, the sign-in log and the history. Restoring it
+their sets, the alert bots, people, groups, servers, inboxes and routes, the console's settings, the sign-in log and the history. Restoring it
 brings all of that back at once. Custom icons are files, not part of the
 database, so they are not in it.
 
@@ -65,7 +65,7 @@ very few of them yourself:
 | Database and admin passwords, Authentik's secret key and bootstrap token, Grafana's single sign-on client id and secret (shared by `auth` and `monitoring`), the arr apps' API keys and Seerr's API key, qBittorrent's password | *Generated*: **Generate** in the key's **⋯** menu makes each one; the console never makes one on its own. Save them before the first deploy. |
 | The database password, the arr keys, an app's port: any value more than one stack uses | Kept once in the console as a *shared value*, under one name, and used by every stack that needs it. |
 | Other single sign-on client IDs and secrets | Created in Authentik once it is up. Optional until then. |
-| Telegram bot token, Claude token, Google OAuth client | BotFather, `claude setup-token`, Google Cloud console. In *Settings* → *Alerts* → *Telegram*, add yourself on **People**, the bot on **Bots** with its token, and an inbox on **Inboxes**; then build a named route (a name and an inbox) in *Settings* → *Alerts* → **Routes**, pick it on each stack's row for that kind of message, **Save**, and **Redeploy**, which fills the keys from pick → route → inbox → bot (see [Alerts](/docs/console/alerts/)). A GitHub token is a Git credential set, also for the coder agent, which asks which set each repository uses (see [Credentials](/docs/console/credentials/)). |
+| Telegram or Discord bot token, Claude token, Google OAuth client | BotFather or the Discord developer portal (see [Make a Discord bot](/docs/console/alerts/#make-a-discord-bot)), `claude setup-token`, Google Cloud console. In *Settings* → *Alerts* → *Telegram* (or *Discord*), add yourself on **People**, the bot on **Bots** with its token, and an inbox on **Inboxes**; then build a named route (a name and an inbox) in *Settings* → *Alerts* → **Routes**, pick it on each stack's row for that kind of message, **Save**, and **Redeploy**, which fills the keys from pick → route → inbox → bot (see [Alerts](/docs/console/alerts/)). A GitHub token is a Git credential set, also for the coder agent, which asks which set each repository uses (see [Credentials](/docs/console/credentials/)). |
 
 So the rhythm is:
 

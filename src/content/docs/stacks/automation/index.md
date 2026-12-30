@@ -9,16 +9,16 @@ sidebar:
 ## What this stack is for
 
 The automation stack runs OpenClaw, a gateway for AI agents that you talk to in
-Telegram. Each agent does one job for you: checking on your downloads, summarising your
+Telegram or Discord. Each agent does one job for you: checking on your downloads, summarising your
 email, generating images and video, or writing code. A shared Chromium browser lets the
-coding agent use the web. Inside OpenClaw, `ai-auth` tells you on Telegram when a
+coding agent use the web. Inside OpenClaw, `ai-auth` tells you on Telegram or Discord when a
 Claude or ChatGPT sign-in needs you.
 
 ## Containers
 
 | Container | What it does | Reachable at |
 |---|---|---|
-| [openclaw](/docs/stacks/automation/openclaw/) | The AI agent gateway, its web interface, the Telegram bot and `ai-auth`, which checks the [AI sign-ins](/docs/stacks/automation/openclaw/#ai-sign-ins) | `https://<your-nas>.<your-tailnet>.ts.net:<OPENCLAW_HTTPS_PORT>` |
+| [openclaw](/docs/stacks/automation/openclaw/) | The AI agent gateway, its web interface, the Telegram and Discord bots and `ai-auth`, which checks the [AI sign-ins](/docs/stacks/automation/openclaw/#ai-sign-ins) | `https://<your-nas>.<your-tailnet>.ts.net:<OPENCLAW_HTTPS_PORT>` |
 | [chromium](/docs/stacks/automation/chromium/) | A full Chromium browser you can watch and use from your own browser | `https://<your-nas>.<your-tailnet>.ts.net:<CHROMIUM_HTTPS_PORT>` |
 | [Helper containers](/docs/stacks/automation/helpers/) | `repo-sync` (runs once at deploy) and `chromium-cdp-proxy` (lets the coding agent drive the browser) | Not reachable: internal only |
 
@@ -46,7 +46,7 @@ to deploy and names it. Before changing OpenClaw's, read
 
 It is step 11, the last, of [the setup order](/docs/setup/order/).
 
-Before the first deploy you need a few things from outside the lab: a Telegram bot (kept
+Before the first deploy you need a few things from outside the lab: a Telegram or Discord bot (kept
 in the console's [Alerts](/docs/console/alerts/), not on this stack), a
 Claude subscription token if Claude is enabled, and, for the agents you want, a Google OAuth client. Each is listed on the container's page. The `coder` agent's GitHub
 tokens are [Git credential sets](/docs/console/credentials/#repos-the-coder-agent-works-in)

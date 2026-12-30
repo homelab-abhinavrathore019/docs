@@ -37,8 +37,8 @@ once [networking](/docs/stacks/networking/) is up.
 - **Keeps the lab's shared secrets**: Git credentials, and sets of keys that
   go together, which stacks choose instead of typing them. See
   [credentials](/docs/console/credentials/).
-- **Decides where each kind of message goes**: Telegram bots, users and
-  inboxes, and one route per kind of message (sign-in alerts, Grafana
+- **Decides where each kind of message goes**: Telegram and Discord bots,
+  people and inboxes, and one route per kind of message (sign-in alerts, Grafana
   alerts, the Gmail digest, OpenClaw's chat) that every stack follows. See
   [alerts](/docs/console/alerts/).
 - **Backs itself up**, encrypted, to a private repository off the NAS. See
