@@ -306,7 +306,7 @@ its own. Its Authentik sign-in uses the client id and secret already saved for `
 (shared values, required); people sign in with **Sign in with Authentik**,
 and the local admin stays as the fallback (see
 [grafana](/docs/stacks/monitoring/grafana/#sign-in)). Grafana's alerts reach Telegram once monitoring's `GRAFANA_ALERTS_SEND` row picks
-a named route (a name and a channel, built in *Settings → Alerts → Routes*),
+a named route (a name and an inbox, built in *Settings → Alerts → Routes*),
 is saved and redeployed; until then they stay off and the stack deploys as
 usual (see [Alerts](/docs/console/alerts/)).
 
@@ -404,15 +404,15 @@ message, each a row on its page that picks a route: `SIGNIN_ALERTS_SEND`,
 `GMAIL_DIGEST_SEND` and `OPENCLAW_CHAT_SEND`. To turn them on:
 
 1. In *Settings* → *Alerts* → *Telegram*, add yourself on **Users**, your bot
-   on **Bots**, and a channel on **Channels**: the bot, **Sends to** (you, or a
+   on **Bots**, and an inbox on **Inboxes**: the bot, **Sends to** (you, or a
    group such as `-1001234567890`), and **Answers messages from** (who may
    chat with OpenClaw).
 2. In *Settings* → *Alerts* → **Routes**, add a named route: a name, such as
-   "Lab alerts", and that channel.
+   "Lab alerts", and that inbox.
 3. On automation's page, pick that route on each kind's row (or use **Add
    route…** there for step 2), then **Save**.
 4. **Redeploy** automation. It fills each kind's keys from pick → route →
-   channel → bot.
+   inbox → bot.
 
 A kind with no route picked is off: OpenClaw keeps working and logs one
 *no route configured* line for it. See [Alerts](/docs/console/alerts/).

@@ -103,7 +103,7 @@ Each kind holds **sets**: one value for each of its keys. For the mail relay
 kind, each set is one relay, such as "home relay", with its password and
 host. A key belongs to at most one kind.
 
-Telegram is built in, and is not a set kind: its bots, users and channels
+Telegram is built in, and is not a set kind: its bots, users and inboxes
 are kept in *Settings* → [Alerts](/docs/console/alerts/). A kind holding a
 Telegram key is refused.
 

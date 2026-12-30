@@ -7,7 +7,7 @@ sidebar:
 
 ## What it does
 
-OpenClaw runs AI agents on your NAS and connects them to a Telegram channel that only
+OpenClaw runs AI agents on your NAS and connects them to a Telegram inbox that only
 the people you choose can message. It uses your Claude subscription, your ChatGPT subscription, or both:
 `AI_PROVIDERS` says which. It never uses API keys. It has a web interface too, for
 chatting with the agents and checking their state.
@@ -34,9 +34,9 @@ message no other agent takes.
 - Web interface: `https://<your-nas>.<your-tailnet>.ts.net:<OPENCLAW_HTTPS_PORT>`, after signing in
   with Authentik. It asks for the gateway token (`OPENCLAW_GATEWAY_TOKEN`) the first
   time.
-- Telegram: message the bot of the channel behind the route automation picks
+- Telegram: message the bot of the inbox behind the route automation picks
   for `OPENCLAW_CHAT_SEND`, from an
-  account in that channel's Answers messages from. See [Telegram](#telegram).
+  account in that inbox's Answers messages from. See [Telegram](#telegram).
 - The gateway is also published on the LAN at `http://<your-nas>:<OPENCLAW_HOST_PORT>`.
 
 ## Before you deploy
@@ -66,13 +66,13 @@ Core:
   container. It has a default, so you rarely change it. The console reaches `ai-auth`
   on it over the automation link.
 - Telegram: nothing to type. The three kinds of message automation reads are
-  rows on its page, each picking a named route (a name and a channel, built in
+  rows on its page, each picking a named route (a name and an inbox, built in
   **Settings** → **Alerts** → **Routes**). **Save** stores the picks, and each
-  Redeploy fills their keys from pick → route → channel → bot. See
+  Redeploy fills their keys from pick → route → inbox → bot. See
   [Telegram](#telegram).
 - Owners: nothing to type either. Tick **Owner** beside yourself (and anyone
-  else who should own OpenClaw) in the chat channel's Answers messages from, in
-  **Settings** → **Alerts** → **Telegram** → **Channels**. Each person there
+  else who should own OpenClaw) in the chat inbox's Answers messages from, in
+  **Settings** → **Alerts** → **Telegram** → **Inboxes**. Each person there
   is a user on the **Users** tab (a name and a Telegram id such as
   `123456789`; ask @userinfobot for yours). Only owners get owner-only
   commands (such as `/model -a`); Redeploy sends their ids as
@@ -165,10 +165,10 @@ For the `coder` agent:
 ## Telegram
 
 Automation reads three kinds of message. Each is a row on automation's page
-that picks a named route: build the route (a name and a channel) in
+that picks a named route: build the route (a name and an inbox) in
 **Settings** → **Alerts** → **Routes**, pick it on the kind's row (or use
 **Add route…** there), **Save**, and **Redeploy**. Redeploy fills the kind's
-keys from pick → route → channel → bot. See [Alerts](/docs/console/alerts/).
+keys from pick → route → inbox → bot. See [Alerts](/docs/console/alerts/).
 
 | Kind | What it is | Keys |
 |---|---|---|
@@ -176,24 +176,24 @@ keys from pick → route → channel → bot. See [Alerts](/docs/console/alerts/
 | `GMAIL_DIGEST_SEND` | the `mail` agent's daily digest | `GMAIL_DIGEST_SEND_*` |
 | `SIGNIN_ALERTS_SEND` | `ai-auth`'s warnings (see [Alerts](#alerts)) | `SIGNIN_ALERTS_SEND_*` |
 
-### `OPENCLAW_CHAT_SEND` is a channel
+### `OPENCLAW_CHAT_SEND` is an inbox
 
-The channel of the route `OPENCLAW_CHAT_SEND` picks decides everything about the chat:
+The inbox of the route `OPENCLAW_CHAT_SEND` picks decides everything about the chat:
 
 - **Its bot** is the one OpenClaw listens on.
-- **The channel's Answers messages from** is OpenClaw's allow list. The people ticked **Owner** in it own OpenClaw's
+- **The inbox's Answers messages from** is OpenClaw's allow list. The people ticked **Owner** in it own OpenClaw's
   owner-only commands.
   Anyone on the list can ask the agents to read your Gmail, or ask the `coder`
   agent to push to a repository with the Git credential mapped to it, and
   answer its question about which set to map, so list only people you trust.
-- **The channel's Sends to** is where OpenClaw answers. A user: direct chats only. A group
+- **The inbox's Sends to** is where OpenClaw answers. A user: direct chats only. A group
   (such as `-1001234567890`): that group too, for the same people, and direct
   chats keep working. A group and a topic: OpenClaw answers in that topic.
 - **Its answers** setting says whether OpenClaw answers every message in the
   group or only when tagged.
 
 The bot token is never written to disk: OpenClaw's config names it, and reads
-it from the container's environment at start. A channel's **Sends to** that is not a chat id,
+it from the container's environment at start. An inbox's **Sends to** that is not a chat id,
 a topic without a group or that is not a whole number from 1, an answers
 value other than `every` or `tagged`, or an allowed or owner id that is not
 all digits turns the chat off, exactly as with no route: OpenClaw logs one
@@ -203,7 +203,7 @@ and keeps starting.
 
 ### `GMAIL_DIGEST_SEND`
 
-The digest goes where its route's channel sends (the channel's **Sends to**), through that channel's
+The digest goes where its route's inbox sends (the inbox's **Sends to**), through that inbox's
 bot. On every start, the digest job is pointed at the route, so a changed
 route needs only a **Redeploy**. With no route, the job is removed.
 
@@ -218,8 +218,8 @@ With `OPENCLAW_CHAT_SEND` set to **None**, the agents still answer in the web in
 
 1. Deploy the stack and wait for the container to show **healthy**. The first start
    takes several minutes.
-2. Route `OPENCLAW_CHAT_SEND` to a channel (see [Telegram](#telegram)), **Redeploy**,
-   then message that channel's bot in Telegram. It should answer.
+2. Route `OPENCLAW_CHAT_SEND` to an inbox (see [Telegram](#telegram)), **Redeploy**,
+   then message that inbox's bot in Telegram. It should answer.
 3. **Sign in to the AI subscriptions** in the console, in **Settings → AI sign-ins**:
    [Sign in to Claude](#sign-in-to-claude) and, if OpenClaw should use it,
    [Connect ChatGPT](#connect-chatgpt).
@@ -235,7 +235,7 @@ means signing in again.
 
 - In Portainer, `openclaw` shows **healthy**.
 - The web interface loads after the Authentik sign-in.
-- The chat channel's bot answers you in Telegram, and ignores any account not
+- The chat inbox's bot answers you in Telegram, and ignores any account not
   in its Answers messages from.
 - `/model status` in Telegram shows the model in use.
 - In the console, **Settings → AI sign-ins** shows each enabled provider as
@@ -256,8 +256,8 @@ the gateway's models probe.
 
 `ai-auth` sends one Telegram message each time a sign-in OpenClaw was using breaks:
 expired, expiring (under 30 days left), or sign in again. If the same bad state lasts
-24 hours, it sends again. It sends to the channel of the route `SIGNIN_ALERTS_SEND`
-picks, through that channel's bot, so alerts still arrive while the OpenClaw gateway is
+24 hours, it sends again. It sends to the inbox of the route `SIGNIN_ALERTS_SEND`
+picks, through that inbox's bot, so alerts still arrive while the OpenClaw gateway is
 down. With no route it sends nothing, and logs
 `[ai-auth] no route configured: SIGNIN_ALERTS_SEND is off (…)`. A disabled provider is
 never alerted on, and neither is one that was never signed in: *Not signed in* sends
@@ -278,7 +278,7 @@ the AI subscriptions. It has one row for Claude and one for ChatGPT. Each row ha
 - Open the row to sign in: for Claude, the token form; for ChatGPT, **Connect**
   (both below).
 
-One line names the channel sign-in alerts go to (*SIGNIN_ALERTS_SEND go to Lab
+One line names the inbox sign-in alerts go to (*SIGNIN_ALERTS_SEND go to Lab
 chat.*), or says *SIGNIN_ALERTS_SEND go nowhere: automation picks no route for them.*,
 with **Pick route**, a link to automation's page. It shows even while OpenClaw
 cannot be asked.

@@ -1036,7 +1036,7 @@ from its compose file, as on every stack. The Claude and ChatGPT sign-ins are in
   reads: `SIGNIN_ALERTS_SEND`, `GMAIL_DIGEST_SEND` and `OPENCLAW_CHAT_SEND`, each
   picking a route (**None**, your routes, or **Add route…**). Routes are
   built in Settings → Alerts → Routes. OpenClaw's owners are not picked on
-  the page: they are ticked in the chat's channel; see
+  the page: they are ticked in the chat's inbox; see
   [Alerts](/docs/console/alerts/#owners-openclaw).
 - Its values are checked when you save: whole numbers for user and group IDs
   and container ports, published ports from 1024 to 65535, absolute folder

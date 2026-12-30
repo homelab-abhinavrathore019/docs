@@ -104,10 +104,10 @@ change to how people sign in or what they see:
   the gethomepage version changed (old and new);
 - set kinds and their sets created, changed, deleted or reordered, and a set
   made the default;
-- alert bots, users and channels added, changed or deleted, naming the bot,
-  user or channel, never a token or an id;
+- alert bots, users and inboxes added, changed or deleted, naming the bot,
+  user or inbox, never a token or an id;
 - routes added, changed, deleted or reordered, naming the route and its
-  channel, and each route a stack's Save picks or clears for a kind of
+  inbox, and each route a stack's Save picks or clears for a kind of
   message, such as "SIGNIN_ALERTS_SEND → Lab alerts on automation";
 - a stack's chosen sets cleared when the stack is deleted and its values
   forgotten, each logged. Choosing a set on a stack's page is not logged here:

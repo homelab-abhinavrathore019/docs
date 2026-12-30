@@ -1,6 +1,6 @@
 ---
 title: Alerts
-description: The bots, people, groups, channels and routes in Settings, and how each stack picks a route for every kind of message it makes.
+description: The bots, people, groups, inboxes and routes in Settings, and how each stack picks a route for every kind of message it makes.
 sidebar:
   order: 7
 ---
@@ -18,8 +18,8 @@ Settings → Alerts
 │   ├─ Bots          name, token
 │   ├─ Users         name, Telegram id
 │   ├─ Groups        name, Group id, topics
-│   └─ Channels      a bot, Sends to, Answers messages from, how it answers
-└─ Routes            a name and a channel
+│   └─ Inboxes       a bot, Sends to, Answers messages from, how it answers
+└─ Routes            a name and an inbox
 
 Stack page
 └─ one row per kind of message → a route, or None
@@ -31,15 +31,15 @@ of their own, with the same four tabs.
 ## Settings → Alerts → Telegram
 
 The **Telegram** row (`#settings/telegram`) opens a side panel with four
-tabs, **Bots**, **Users**, **Groups** and **Channels**. Each tab is a list
+tabs, **Bots**, **Users**, **Groups** and **Inboxes**. Each tab is a list
 with its own button: **Add bot**, **Add user**, **Add group** or **Add
-channel**. Opening or adding one
+inbox**. Opening or adding one
 opens its form in a second panel on top. Creating, editing and deleting ask
 for a code from your authenticator, and every outcome is said in a toast.
 
 ### Users
 
-A user is a person: someone a channel sends to, or whose messages OpenClaw
+A user is a person: someone an inbox sends to, or whose messages OpenClaw
 answers.
 
 - a **name**, as the console shows them, such as "Me";
@@ -49,7 +49,7 @@ answers.
 ### Groups
 
 A group is a Telegram group chat the bots post in, saved once so every
-channel can pick it by name:
+inbox can pick it by name:
 
 - a **name**, yours to choose, such as "Lab team";
 - its **Group id** on Telegram, which starts with `-100`, such as
@@ -60,8 +60,8 @@ channel can pick it by name:
   **Add topic**. No two topics can share a name or a number.
 
 The list, headed **Group** and **Group id**, shows each group's name, how
-many topics it has, its id, and the channels sending to it. Changing a group's id or a topic's number is picked
-up by every channel that uses it.
+many topics it has, its id, and the inboxes sending to it. Changing a group's id or a topic's number is picked
+up by every inbox that uses it.
 
 ### Bots
 
@@ -73,11 +73,11 @@ A bot is what sends. Make it with @BotFather in Telegram, then **Add bot**:
   Leave it blank when editing to keep the stored one.
 
 A bot holds no chat of its own, and there is no default bot. A bot is used
-only through the channels that name it.
+only through the inboxes that name it.
 
-### Channels
+### Inboxes
 
-A channel is where a bot posts messages. **Add channel** asks for:
+An inbox is where a bot posts messages. **Add inbox** asks for:
 
 - a **name**, unique within Telegram, such as "Lab chat" or "Ops";
 - a **bot**, the one that sends and listens here;
@@ -94,9 +94,9 @@ A channel is where a bot posts messages. **Add channel** asks for:
   who may use the agent's owner-only commands. Removing a person removes
   their tick;
 - **answers**: every message, or only when tagged (the default). Again, only
-  for a channel people chat in.
+  for an inbox people chat in.
 
-The list shows each channel's name and, under it, only when it answers:
+The list shows each inbox's name and, under it, only when it answers:
 "answers when tagged" or "answers every message".
 
 The form shows the bot, users, groups and topics by name but stores them by
@@ -104,10 +104,10 @@ id, so renaming one changes nothing else.
 
 ### Adding the level above from a picker
 
-Every picker that needs a bot, a user, a group, a topic, a channel or a
+Every picker that needs a bot, a user, a group, a topic, an inbox or a
 route is the same dropdown: **None** (where nothing is allowed), the items,
 then, under a rule, an action to add one: **Add bot…**, **Add chat…**,
-**Add group…**, **Add topic…**, **Add person…**, **Add channel…** or **Add
+**Add group…**, **Add topic…**, **Add person…**, **Add inbox…** or **Add
 route…**. With nothing to pick yet it is still that dropdown: it opens to
 **None** (where None is allowed) and the Add action, with no line or button
 beside it.
@@ -124,18 +124,18 @@ screen.
 Nothing in use can be deleted. Delete is greyed, and hovering it names what
 uses it:
 
-- a bot a channel talks through;
-- a user a channel names, in its Sends to or Answers messages from;
-- a group a channel sends to; in the group's form, a topic a channel sends
+- a bot an inbox talks through;
+- a user an inbox names, in its Sends to or Answers messages from;
+- a group an inbox sends to; in the group's form, a topic an inbox sends
   to keeps its × greyed the same way;
-- a channel a route uses;
+- an inbox a route uses;
 - a route a stack picks.
 
 Change those first.
 
 ## Settings → Alerts → Routes
 
-A **route** is a name and a channel, such as "Lab alerts" → "Lab chat". You
+A **route** is a name and an inbox, such as "Lab alerts" → "Lab chat". You
 build the routes here; the stacks pick them. The **Routes** row
 (`#settings/alert-routes`) sits under the app rows and lists your routes, one
 line each:
@@ -143,13 +143,13 @@ line each:
 - the route's name;
 - under it, the stacks that pick it ("Picked by automation, monitoring"), or
   *Not picked yet*;
-- its channel, shown as "Lab chat · Telegram".
+- its inbox, shown as "Lab chat · Telegram".
 
 **Add route** opens the route form; so does clicking a line, or **Edit** in
 its **⋯** menu. The form asks for:
 
 - a **name**, unique, such as "Lab alerts" or "Ops pager";
-- a **channel**: every channel of every app, then **Add channel…**.
+- a **inbox**: every inbox of every app, then **Add inbox…**.
 
 Saving or deleting a route asks for your code, then says so in a toast and
 logs it on Activity. Drag a line by its grip to change the order; that asks
@@ -211,7 +211,7 @@ A kind with no route picked is off:
 
 When what a row's route would send differs from what the stack was last
 sent, the row carries an amber **changed, not redeployed** tag. That happens
-when the pick changes, or the route's channel, its bot, its token, its Sends
+when the pick changes, or the route's inbox, its bot, its token, its Sends
 to (a group's id or a topic's number included), its Answers messages from or
 its Owner ticks change. A change to a route shows the tag on every stack
 that picks it. **Redeploy** (or Pull & redeploy, Apply, Deploy missing)
@@ -219,14 +219,14 @@ sends the new values and clears the tag.
 
 ### What Redeploy sends
 
-At each send to Portainer, the console follows pick → route → channel → bot
+At each send to Portainer, the console follows pick → route → inbox → bot
 and fills each kind's keys:
 
 | Key | Filled with |
 |---|---|
-| `<NAME>_APP` | the channel's app: `telegram` |
-| `<NAME>_TOKEN` | the channel's bot's token |
-| `<NAME>_TO` | the channel's Sends to: the user's id, or the saved group's id |
+| `<NAME>_APP` | the inbox's app: `telegram` |
+| `<NAME>_TOKEN` | the inbox's bot's token |
+| `<NAME>_TO` | the inbox's Sends to: the user's id, or the saved group's id |
 | `<NAME>_TOPIC` | the picked topic's number, or blank for the whole chat |
 | `<NAME>_ALLOWED` | the ids in its Answers messages from, comma-separated, in order |
 | `<NAME>_ANSWERS` | `every` or `tagged` |
@@ -237,13 +237,13 @@ these keys is never sent.
 
 ### Owners (OpenClaw)
 
-OpenClaw's owners are the people ticked **Owner** in the chat channel's
+OpenClaw's owners are the people ticked **Owner** in the chat inbox's
 Answers messages from. Only they get OpenClaw's owner-only commands. With
 nobody ticked, OpenClaw still chats and nobody has those commands. A tick
-changed in the channel shows **changed, not redeployed** on automation's
+changed in the inbox shows **changed, not redeployed** on automation's
 `OPENCLAW_CHAT_SEND` row until you **Redeploy**.
 
-Keep the chat channel's Answers messages from short on purpose: anyone in it can ask
+Keep the chat inbox's Answers messages from short on purpose: anyone in it can ask
 OpenClaw's agents to read the owner's Gmail and push with the owner's GitHub
 token.
 
@@ -283,14 +283,14 @@ that is not one of its keys (such as `BACKUP_REPORT_SEND_FOO`).
 
 ## Where else it shows
 
-- *Settings* → **AI sign-ins** names the channel sign-in alerts go to
+- *Settings* → **AI sign-ins** names the inbox sign-in alerts go to
   (*SIGNIN_ALERTS_SEND go to Lab chat.*), or says automation picks no route for
   them, with a **Pick route** link to automation's page. See
   [AI sign-ins](/docs/stacks/automation/openclaw/#ai-sign-ins).
-- Adding, changing and deleting bots, users, groups, channels and routes are
+- Adding, changing and deleting bots, users, groups, inboxes and routes are
   logged on [Activity](/docs/console/activity/) → *Sign-ins*, naming the bot,
-  user, group, channel or route, never a token or an id. So is reordering the routes, and
+  user, group, inbox or route, never a token or an id. So is reordering the routes, and
   each pick a stack's Save changes, as "SIGNIN_ALERTS_SEND → Lab alerts on
   automation".
-- [Backups](/docs/console/backups/) carry the bots, users, groups, channels,
+- [Backups](/docs/console/backups/) carry the bots, users, groups, inboxes,
   routes and each stack's picks, tokens included.

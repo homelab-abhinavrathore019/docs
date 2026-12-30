@@ -76,17 +76,17 @@ same client id and secret. Deploy `auth` after both are saved.
 1. Open Grafana and sign in with **Sign in with Authentik**, or with the local
    admin account above.
 2. Open **Dashboards** and then **Lab — containers and drives** or **Lab — sites**.
-3. To get alerts on your phone, route them to a Telegram channel:
+3. To get alerts on your phone, route them to a Telegram inbox:
    1. Make a bot with Telegram's BotFather.
    2. In **Settings** → **Alerts** → **Telegram**, add yourself on **Users**
-      (your Telegram id, such as `123456789`), the bot on **Bots**, and a
-      channel on **Channels**: that bot, and **Sends to** (you, or a group id such
+      (your Telegram id, such as `123456789`), the bot on **Bots**, and an
+      inbox on **Inboxes**: that bot, and **Sends to** (you, or a group id such
       as `-1001234567890`, with a topic if you like).
    3. In **Settings** → **Alerts** → **Routes**, add a route: a name, such
-      as "Ops pager", and that channel.
+      as "Ops pager", and that inbox.
    4. On monitoring's page, pick that route on the `GRAFANA_ALERTS_SEND` row (or
       use **Add route…** there for step 3), then **Save**.
-   5. **Redeploy** the stack. It fills the keys from pick → route → channel
+   5. **Redeploy** the stack. It fills the keys from pick → route → inbox
       → bot.
 
    See [Alerts](/docs/console/alerts/).
@@ -111,7 +111,7 @@ from files in the stack.
   `no route configured: GRAFANA_ALERTS_SEND is off (GRAFANA_ALERTS_SEND_APP is blank)`.
   That looks just like "nothing has fired", so route the kind if you want
   alerts.
-- When the route moves, or its channel's bot, token or Sends to changes, the line
+- When the route moves, or its inbox's bot, token or Sends to changes, the line
   shows **changed, not redeployed**. Grafana keeps the old values until you
   redeploy.
 - Dashboards you build in the UI are kept across redeploys. The provided data

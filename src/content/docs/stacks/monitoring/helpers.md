@@ -28,7 +28,7 @@ Not reachable: it runs once on each deploy and exits.
 | `HOMELAB_ROOT` | Folder on the NAS where the lab keeps each stack's config and data. |
 | `PUID`, `PGID` | User and group ID on the NAS that will own the stack's folders. |
 | `HOST_IP` | Your NAS's LAN address, written into Prometheus's settings. |
-| `GRAFANA_ALERTS_SEND_APP`, `GRAFANA_ALERTS_SEND_TO`, `GRAFANA_ALERTS_SEND_TOPIC` | Filled at Redeploy from the route monitoring's `GRAFANA_ALERTS_SEND` row picks (routes are named, a name and a channel, in the console's **Settings** → **Alerts** → **Routes**), following pick → route → channel → bot; never typed, and all may be blank. repo-sync writes the channel's Sends to and topic into Grafana's contact point. |
+| `GRAFANA_ALERTS_SEND_APP`, `GRAFANA_ALERTS_SEND_TO`, `GRAFANA_ALERTS_SEND_TOPIC` | Filled at Redeploy from the route monitoring's `GRAFANA_ALERTS_SEND` row picks (routes are named, a name and an inbox, in the console's **Settings** → **Alerts** → **Routes**), following pick → route → inbox → bot; never typed, and all may be blank. repo-sync writes the inbox's Sends to and topic into Grafana's contact point. |
 | `GRAFANA_ALERTS_SEND` | A switch, not a value of its own: `on` when the route gives a token (`${GRAFANA_ALERTS_SEND_TOKEN:+on}`), empty otherwise. The token itself never reaches repo-sync. |
 
 repo-sync places Grafana's Telegram contact point and alert policy only when
