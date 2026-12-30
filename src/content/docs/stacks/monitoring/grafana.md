@@ -46,7 +46,8 @@ The `GRAFANA_ALERTS_SEND` kind of message also fills `GRAFANA_ALERTS_SEND_APP`
 | App | `GRAFANA_ALERTS_SEND_TO` | `GRAFANA_ALERTS_SEND_TOPIC` |
 |---|---|---|
 | Telegram | the chat: a person's id or a group id | a topic in that group, or blank for the whole group |
-| Discord | the server's id | the channel's id; always set, since Grafana posts to a channel only |
+| Discord, server inbox | the server's id | the channel's id |
+| Discord, person inbox | the person's id | blank, so no Grafana alerts: Grafana posts to a Discord channel only |
 
 They show on the stack's page as one row, `GRAFANA_ALERTS_SEND`, that picks a
 named route, never as boxes.

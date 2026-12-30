@@ -105,7 +105,7 @@ host. A key belongs to at most one kind.
 
 Telegram and Discord are built in, and are not set kinds: their bots, people
 and inboxes are kept in *Settings* → [Alerts](/docs/console/alerts/). A kind holding a
-Telegram key is refused.
+Telegram or Discord key is refused.
 
 ### Make a kind and its sets
 

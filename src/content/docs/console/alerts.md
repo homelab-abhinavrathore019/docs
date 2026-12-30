@@ -198,9 +198,11 @@ Then add an inbox and a route as for Telegram.
 - **Grafana posts to a channel only.** A route to a person inbox gives no
   Grafana alerts (see [grafana](/docs/stacks/monitoring/grafana/#good-to-know)).
 - **The first start with Discord needs the network.** OpenClaw's Discord
-  support is a plugin it installs the first time a route picks Discord, and
-  keeps after that. If the NAS cannot reach the internet then, Discord stays
-  off and Telegram keeps working; Redeploy once it can (see
+  support is a plugin it installs the first time a route picks Discord, at
+  OpenClaw's own version, and keeps after that. A new OpenClaw version
+  installs its own plugin again at start, so it needs the network again. If
+  the NAS cannot reach the internet then, Discord stays off and Telegram
+  keeps working; Redeploy once it can (see
   [openclaw](/docs/stacks/automation/openclaw/#discord)).
 
 ## Settings → Alerts → Routes
@@ -221,7 +223,7 @@ its **⋯** menu. The form asks for:
 - a **name**, unique, such as "Lab alerts" or "Ops pager";
 - an **inbox**: exactly one, on Telegram or on Discord. The list shows every
   inbox of every app with its app ("Lab chat · Telegram"), then **Add
-  inbox…** for each app. Pointing a route at another app's inbox moves every
+  Telegram inbox…** and **Add Discord inbox…**. Pointing a route at another app's inbox moves every
   kind that picks it to that app at the next send.
 
 Saving or deleting a route asks for your code, then says so in a toast and

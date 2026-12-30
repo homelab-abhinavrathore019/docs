@@ -245,11 +245,25 @@ inbox. Every Discord id is 17 to 20 digits.
   only when the two share a server.
 - **The first start with Discord needs the network.** Discord support is a
   plugin OpenClaw installs the first time a route picks Discord, at
-  OpenClaw's own version, and keeps in its data folder. The log then says
+  OpenClaw's own version, and keeps in its data folder. A new OpenClaw
+  version installs its own plugin again at start, so it needs the network
+  again. The log then says
   `[entrypoint] Discord plugin installed (@openclaw/discord@<version>)`. If the
   install fails, Discord stays off with one warning,
   `[entrypoint] WARNING: could not install the Discord plugin (@openclaw/discord@<version>): Discord is off. OpenClaw said: …`,
   and Telegram keeps working. Redeploy once the NAS can reach the internet.
+- **If the Discord settings cannot be written.** So that someone removed
+  from an inbox can never keep chatting on the last start's list:
+  - With a Discord plugin installed (even an older one, after a failed
+    update), a failed write of the Discord users stops the container, and
+    Telegram with it:
+    `[entrypoint] FATAL: could not write the Discord users (see the error above) — fix it in the console and redeploy.`
+  - With no Discord plugin installed, nobody can chat on Discord, so it only
+    warns and start-up goes on:
+    `[entrypoint] WARNING: could not write the Discord users (see the error above): no Discord plugin is installed, so nobody can chat there`.
+  - A failed write of the Gmail digest's own Discord account only warns, and
+    the digest is not sent:
+    `[entrypoint] WARNING: could not write the Gmail digest's Discord account (see the error above): the digest is not sent`.
 - **When Discord refuses.** The log shows Discord's own answer, and the
   service keeps running. For example
   `[ai-auth] alert for <provider> not sent, will try again: Discord answered 403 to the post in channel <id>: {"message": "Missing Access", "code": 50001}`.
