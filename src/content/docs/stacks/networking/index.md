@@ -34,10 +34,10 @@ Compose has no fallback, so a stack missing one refuses to deploy and names it.
 
 ## Depends on
 
-- `auth`: Authentik, which Caddy asks before opening the apps still behind it.
-- `console`: the console, which Caddy asks for apps that use the console's
-  sign-in (Sonarr, Radarr, Prowlarr, Bazarr, Qui, Pi-hole, Prometheus, the
-  homepage).
+- `auth`: Authentik, whose sign-in page Caddy serves for the apps that sign in
+  with it (OpenID Connect).
+- `console`: the console, which Caddy asks before opening every app with no
+  login of its own (and the homepage): your persona's group must have the app.
 
 It is **step 6** of the [setup order](/docs/setup/order/), after `auth`.
 

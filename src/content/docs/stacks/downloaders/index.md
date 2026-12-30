@@ -45,8 +45,9 @@ refuses to deploy and names it.
 
 ## Depends on and deploy order
 
-- **networking** and **auth**: every app is reached through Caddy, and most of them
-  ask you to sign in with Authentik first.
+- **networking**: every app is reached through Caddy, and most of them ask you
+  to sign in with your console account first (your persona's group must have the
+  app). **auth**: Qui can sign you in with Authentik.
 - **media**: Seerr reaches Jellyfin over the lab's shared network
   (`homelab-net`). Deploy media before this stack.
 - **automation** comes after this stack: its arr agent reaches the apps over the

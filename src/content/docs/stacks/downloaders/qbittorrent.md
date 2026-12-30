@@ -13,7 +13,8 @@ the time you never need to open it.
 
 ## Reach it
 
-`https://<your-nas>.<your-tailnet>.ts.net:<QBITTORRENT_HTTPS_PORT>`, after signing in with Authentik. Its
+`https://<your-nas>.<your-tailnet>.ts.net:<QBITTORRENT_HTTPS_PORT>`. It asks you to sign in with your
+console account; your persona's group must have qBittorrent in its apps. Its
 web page is not reachable on the LAN. For a nicer interface, use
 [qui](/docs/stacks/downloaders/qui/).
 
@@ -51,6 +52,7 @@ default categories, `tv-sonarr` and `radarr`; if they are missing under
 
 ## Good to know
 
-- qBittorrent's own login is switched off; Authentik in front of it is the lock.
+- qBittorrent's own login is switched off; the console's sign-in in front of it
+  is the lock.
 - The automation stack's arr agent uses the same user name and password: both are
   shared values, `QBITTORRENT_WEBUI_USER` and `QBITTORRENT_WEBUI_PASSWORD`.

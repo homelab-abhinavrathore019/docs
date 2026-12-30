@@ -10,8 +10,9 @@ sidebar:
 Caddy receives every HTTPS request to `<your-nas>.<your-tailnet>.ts.net` and
 passes it to the right app. Each app has its own HTTPS port from the lab's port
 scheme. Caddy gets its certificates from Tailscale, so browsers trust them with
-no warning. For apps without their own login, Caddy asks Authentik or the
-console to check who you are before letting the request through.
+no warning. For apps without their own login, Caddy asks the console to check
+who you are, and that your persona's group has the app, before letting the
+request through.
 
 ## Reach it
 

@@ -14,8 +14,9 @@ other apps reach it at `seerr:<SEERR_CONTAINER_PORT>`.
 
 ## Reach it
 
-`https://<your-nas>.<your-tailnet>.ts.net:<SEERR_HTTPS_PORT>`: Authentik asks you to sign in first,
-then Seerr asks for its own login (your Jellyfin account). It is also published on the
+`https://<your-nas>.<your-tailnet>.ts.net:<SEERR_HTTPS_PORT>`: the console asks you to sign in
+first (your persona's group must have Seerr in its apps), then Seerr asks for its own
+login (your Jellyfin account). It is also published on the
 LAN at `http://<your-nas>:<SEERR_HOST_PORT>`.
 
 ## Before you deploy

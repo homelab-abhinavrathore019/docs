@@ -14,7 +14,8 @@ for it.
 
 ## Reach it
 
-`https://<your-nas>.<your-tailnet>.ts.net:<CHROMIUM_HTTPS_PORT>`, after signing in with Authentik.
+`https://<your-nas>.<your-tailnet>.ts.net:<CHROMIUM_HTTPS_PORT>`. It asks you to sign in with your
+console account; your persona's group must have Chromium in its apps.
 It is not reachable on the LAN: its port only listens for Caddy.
 
 ## Before you deploy

@@ -10,8 +10,8 @@ sidebar:
 
 `auth` runs [Authentik](https://goauthentik.io/), the lab's single sign-on.
 Apps that support OpenID Connect send you to Authentik to sign in. Apps with no
-login of their own are protected by Caddy, which asks Authentik before letting
-a request through.
+login of their own are protected by Caddy, which asks the console (not
+Authentik) before letting a request through.
 
 ## Containers
 
@@ -35,8 +35,7 @@ deploy and names it.
 ## Depends on
 
 - `databases`: Postgres. Authentik has used no Redis since 2025.10.
-- `networking` comes after it: Caddy serves Authentik over HTTPS and uses it to
-  protect apps.
+- `networking` comes after it: Caddy serves Authentik over HTTPS.
 
 It is **step 5** of the [setup order](/docs/setup/order/), after `databases`
 and before `networking`.

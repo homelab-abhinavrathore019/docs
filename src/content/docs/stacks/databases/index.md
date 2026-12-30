@@ -51,8 +51,8 @@ confirm the running version (see
 - `auth` and `media-sync` need it, so deploy it at step 4 of
   [the setup order](/docs/setup/order/), right after the console is set up (and,
   on a rebuild, after you restore the backup).
-- pgAdmin's Authentik sign-in and RedisInsight's Caddy address only work once
-  `auth` and `networking` are up. Until then the databases themselves still work.
+- pgAdmin's Authentik sign-in only works once `auth` is up, and RedisInsight's
+  Caddy address (behind the console's sign-in) once `networking` is up. Until then the databases themselves still work.
 
 ## Deployed by the console
 

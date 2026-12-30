@@ -32,7 +32,8 @@ message no other agent takes.
 ## Reach it
 
 - Web interface: `https://<your-nas>.<your-tailnet>.ts.net:<OPENCLAW_HTTPS_PORT>`, after signing in
-  with Authentik. It asks for the gateway token (`OPENCLAW_GATEWAY_TOKEN`) the first
+  with your console account (your persona's group must have OpenClaw in its
+  apps). It asks for the gateway token (`OPENCLAW_GATEWAY_TOKEN`) the first
   time.
 - Telegram or Discord: message the bot of the inbox behind the route
   automation picks for `OPENCLAW_CHAT_SEND`, from an account in that inbox's
@@ -295,7 +296,8 @@ means signing in again.
 ## Check it works
 
 - In Portainer, `openclaw` shows **healthy**.
-- The web interface loads after the Authentik sign-in.
+- The web interface loads after the console's sign-in, and its chat stays
+  connected.
 - The chat inbox's bot answers you in Telegram or Discord, and ignores any
   account not in its Answers messages from.
 - `/model status` in the chat shows the model in use.
