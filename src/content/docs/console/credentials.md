@@ -86,6 +86,21 @@ the agent asks you in its own chat.
   was mapped. **×** beside one unmaps it, said in a toast; the agent asks
   again the next time it works there. A set with none says *No repos yet*.
 - Removing a set unmaps its repositories.
+- **There is no fallback.** A repository with no mapped set (or whose set is
+  Not working) gets no credential, not even the default set's: the agent asks
+  you.
+- **Only OpenClaw is answered.** The console answers only OpenClaw's own
+  container, which it finds by automation's `OPENCLAW_HOST`, carrying
+  OpenClaw's gateway token. OpenClaw is answered on any network it shares
+  with the console (the automation network and the lab's shared network).
+  Anything else, the console itself included, gets HTTP 403 with one of these
+  reasons:
+  - `not-on-automation-network`: the caller is no container on the automation
+    network.
+  - `not-openclaw`: the caller is another container there.
+  - `ambiguous-caller`: two containers hold the caller's address.
+  - `no-automation-network`: the console's `AUTOMATION_NETWORK` is blank.
+  - `no-openclaw-host`: the console cannot tell OpenClaw's container name.
 
 On a stack's page, Git credentials work like any set kind: see
 [on a stack's page](#on-a-stacks-page) below.

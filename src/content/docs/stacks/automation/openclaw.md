@@ -153,6 +153,13 @@ For the `coder` agent:
   asks you in the chat which saved set to use. Give each set a fine-grained
   GitHub token limited to the repositories it is for, with access to contents
   and pull requests only.
+- **Only the console's credential is used.** Any other Git credential helper in
+  the container is ignored, so no token is stored on disk.
+- **When the console refuses** (HTTP 403), the agent's error line names the
+  console's reason, such as `not-openclaw` (see
+  [who is answered](/docs/console/credentials/#repos-the-coder-agent-works-in)).
+- **After changing `OPENCLAW_HOST`**, **Redeploy** automation before Git works
+  again: the console answers only the container with that name.
 - The **Git** group:
   - `GIT_AUTHOR_NAME`: optional. The name on the agent's commits. Blank is
     `openclaw-coder`.
