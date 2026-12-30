@@ -24,8 +24,8 @@ Emby has its own login; it is not behind Authentik.
 
 Every value comes from the console. Container ports and hosts have defaults
 (the image's port, the container's name); any other missing value stops the
-deploy and names it. Generated ones are made by the console when it first
-creates the stack.
+deploy and names it. Generated ones are made by **Generate** in the key's
+**⋯** menu; the console never makes one on its own.
 
 | Variable | Required? | Meaning |
 |---|---|---|

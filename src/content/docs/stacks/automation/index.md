@@ -52,7 +52,8 @@ Claude subscription token if Claude is enabled, and, for the agents you want, a 
 tokens are [Git credential sets](/docs/console/credentials/#repos-the-coder-agent-works-in)
 in the console's Settings, not values of this stack. The downloaders apps' API keys
 (Seerr's included) and qBittorrent's login are not on that list: they are shared values
-the downloaders stack uses too. The gateway token is generated.
+the downloaders stack uses too. The gateway token is generated: **Generate** in its
+**⋯** menu makes it.
 
 ## Deployed by the console
 

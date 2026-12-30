@@ -223,7 +223,7 @@ Fresh setup: set `HOMELAB_ROOT`, `HOST_IP`, `PGADMIN_DEFAULT_EMAIL` and the
 tailnet pair, `TAILSCALE_MACHINE_NAME` and `TAILSCALE_DOMAIN` (shared values
 networking holds).
 The Postgres and pgAdmin passwords
-are generated. The Postgres password is a shared value that `auth` and
+are generated: **Generate** in each key's **⋯** menu makes them. The Postgres password is a shared value that `auth` and
 `media-sync` use too, so you never paste it. To change it later, type a new
 one and Save (the next deploy changes it inside Postgres first), or use
 **Change password** in the password field's ⋯ menu on the databases screen
@@ -325,7 +325,8 @@ list of your media folders, for example
 `Movies=/volume1/media/Movies;TV Shows=/volume1/media/TV Shows`. Each folder
 becomes a library in both apps; see
 [media libraries](/docs/stacks/media/#media-libraries). The admin users default
-to `admin` and their passwords are generated.
+to `admin` and their passwords are generated: **Generate** in each key's
+**⋯** menu makes them.
 
 The media provisioner then completes both setup wizards, installs Jellyfin's
 sign-in plugin and adds one library per folder.
@@ -342,9 +343,9 @@ qBittorrent, Prowlarr, Sonarr, Radarr, Bazarr and Seerr.
 Fresh setup: set `HOMELAB_ROOT`, the tailnet pair (`TAILSCALE_MACHINE_NAME`,
 `TAILSCALE_DOMAIN`), `HOST_IP`, `DOWNLOADS_ROOT`, and `SONARR_LIBRARIES` and
 `RADARR_LIBRARIES` (which of media's libraries each files into). qBittorrent's password and
-the API keys of Sonarr, Radarr, Prowlarr, Bazarr and Seerr are generated, and
-each key is written into its app before the app first starts. You copy no key
-by hand.
+the API keys of Sonarr, Radarr, Prowlarr, Bazarr and Seerr are generated
+(**Generate** in each key's **⋯** menu makes them), and each key is written
+into its app before the app first starts. You copy no key by hand.
 
 The downloaders provisioner then links the apps: qBittorrent as Sonarr's and
 Radarr's download client, their root folders, Sonarr and Radarr in Prowlarr and
@@ -365,7 +366,8 @@ Fresh setup: set `HOMELAB_ROOT`, the tailnet pair (`TAILSCALE_MACHINE_NAME`,
 `TAILSCALE_DOMAIN`) and `HOST_IP`. The database admin user
 and password are
 the shared values `databases` uses. The Immich database
-password and the oCIS admin password are generated.
+password and the oCIS admin password are generated: **Generate** in each
+key's **⋯** menu makes them.
 
 **You'll know it worked when** Immich and oCIS each open their sign-in or
 first-run page.
@@ -389,7 +391,7 @@ the optional agents' values: `KLING_CLI_VERSION` for `storyboard`, and
 mail agent reads) for `mail`. Each may be saved blank, which turns that agent off
 (see [Optional agents](/docs/stacks/automation/openclaw/#optional-agents)). The downloaders apps' API
 keys and qBittorrent's login are shared values `downloaders` uses too, and the gateway
-token is generated. The **Deploy missing** run waits only for these required values.
+token is generated: **Generate** in its **⋯** menu makes it. The **Deploy missing** run waits only for these required values.
 
 The tokens may stay empty: the Claude token from
 `claude setup-token` (pasted in *Settings → AI sign-ins → Claude*) and the Google OAuth client. The stack

@@ -20,12 +20,13 @@ once [networking](/docs/stacks/networking/) is up.
   you never type into Portainer again. See
   [connect Portainer](/docs/console/connect-portainer/).
 - **Deploys the whole lab in one run** with **Deploy missing** on the Stacks
-  list: it creates the missing stacks in order, generates their secrets, waits
-  for each stack's provisioner as it sets the apps up, and ends with the
-  sign-ins only you can do, all in the Rollout side panel. See
+  list: it creates the missing stacks in order, waits for each stack's
+  provisioner as it sets the apps up, and ends with the sign-ins only you can
+  do, all in the Rollout side panel. See
   [Deploy missing](/docs/setup/order/#steps-4-to-11-in-one-run-deploy-missing).
-- **Generates the lab's secrets**: database and admin passwords, signing keys
-  and API keys, once, when a stack is first created. See
+- **Generates the lab's secrets when you ask**: database and admin passwords,
+  signing keys and API keys, each made by **Generate** in the key's **⋯** menu
+  and kept once stored; the console never makes one on its own. See
   [stacks and values](/docs/console/stacks-and-values/#required-generated).
 - **Decides who can open what.** People sign in with an authenticator. Each
   group keeps its own list of the apps its people may open. See

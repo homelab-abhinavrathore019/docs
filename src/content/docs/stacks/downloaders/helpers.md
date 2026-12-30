@@ -19,7 +19,7 @@ before they start.
 
 It also seeds the API keys. For Sonarr, Radarr, Prowlarr, Bazarr and Seerr:
 
-- An app with no config yet gets one holding only the key the console generated. The
+- An app with no config yet gets one holding only the key made by **Generate**. The
   app fills in the rest on its first start, so it starts with a key the provisioner
   and the automation stack already know.
 - An app that already has a config is never touched. Its log line says whether the

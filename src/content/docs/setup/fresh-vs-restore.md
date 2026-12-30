@@ -43,8 +43,7 @@ Then:
 3. Connect Portainer again.
 4. Create the stacks from the console, in order: **Deploy missing**, in the
    Stacks list's header, does it in one run. Each stack starts with all its values already in place, and
-   a stored secret is never generated again, so the apps keep their keys and
-   links.
+   a stored secret is kept, so the apps keep their keys and links.
 
 What is deployed does not change when you restore. Stacks change only when
 you create, apply or redeploy them.
@@ -70,9 +69,10 @@ very few of them yourself:
 
 So the rhythm is:
 
-1. Enter the required values for every stack.
+1. Enter the required values for every stack, and press **Generate** on each
+   generated one.
 2. Open **Stacks** and choose **Deploy missing** in its header.
-   It creates the stacks in order, generates their secrets, waits for each
+   It creates the stacks in order, waits for each
    stack's provisioner to set its apps up, and stops to name any value still
    missing. See
    [Deploy missing](/docs/setup/order/#steps-4-to-11-in-one-run-deploy-missing).
