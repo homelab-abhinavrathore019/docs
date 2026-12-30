@@ -46,23 +46,21 @@ answers.
 - their **Telegram id**, a number such as `123456789`. Get yours from
   @userinfobot in Telegram.
 
-A user's name can't look like a group id.
-
 ### Groups
 
 A group is a Telegram group chat the bots post in, saved once so every
 channel can pick it by name:
 
 - a **name**, yours to choose, such as "Lab team";
-- its **Telegram group id**, which starts with `-100`, such as
+- its **Group id** on Telegram, which starts with `-100`, such as
   `-1001234567890`. No two groups can share one;
 - its **Topics**, if the group has any: each a name ("Alerts") and its
-  number in the group (a whole number from 1), in your order. Drag a topic
-  by its grip, remove it with its ×, add one with **Add topic**. No two
-  topics can share a name or a number.
+  **Topic number** in the group (a whole number from 1, such as `4`), in
+  your order. Drag a topic by its grip, remove it with its ×, add one with
+  **Add topic**. No two topics can share a name or a number.
 
-The list shows each group's name, how many topics it has, its id, and the
-channels sending to it. Changing a group's id or a topic's number is picked
+The list, headed **Group** and **Group id**, shows each group's name, how
+many topics it has, its id, and the channels sending to it. Changing a group's id or a topic's number is picked
 up by every channel that uses it.
 
 ### Bots
@@ -98,6 +96,9 @@ A channel is where a bot posts messages. **Add channel** asks for:
 - **answers**: every message, or only when tagged (the default). Again, only
   for a channel people chat in.
 
+The list shows each channel's name and, under it, only when it answers:
+"answers when tagged" or "answers every message".
+
 The form shows the bot, users, groups and topics by name but stores them by
 id, so renaming one changes nothing else.
 
@@ -106,14 +107,15 @@ id, so renaming one changes nothing else.
 Every picker that needs a bot, a user, a group, a topic, a channel or a
 route is the same dropdown: **None** (where nothing is allowed), the items,
 then, under a rule, an action to add one: **Add bot…**, **Add chat…**,
-**Add group…**, **Add topic…**, **Add user…**, **Add channel…** or **Add
+**Add group…**, **Add topic…**, **Add person…**, **Add channel…** or **Add
 route…**. With nothing to pick yet it is still that dropdown: it opens to
 **None** (where None is allowed) and the Add action, with no line or button
 beside it.
 
 The action opens that thing's own form in a side panel on top of the one
-you are in. **Add chat…** opens the Add user form; **Add topic…** opens the
-picked group's form with a new topic ready to fill in. **Save** closes it and picks the new item, keeping the rest of
+you are in. **Add chat…** and **Add person…** open the Add user form;
+**Add topic…** opens the picked group's form with a new topic ready to fill
+in. **Save** closes it and picks the new item, keeping the rest of
 what you typed. **Cancel** changes nothing. You are never taken to another
 screen.
 
