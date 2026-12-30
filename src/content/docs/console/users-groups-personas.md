@@ -191,6 +191,3 @@ When you open an app the console guards, Caddy asks the console who you are.
 If your persona may open it, you go straight in. If you are signed out, you sign
 in and come back to the app. If your persona may not open it, a page lists your
 other personas that can, and switching to one takes you on to the app.
-
-Apps that Caddy still protects with Authentik send you to Authentik's sign-in,
-not to the console.
