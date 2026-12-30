@@ -71,7 +71,7 @@ Runs on every deploy, after the server starts. It waits for Authentik's API,
 then makes what the lab's apps need, and exits. Today that is Grafana's
 sign-in: an OpenID Connect provider named `Grafana` and an application
 `grafana`, which send you back to
-`https://<your-nas>.<your-tailnet>.ts.net:<GRAFANA_HTTPS_PORT>`. Each object
+`https://<your-nas>.<your-tailnet>.ts.net:<GRAFANA_HTTPS_PORT>/login/generic_oauth`. Each object
 is found by name and created, updated or left alone, so a second deploy, or an
 Authentik that already holds data, is safe. It prints one `[step]` line per
 step and a last `[result]` line, which the console's **Deploy missing** run

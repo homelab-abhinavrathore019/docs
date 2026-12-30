@@ -60,6 +60,10 @@ To give someone more than Viewer, sign in as an admin, open
 **Administration** → **Users and access** → **Users**, find them by email, and
 change their role. Authentik never changes a role Grafana holds.
 
+With the tailnet name (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`) saved
+blank, the button stays but signing in with it cannot work: `auth` skips
+Grafana's app then. Use the local admin.
+
 Signing out of an Authentik session also signs you out of Authentik. Signing
 out as the local admin stays in Grafana.
 
