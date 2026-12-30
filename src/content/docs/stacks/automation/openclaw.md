@@ -7,8 +7,8 @@ sidebar:
 
 ## What it does
 
-OpenClaw runs AI agents on your NAS and connects them to a Telegram inbox that only
-the people you choose can message. It uses your Claude subscription, your ChatGPT subscription, or both:
+OpenClaw runs AI agents on your NAS and connects them to Telegram, answering only
+the people you choose. It uses your Claude subscription, your ChatGPT subscription, or both:
 `AI_PROVIDERS` says which. It never uses API keys. It has a web interface too, for
 chatting with the agents and checking their state.
 
