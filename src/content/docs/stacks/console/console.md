@@ -83,13 +83,18 @@ are a list in **Settings → Console addresses**, not a value of this stack.
 
 ## Create the stack
 
-In Portainer, add a stack from a git repository:
+In Portainer, *Stacks* → *Add stack* → *Repository*:
 
-1. **Repository:** `https://github.com/<your-org>/console`, branch `<deploy-branch>`.
-2. **Compose path:** `docker-compose.yml`.
-3. **Environment variables:** add the two start-up values above.
-4. Turn on automatic updates if you want pushes to redeploy it.
-5. Deploy.
+1. **Source:** Portainer 2.45 needs a GitOps source. Choose *Create new
+   source*, with `https://github.com/<your-org>/console` and, under
+   *Authentication*, your GitHub username and a fine-grained token
+   (*Contents* read-only on the lab's repositories), then pick it. See
+   [add a GitOps source](/docs/setup/portainer/#add-a-gitops-source).
+2. **Repository reference:** `refs/heads/<deploy-branch>`.
+3. **Compose path:** `docker-compose.yml`.
+4. **Environment variables:** add the two start-up values above.
+5. Turn on automatic updates if you want pushes to redeploy it.
+6. Deploy.
 
 ## First-time setup
 

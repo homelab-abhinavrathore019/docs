@@ -28,11 +28,15 @@ There is no stack and no `.env` for it.
    (see [ports](/docs/setup/ports-and-access/)).
 2. Open Portainer at `http://<your-nas>:<PORTAINER_HOST_PORT>` and create its admin user
    (password at least 12 characters). The form asks for a one-time setup token, which
-   Portainer prints in its own log: `docker logs portainer 2>&1 | grep setup_token=`, or the
-   container's log in the UGREEN Docker app; paste the part after `=`. Do it within about
+   Portainer prints in its own log: `docker logs portainer 2>&1 | grep "setup_token=" | tail -1`,
+   or the container's log in the UGREEN Docker app; paste the part after `=`. Do it within about
    5 minutes of Portainer starting, or restart it and read the new token. Keep the admin
    username and password; the console asks for them once in step 2. Details:
    [install Portainer](/docs/setup/portainer/#first-time-setup).
+3. In Portainer's Environment Wizard, connect the Docker it runs on: *Docker
+   Standalone* → *Start Wizard* → *Socket* tab, name `local`, socket
+   `/var/run/docker.sock`, *Connect*, *Close*. Keep only that one environment:
+   see [the Environment Wizard](/docs/setup/portainer/#the-environment-wizard).
 
 **You'll know it worked when** Portainer's page opens over your home network
 and you can sign in to it.
@@ -43,9 +47,13 @@ This is the only stack you ever create in Portainer's own screens, and the last
 thing you type into Portainer.
 
 1. **Create the stack.** In Portainer: *Stacks* → *Add stack* → *Repository*.
-   Use `https://github.com/<your-org>/console`, branch `<deploy-branch>`,
-   compose path `docker-compose.yml`. Add Git credentials if the repository is
-   private. **Add its two start-up values**: `HOMELAB_ROOT` and
+   Portainer 2.45 needs a **GitOps source** first: under *Source*, *Create new
+   source*, with `https://github.com/<your-org>/console` and, under
+   *Authentication*, your GitHub username and a fine-grained token
+   (*Contents* read-only on the lab's repositories); see
+   [add a GitOps source](/docs/setup/portainer/#add-a-gitops-source). Pick that
+   source, set *Repository reference* to `refs/heads/<deploy-branch>` and the
+   compose path to `docker-compose.yml`. **Add its two start-up values**: `HOMELAB_ROOT` and
    `CONSOLE_HOST_PORT`, typed in. Each is required; without one, Portainer's deploy fails and names it. Its container
    port and host have defaults (`4321`, `console`). Deploy it.
    The console stack's other values have no default: the console starts with

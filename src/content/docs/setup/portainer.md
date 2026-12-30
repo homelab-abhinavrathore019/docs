@@ -130,31 +130,82 @@ Portainer has its own login.
    (`docker restart portainer`, or *Restart* in the UGREEN Docker app),
    read the new token (step 3) and open the page again.
 3. Find the one-time **setup token** (new in Portainer 2.45). Portainer prints
-   it in its own log at each start:
+   it in its own log at each start; the log line is labelled `setup_token=`:
    - over SSH on the NAS (or in Terminal on the Mac):
-     `docker logs portainer 2>&1 | grep setup_token=`;
+     `docker logs portainer 2>&1 | grep "setup_token=" | tail -1`;
    - in the UGREEN Docker app: open the `portainer` container, then its
-     **Log**, and find the line with `setup_token=`.
+     **Log**, and find the last line with `setup_token=`.
 
    Copy the part after `setup_token=` into the **Setup token** box. It works
-   once; a restart prints a new one.
+   once. Each restart prints a new token and the old one stops working, so
+   always take the newest line.
 4. Create the admin user. The password needs at least 12 characters;
    Portainer refuses shorter ones. Keep the username and password: you type
    them once into the console's **Connect to Portainer** side panel. Or make an
    access token for the console instead (*My account* → *Access tokens*; see
    [Portainer's access-token docs](https://docs.portainer.io/api/access)).
-
-   **You'll know it worked when** Portainer shows its home page with your
-   NAS's local environment.
-5. Create the `console` stack from its git repository with its two start-up
-   values: *Stacks* → *Add stack* → *Repository*, then under *Environment
-   variables* add `HOMELAB_ROOT` and `CONSOLE_HOST_PORT` (the lab uses `9321`).
-   Each is required: without one, the deploy fails
+5. Connect Portainer to the Docker it runs on, in the
+   [Environment Wizard](#the-environment-wizard) below.
+6. Create the `console` stack from its git repository with its two start-up
+   values: *Stacks* → *Add stack* → *Repository*, make or pick the
+   [GitOps source](#add-a-gitops-source), set *Repository reference* to
+   `refs/heads/<deploy-branch>`, then under *Environment variables* add
+   `HOMELAB_ROOT` and `CONSOLE_HOST_PORT` (the lab
+   uses `9321`). Each is required: without one, the deploy fails
    and names it. `CONSOLE_CONTAINER_PORT` and `CONSOLE_HOST` have defaults
    (`4321`, `console`). Its other values have no default; you fill them on the
    console stack's own page once you are signed in. See the
    [deploy order](/docs/setup/order/#2-console-once-in-portainer) and the
    [console container](/docs/stacks/console/console/).
+
+These screens are the same whichever way you installed Portainer: from the
+command line, from the UGREEN Docker app or on a Mac. Only the way you read the
+setup token differs (step 3).
+
+### The Environment Wizard
+
+After the admin user, Portainer 2.45 opens its **Environment Wizard**. Connect
+it to the Docker it runs on, through the socket you mounted:
+
+1. Choose **Docker Standalone**, then **Start Wizard**.
+2. Open the **Socket** tab.
+3. Name: `local`. Socket path: `/var/run/docker.sock`.
+4. **Connect**, then **Close**.
+
+**You'll know it worked when** Portainer's home page lists one environment,
+`local`, and it is up.
+
+**Keep only `local`.** The console deploys every stack into that one
+environment; Connect to Portainer checks that Portainer has exactly one. Do not
+add an **Edge Agent** or any other environment: an Edge Agent stays *Down*
+until an agent is installed on another machine, and on a Mac sandbox it could
+tie the sandbox to the NAS. If you added one, remove it in
+*Environment-related* → *Environments*, so only `local` is left.
+
+### Add a GitOps source
+
+Portainer 2.45 asks for a **GitOps source** before it creates a stack from git.
+You make it while adding the console stack:
+
+1. *Stacks* → **Add stack** → **Repository**.
+2. Under **Source**, choose **Create new source**.
+3. Give it a name, the repository URL
+   (`https://github.com/<your-org>/console`) and, under **Authentication**,
+   your GitHub username and a fine-grained token.
+4. The token needs only **Contents: read-only**, on the lab's repositories.
+   The console's [Git credentials](/docs/console/credentials/) can use the same
+   token.
+5. Back on the stack, pick the new source and set **Repository reference** to
+   `refs/heads/<deploy-branch>`, for example `refs/heads/main`.
+
+### Why an older install never saw the token page
+
+Portainer shows the setup-token page only on a fresh install, before the first
+admin user exists. Earlier versions of the lab started Portainer from
+`portainer-ce:latest` in a stack of its own, with no extra flags, on a
+Portainer from before the token existed. That admin was made without a token,
+and an install that already has an admin never shows the page again, even after
+an upgrade. A fresh install of Portainer 2.45 or later always shows it.
 
 That is the last thing you do in Portainer's own screens. The console starts
 on its own stack's network; it makes `homelab-net` and `automation-net` and

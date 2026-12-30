@@ -50,6 +50,7 @@ export default defineConfig({
             { label: 'Backups', slug: 'console/backups' },
             { label: 'Tailscale', slug: 'console/tailscale' },
             { label: 'Activity and logs', slug: 'console/activity' },
+            { label: 'When the console is down', slug: 'console/when-the-console-is-down' },
           ],
         },
         {
