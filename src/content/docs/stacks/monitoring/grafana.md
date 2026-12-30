@@ -78,7 +78,7 @@ same client id and secret. Deploy `auth` after both are saved.
 2. Open **Dashboards** and then **Lab — containers and drives** or **Lab — sites**.
 3. To get alerts on your phone, route them to a Telegram inbox:
    1. Make a bot with Telegram's BotFather.
-   2. In **Settings** → **Alerts** → **Telegram**, add yourself on **Users**
+   2. In **Settings** → **Alerts** → **Telegram**, add yourself on **People**
       (your Telegram id, such as `123456789`), the bot on **Bots**, and an
       inbox on **Inboxes**: that bot, and **Sends to** (you, or a group id such
       as `-1001234567890`, with a topic if you like).

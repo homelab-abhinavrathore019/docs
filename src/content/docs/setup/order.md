@@ -403,7 +403,7 @@ Telegram needs nothing typed on the stack. Automation reads three kinds of
 message, each a row on its page that picks a route: `SIGNIN_ALERTS_SEND`,
 `GMAIL_DIGEST_SEND` and `OPENCLAW_CHAT_SEND`. To turn them on:
 
-1. In *Settings* → *Alerts* → *Telegram*, add yourself on **Users**, your bot
+1. In *Settings* → *Alerts* → *Telegram*, add yourself on **People**, your bot
    on **Bots**, and an inbox on **Inboxes**: the bot, **Sends to** (you, or a
    group such as `-1001234567890`), and **Answers messages from** (who may
    chat with OpenClaw).

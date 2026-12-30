@@ -53,7 +53,7 @@ Only for the stacks that use them. Each stack's page lists its values.
 
 - Optionally, a Telegram bot token from BotFather, for alerts and for chatting
   with OpenClaw, and your Telegram user id (from @userinfobot). In the
-  console's *Settings* → *Alerts* → *Telegram*, add yourself on **Users**, the
+  console's *Settings* → *Alerts* → *Telegram*, add yourself on **People**, the
   bot on **Bots** and an inbox on **Inboxes**, then build a named route (a
   name and an inbox) in *Settings* → *Alerts* → **Routes** and pick it on
   each stack's row for that kind of message. **Save**, then **Redeploy** fills

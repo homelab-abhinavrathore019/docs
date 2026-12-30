@@ -147,8 +147,9 @@ console never talks to Discord itself; it only keeps what you type.
 Discord's ids are long numbers, 17 to 20 digits, such as
 `123456789012345678`. Turn on *Developer Mode* in Discord (*User Settings* →
 *Advanced*), then right-click a person, a server or a channel and pick *Copy
-ID*. An id of any other shape is refused as you type it: the field says why,
-and **Create** or **Save** waits until it is fixed.
+ID*. An id with anything but digits is refused as you type it; one too short
+is refused once you leave its box, or when you press **Create**. The field
+says why, and nothing is saved until it is fixed.
 
 - **Bots**: a name and the bot's **token**, from the Discord developer
   portal, kept secret like a Telegram bot's.
@@ -156,7 +157,9 @@ and **Create** or **Save** waits until it is fixed.
 - **Servers**: a name, the **Server id**, and its **Channels**, each a name
   and its **Channel id**, in your order. No two servers can share an id, and
   no two channels of one server a name or an id.
-- **Inboxes**: as Telegram's, but a Discord bot cannot post to a whole
+- **Inboxes**: as Telegram's, in Discord's words: **Sends to** lists
+  **People** (ending with **Add person…**) and **Servers** (ending with
+  **Add server…**). A Discord bot cannot post to a whole
   server. Once a server is picked under **Sends to**, its **Channel** pick has
   no **None**: pick one of its channels (or **Add channel…**). Until you do,
   **Create** waits, saying "Pick one of the server’s channels."
@@ -252,16 +255,19 @@ and fills each kind's keys:
 
 | Key | Filled with |
 |---|---|
-| `<NAME>_APP` | the inbox's app: `telegram` |
+| `<NAME>_APP` | the inbox's app: `telegram` or `discord` |
 | `<NAME>_TOKEN` | the inbox's bot's token |
-| `<NAME>_TO` | the inbox's Sends to: the user's id, or the saved group's id |
-| `<NAME>_TOPIC` | the picked topic's number, or blank for the whole chat |
+| `<NAME>_TO` | the inbox's Sends to: the person's id, or the saved group's or server's id |
+| `<NAME>_TOPIC` | the picked Telegram topic's number (blank for the whole group), or the Discord channel's id (a server inbox always has one) |
 | `<NAME>_ALLOWED` | the ids in its Answers messages from, comma-separated, in order |
 | `<NAME>_ANSWERS` | `every` or `tagged` |
 | `<NAME>_OWNERS` | the ids of the people ticked **Owner**, comma-separated, in order |
 
 With no route picked, every one is sent blank. A value typed for one of
 these keys is never sent.
+
+Grafana alerts on Discord need a route to a server inbox, with its channel:
+Grafana posts to a channel, never to one person.
 
 ### Owners (OpenClaw)
 

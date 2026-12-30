@@ -73,7 +73,7 @@ Core:
 - Owners: nothing to type either. Tick **Owner** beside yourself (and anyone
   else who should own OpenClaw) in the chat inbox's Answers messages from, in
   **Settings** → **Alerts** → **Telegram** → **Inboxes**. Each person there
-  is a user on the **Users** tab (a name and a Telegram id such as
+  is a person on the **People** tab (a name and a Telegram id such as
   `123456789`; ask @userinfobot for yours). Only owners get owner-only
   commands (such as `/model -a`); Redeploy sends their ids as
   `OPENCLAW_CHAT_SEND_OWNERS`. With nobody ticked, OpenClaw still chats, and
