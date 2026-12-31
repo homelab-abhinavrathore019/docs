@@ -130,9 +130,10 @@ with a dot that needs you.
     the console on the machine it runs on: links go to each app's own port
     there, as for an IP, and apps published on loopback only get links too.
     Homepages stay bound to loopback. It is never offered as a suggestion.
-    It is for a console running directly on the machine, such as a local dev
-    server: inside a container, **Test** reaches the console's own container,
-    so it reports no answer.
+    It is for a console running on the same machine as your browser, such as
+    a local dev server. **Test** asks a loopback address on the device your
+    browser runs on, never the NAS, so from another device it gets no answer,
+    and the reason says to use the NAS IP or tailnet name instead.
 
   Any other name over `http://` is refused. Under the box, a single-choice group
   offers two options, **Tailnet** and **NAS IP**, each showing only its name
@@ -151,7 +152,9 @@ with a dot that needs you.
   address (`CONSOLE_HTTPS_PORT` on https, `CONSOLE_HOST_PORT` under an IP), so
   it needs no homepage: it
   turns into a tick when it does, or a cross with
-  the address asked and the reason in a toast when it does not, and is plain
+  the address asked and the reason in a toast when it does not (an https
+  name also notes that Caddy answers there, so networking must be deployed;
+  a loopback name, that it is the browser's own device), and is plain
   **Test** again once the address changes. It saves nothing. On https every homepage sits behind
   it, on port `HOMEPAGE_HTTPS_PORT`, and apps without a link of their own open there, on
   their HTTPS port. Until it is set, those apps have no link, guarded apps

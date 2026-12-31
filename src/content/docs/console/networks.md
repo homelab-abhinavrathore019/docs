@@ -86,6 +86,16 @@ Saving them needs no redeploy. For each named network, through Portainer, the co
 2. joins its own container to each, under its `CONSOLE_HOST` name, so
    homepages and other stacks reach it by that name.
 
+**Save in Settings → Lab networks is all or nothing.** Before it writes
+anything it checks each stack's form, and each linked shared value's own
+checks, including a stack field that would refuse the new name; a refusal
+stops the save with nothing made or stored. It then makes the network and
+stores the name everywhere, or nothing: if one write fails, it puts back what
+was already written, going on past any it cannot put back. The red toast then
+names each place still holding the new name, and whether a network was made,
+so you know exactly what was left behind. A save while a shared value is
+rolling out is refused as busy, and makes no network.
+
 Each network gets its own toast. A failure is a red toast that stays until you
 close it, with the reason, and the **Lab networks** row in Settings shows it
 too. **Connect to Portainer** does the same make-and-join once it connects.

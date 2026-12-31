@@ -241,17 +241,21 @@ port, for a widget that reads one; you never type it.
   brings you back with it picked; closing the list picks nothing.
 - **Extra settings**: everything else the widget takes, as YAML, added to the
   widget on every homepage showing the app. That includes its key (for
-  example `key: …`, or Deluge's `password: …`), Portainer's `env`, a Custom
-  API's `mappings` and `headers`, and a `version` (Pi-hole `6`, Immich `2`).
-  **It is plain text: stored and shown back here, in raw config and in
-  backups.** There is no separate key box. **Format** tidies it to two
-  spaces, and Done formats it too; a line that does not parse is named under
-  the box. Only `url` is refused, because the console fills it (the refusal
-  shows under the app's **Widget** row). A `type:`
-  line is kept, but the widget you picked wins, and a note under the box
-  says so. A widget is written even with no key; its row says "no key yet"
-  when the widget takes one. Changing the widget clears the box. Its ⓘ, and
-  the panel's **Docs** link, open the widget's own docs page.
+  example `key: …`, or Deluge's `password: …`), a Custom API's `mappings`
+  and `headers`, and a `version` (Pi-hole `6`, Immich `2`). **It is plain
+  text: a key or password typed here is stored as plain text and shown back
+  here, in the homepage's raw config and in backups.** There is no separate
+  key box. **Format** tidies it to two spaces, and Done formats it too; a
+  line that does not parse is named under the box. The console fills in
+  the widget's address (`url`) and, for Portainer's widget, `env` (the lab's
+  Portainer environment), so a line naming either is refused: *Line N:
+  `<key>` is set by the console; take it out.* (the refusal shows under the
+  app's **Widget** row). A `type:` line is kept, but the widget you picked
+  wins, and a note under the box says so. A widget is written even with no
+  key; its row says "no key yet" when the widget takes one. While a widget
+  is picked, the box says under it *Changing the widget clears these.*, and
+  it does. Its ⓘ, and the panel's **Docs** link, open the widget's own docs
+  page.
 
 A stored widget this console does not know is named as not known and stays,
 with its extra settings, until you change it there.
@@ -543,9 +547,10 @@ here, and **Save homepage** saves the pick.
 
 If a group picks a homepage that shows apps the group cannot open, its row on
 *Groups* carries the badge **Shows apps it cannot open**, naming them when you
-hover it, and its Homepage panel says the same. The apps stay on the homepage;
-opening one shows the not-allowed page. Add the apps to the group's *Apps*
-list, or take them off the homepage.
+hover it, and its Homepage panel says the same. The apps stay on the homepage,
+and the group's people still see their tiles: **opening one shows the
+not-allowed page**, not the app. Add the apps to the group's *Apps* list, or
+take them off the homepage.
 
 **A new app shows on no homepage** until you tick it on one. No homepage
 follows the catalogue.

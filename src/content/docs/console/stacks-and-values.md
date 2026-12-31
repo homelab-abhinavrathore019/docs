@@ -71,8 +71,12 @@ tap it (it stays open until you tap away or press Escape).
   an unlinked one stays editable here.
 - **what it is for**, an ⓘ: hover, focus or tap it to read the value's help.
   Nothing is printed under the name, so the boxes stay in line.
-- **no format check**, an ⓘ: the console has no rule for this value and
-  stores it as typed. A value that also has help says both in its one ⓘ.
+- **not checked**, a quiet word on the row: the console has no rule for this
+  value's format and stores it as typed. Every value adopted from Portainer
+  (or added by hand, with no entry in the stack's form schema) carries it,
+  whatever its tags or help. A value the schema knows carries it only when it
+  is not checked and has no help of its own. Hover, focus or tap the word to
+  read why.
 
 Which values are required is read from the stack's compose file as it is now
 (its branch first, Portainer's copy when the branch cannot be read), so a key
@@ -83,7 +87,8 @@ names no missing value for a stack whose file it could not read.
 
 An empty value carries no tag. A required one never saved is *Missing* (the
 amber edge); one empty on purpose needs no mark. *Changes deployment* is still
-written out as a badge.
+written out as a badge; like the marks, it opens its reason on hover, on
+keyboard focus or on a tap.
 
 A few values come from a **set** kept in Settings rather than being typed: a
 Git credential fills `GITHUB_PAT`, a set of a kind you made fills that kind's
@@ -636,10 +641,19 @@ and your current code.
   line says so.
 
 Every delete is logged in *Sign-ins* and leaves a *removed* entry in the
-stack's *History*. Putting that entry's values back is refused while
-Portainer no longer has the stack, because putting values back writes to
-Portainer, and refused once the stack holds values again, because those are
-newer than the delete. Values the delete forgot have to be typed in again.
+stack's *History*. Putting that entry's values back works only while
+Portainer still has the stack and the console holds no values for it. The
+entry says beforehand when it cannot work, in place of **Revert**, with the
+same reason the server would give, and its lines offer no revert of their own:
+
+- *`<stack>` is not in Portainer, so its deleted values cannot be put back
+  here: type them again on its page once it is created.* Putting values back
+  writes to Portainer, and creating the stack again fills its values, so the
+  revert never becomes possible this way.
+- *`<stack>` holds values now, so putting the deleted ones back would overwrite
+  them. Change the values on the stack instead.*
+
+Values the delete forgot have to be typed in again.
 
 ## Select, move and remove values
 
@@ -899,8 +913,9 @@ you left them.
 
 **Not validated.** A value the stack's draft schema does not know (added by
 hand, filled in for the compose file, adopted from Portainer, or any value of
-a stack with no form schema) carries the ⓘ *no format check* mark, before and
-after saving: the console stores it as typed. Such a stack is saved, redeployed,
+a stack with no form schema) carries the *not checked* mark, before and after
+saving, whatever its tags or help: the console stores it as typed. The mark
+opens its reason on hover, keyboard focus or a tap. Such a stack is saved, redeployed,
 reverted in History and laid out in sections like any other.
 
 **Values the compose file uses.** The console reads the stack's compose file

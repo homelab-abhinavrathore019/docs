@@ -142,7 +142,8 @@ panel. Caddy's check reads that list on every request, never a homepage.
 - Adding an app gives access, so it asks for your code. Removing one does
   not. An app taken off is refused on its very next load.
 - A group's homepage may show apps the group cannot open. The group's
-  card then warns. See
+  card then warns, and opening one of those apps shows the not-allowed page.
+  See
   [a group's homepage](/docs/console/apps-and-homepages/#a-groups-homepage).
 - Groups only limit what people reach through Caddy. The *Apps* screen marks
   an app that can be reached around Caddy on its own row.

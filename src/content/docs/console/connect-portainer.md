@@ -33,11 +33,21 @@ Under *How to connect*, pick one:
 **Address the console reaches Portainer at** is yours to type the first time:
 `http://host.docker.internal:<port>`, with the port Portainer publishes on the
 NAS, at the NAS as the console's container sees it. It is not the address in
-your browser's address bar. It starts filled in only when a port is already
-saved. **Connect** saves that port as the console stack's
-`PORTAINER_HOST_PORT`, linked to networking's by the same key; Portainer stays
-on the required-settings banner ("Port not saved · connect again") until it is
-saved. It has no compose default.
+your browser's address bar. Once `PORTAINER_HOST_PORT` is saved, the box
+starts filled with the address built from it, tagged *default*; a typed
+address wins, and clearing the box returns to the default. **Connect** saves
+the port as the console stack's `PORTAINER_HOST_PORT`, linked to networking's
+by the same key; Portainer stays on the required-settings banner ("Port not
+saved · connect again") until it is saved. It has no compose default.
+
+**Not `localhost` or `127.0.0.1`.** Inside the console's container, a loopback
+address (`127.0.0.1`, `localhost`, `::1`) is the console itself, not
+Portainer. When a check fails at one, the reason says so and names the address
+to use instead, `host.docker.internal` at the same port; when a port is
+saved, it also says that clearing the box uses the default. A **Use
+`<address>`** button under the box puts that address in it in one click.
+Changing the address clears the last check's ticks and crosses, so nothing
+speaks for an address that has not been tested.
 
 **Test** asks three things from the console's server and saves nothing: the
 address answers, it is Portainer, and Portainer accepts the login or key. Each
