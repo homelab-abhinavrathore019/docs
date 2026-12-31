@@ -30,12 +30,13 @@ You need three things by hand:
    belongs to the old Portainer.
 2. **The backup repository's token**, to read the backup. A Git credential set
    stored in *Settings* → *Git credentials* works too.
-3. **The backup passphrase**, to open it.
+3. **The backup's private key**, from your password manager, to open it.
 
 Then:
 
-1. In *Settings* → *Backups*, enter the repository and token, then the
-   passphrase. Pick a restore point and choose **Restore**.
+1. In *Settings* → *Backups*, enter the repository and token under **Set up**.
+   Pick a restore point, paste the private key (or **Load file**), and choose
+   **Restore**.
    Backups go to `console/console-backup.enc` in the repository. A backup
    made by another console version is refused, never upgraded.
 2. Sign in again, with the username and the authenticator (or recovery code)
@@ -91,6 +92,6 @@ Help along the way:
   across the lab, and its *Secrets* kind says where each value comes from: a
   set the stack chooses (a Git credential included), or typed on the stack's
   page.
-- **Take the first backup as soon as the values are in.** From then on the
-  console holds the only copy of every value in the lab, generated secrets
-  included.
+- **Make the backup key and set up the backup as soon as the values are in.**
+  From then on the console holds the only copy of every value in the lab,
+  generated secrets included, and backs it up by itself.

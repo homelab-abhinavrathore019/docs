@@ -43,9 +43,9 @@ Have these ready before step 1 of the [deploy order](/docs/setup/order/).
 
 - **An authenticator app** (any TOTP app) on your phone or computer. It is how
   you sign in to the console.
-- **A password manager** for the console's recovery code and the backup
-  passphrase. The passphrase is stored nowhere else. Lose it and the backups
-  cannot be opened.
+- **A password manager** for the console's recovery code and the backup's
+  private key. The console shows the private key once and never stores it.
+  Lose it and the backups cannot be opened.
 
 ## Accounts some stacks need
 

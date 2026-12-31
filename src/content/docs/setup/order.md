@@ -114,9 +114,11 @@ More: [console stack](/docs/stacks/console/).
 
 **Rebuilding from a backup:**
 
-1. In *Settings* → *Backups*, enter the backup repository and its token, then
-   the passphrase, pick a restore point and choose **Restore**. A stored Git
-   credential set that can read the repository works instead of a token.
+1. In *Settings* → *Backups* → **Set up**, enter the backup repository and its
+   token. A stored Git credential set that can read the repository works
+   instead of a token. Then pick a restore point, paste the backup's private
+   key from your password manager (or **Load file**), and choose **Restore**.
+   The restored console keeps backing up to the same key.
 2. Sign in again, with the username and authenticator you used when that backup
    was taken. The restore replaced the login you made in step 2.
 3. Connect Portainer again in the *Connect to Portainer* side panel. The restored
@@ -483,9 +485,11 @@ missing** run with them, each with a link to where it is done:
 
 ## Last: take a backup
 
-On a fresh setup, take a backup as soon as the values are in: *Settings* →
-*Backups* → **Back up**. From that moment the console holds the only copy
-of every value in the lab, generated secrets included. See
+On a fresh setup, set up backups as soon as the values are in: *Settings* →
+*Backups* → **Key** (make the key and keep its private key in your password
+manager), then **Set up** (the repository), then **Back up**. From that
+moment the console holds the only copy of every value in the lab, generated
+secrets included, and backs it up by itself after each change. See
 [backups](/docs/console/backups/).
 
 ## No upgrade path

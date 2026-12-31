@@ -30,12 +30,16 @@ so a backup does not carry them.
 
 ## Set it up
 
-*Settings* → *Backups* opens a summary: when the last backup ran (or why it
-failed), the repository, branch and file backups go to (or *Not set up*), the
-actions **Snapshot**, **Back up** and **Set up**, and the restore points.
-Each action's panel has its own address, so a link or the browser's Back finds
-it: `#settings/backups/target/setup`, `#settings/backups/now/backup`, and
+*Settings* → *Backups* opens a summary: the key backups encrypt to (or *No
+key yet*), when the last backup ran (or why it failed), the repository, branch
+and file backups go to (or *Not set up*), the actions **Snapshot**, **Back
+up**, **Key** and **Set up**, and the restore points. Each action's panel has
+its own address, so a link or the browser's Back finds it:
+`#settings/backups/target/setup`, `#settings/backups/now/backup`, and
 `#settings/backups/<commit>/restore` or `/name` for a restore point.
+
+Setting up takes two steps: make the [backup key](#the-backup-key), and tell
+the console where to push.
 
 Choose **Set up**. A panel opens on top of the summary:
 
@@ -72,22 +76,61 @@ under **Set up**.
 
 A new backup repository gets the file `console/console-backup.enc`.
 
+## The backup key
+
+Backups are encrypted to a **key pair**. The console keeps only the public
+half, so it can back up by itself with nothing typed. The private half opens a
+backup and is **never stored** in the console.
+
+1. Choose **Key**. The *Backup key* panel says which key backups use now, or
+   *No key yet: nothing is backed up until one is set.*
+2. Choose **Generate**. The panel shows the **Private key**, this once, with
+   **Copy** and **Download** (a file named `console-backup-key-<fingerprint>.pem`).
+3. Save it in your password manager.
+4. In **Paste the private key back**, paste it or choose **Load file** and pick
+   the file you downloaded. This proves you saved it.
+5. Choose **Use key**. A message says *Backups now encrypt to key
+   `<fingerprint>`*.
+
+- **Lose the private key and no backup can be opened.** There is no other way
+  in. Anyone with a backup and the private key holds every secret in the lab.
+- **Making a new key** encrypts backups from then on. Backups made before
+  still open only with the old private key, so keep it as long as you may need
+  them.
+- **The encryption protects the copy that leaves the NAS**, not the NAS
+  itself: someone with access to the NAS can read the console's values there.
+
 ## Back up
 
-Choose **Back up** (it waits until the repository is set up). In its panel,
-enter the **passphrase** and choose **Back up**. The panel closes when the
-backup is pushed, and a message says how it went. The summary then shows when
-the last backup ran, or why it failed.
+Once the key and the repository are set, **the console backs up by itself**:
 
-- The passphrase is used for that backup and **never stored**, so the backup
-  stays unreadable to anyone who has only the NAS.
-- **It cannot be recovered.** Keep it in a password manager. Anyone with both a
-  backup and the passphrase holds every secret in the lab.
-- Back up after any change you would not want to redo. On a fresh setup, back
-  up as soon as the values are in.
+- **After a redeploy**: half a minute after redeploys stop. A rollout that
+  redeploys several stacks one after another is one backup, not one per stack.
+- **After other changes**: once no change has come for five minutes, at most
+  once an hour.
+- **If changes have waited a day**, the next check pushes without waiting for
+  quiet.
+
+The console checks once a minute whether anything worth keeping changed. **What
+does not count** as a change: sign-ins and sessions, failed sign-ins, the
+history and the sign-in log, rollout progress, when a Git credential was last
+used, how a homepage's last deploy went, and the backup's own record of its
+attempts. Using the console does not make a backup; configuring it does.
+
+The summary says *Changes since `<time>` are not backed up yet.* while a backup
+is waiting. After a day it says *the automatic backup is not working*. A failed
+automatic backup shows on the summary every time, and goes into
+[History](/docs/console/activity/) once for each different reason, as
+*Automatic backup failed · `<reason>`*. No key, or no repository, is a
+failure, never a skip.
+
+To back up at once, choose **Back up** (it waits until the repository and the
+key are set). Its panel says where the backup goes and which key it is
+encrypted to; there is nothing to type. Choose **Back up**. The panel closes
+when the backup is pushed, and a message says how it went.
 
 **Snapshot** saves an unencrypted copy on the console's own data volume
-instead, at once, with no passphrase. It never leaves the NAS and holds every
+instead, at once, with no key. It never leaves the NAS and holds every
 secret, so treat it with care. The newest five are kept.
 
 ## The data volume
@@ -121,13 +164,20 @@ this console does not read." ("a newer console" for a later one).
 
 1. In the restore points table, choose a point, or **Restore** from its **⋯**
    menu. **Name it**, in the same menu, keeps a label on one you may want later.
-2. In the panel that opens, enter the passphrase that backup was made with.
+2. In the panel that opens, paste the **Private key** of the key that backup
+   was made with, or choose **Load file** and pick its `.pem` file. It is used
+   for this request only, then dropped.
 3. Choose **Restore**.
 
 Restoring **replaces the whole console database**, including who can sign in.
 Afterwards, sign in with the authenticator from when that backup was taken.
 Every homepage's files are written again from the restored database. What is
 deployed does not change until you apply or create stacks.
+
+**A restore keeps the backup key the console has now**, so it never brings
+back a key you have replaced. A fresh console with no key takes the backup's
+key. If the current key could not be kept, the message says so and the
+backup's key is in use: make yours again under **Key**.
 
 On a new machine, also [connect Portainer](/docs/console/connect-portainer/)
 again after restoring. If the backup repository's token was changed after that

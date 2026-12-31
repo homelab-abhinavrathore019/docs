@@ -999,9 +999,9 @@ on the repository or the branch, nothing is changed on its own:
 When the backup repository holds at least one backup (see
 [Backups](/docs/console/backups/)), **Import** sits beside the values; with no
 backup yet, it is not shown. It opens a panel, *Import `<stack>` values from a
-backup*, named for the stack: pick a backup, then type the passphrase it was
-made with in the passphrase box, which takes focus as the panel opens; Enter
-imports. The passphrase is used once and never stored.
+backup*, named for the stack: pick a backup, then paste the **Private key**
+of the key it was made with, or choose **Load file** and pick its `.pem`
+file. The private key is used for this request only and never stored.
 
 - It fills only the fields that are empty; anything already in a field stays,
   and a field using a shared value is left alone even when empty.
