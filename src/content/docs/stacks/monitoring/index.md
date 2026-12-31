@@ -10,7 +10,9 @@ sidebar:
 
 One place to see how the lab is doing. It collects metrics from the NAS and every
 container, keeps every container's logs, and shows both in Grafana, with
-ready-made dashboards and a few alerts that can be sent to Telegram or Discord.
+ready-made dashboards and a few alerts that can be sent to Telegram or Discord:
+each container's CPU, memory, disk and network use, the NAS's own health, the
+hard disks' temperatures, and what this monitoring would cost on AWS.
 
 Grafana is the only part you open day to day. The rest work behind it.
 
@@ -24,13 +26,14 @@ Grafana is the only part you open day to day. The rest work behind it.
 | [alloy](/docs/stacks/monitoring/alloy/) | Sends every container's logs to Loki | Not reachable: internal only |
 | [cadvisor](/docs/stacks/monitoring/cadvisor/) | Measures each container's CPU, memory, disk and network | Not reachable: internal only |
 | [node-exporter](/docs/stacks/monitoring/node-exporter/) | Measures the NAS itself: disks, load, memory, temperatures | Not reachable: internal only |
+| [smartctl-exporter](/docs/stacks/monitoring/smartctl-exporter/) | The SMART reader: each hard disk's temperature and health counters | Not reachable: internal only |
 | [repo-sync](/docs/stacks/monitoring/helpers/) | Places config files on the NAS, then stops | Not reachable: runs once |
 
 ## Versions
 
 The image tags are `PROMETHEUS_VERSION`, `GRAFANA_VERSION`,
-`CADVISOR_VERSION`, `NODE_EXPORTER_VERSION`, `LOKI_VERSION` and
-`ALLOY_VERSION`, changed **in the console**: set the value on this stack's page
+`CADVISOR_VERSION`, `NODE_EXPORTER_VERSION`, `SMARTCTL_EXPORTER_VERSION`,
+`LOKI_VERSION` and `ALLOY_VERSION`, changed **in the console**: set the value on this stack's page
 and apply. Grafana's database upgrade is one-way, so read monitoring's README
 ("Upgrading Grafana") before changing `GRAFANA_VERSION`. Compose has no
 fallback, so a stack missing one refuses to deploy and names it.

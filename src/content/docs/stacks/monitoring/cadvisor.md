@@ -29,6 +29,8 @@ Nothing to do.
 
 - In Prometheus, the `cadvisor` target is **UP**.
 - The dashboard's per-container panels show container names, not blanks.
+- Grafana's **Docker containers (cAdvisor)** dashboard lists every container
+  with its CPU, memory, network and disk use.
 
 ## Good to know
 

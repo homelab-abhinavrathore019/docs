@@ -8,15 +8,28 @@ sidebar:
 ## What it does
 
 Grafana is where you look at the lab. It comes with Prometheus (metrics) and Loki
-(logs) already connected, two dashboards, and five alert rules: a volume over
-85% full, the NAS stalled waiting on its disks, memory running low, a metrics
-target down, and a temperature sensor above 80 °C.
+(logs) already connected, five dashboards in the **Lab** folder, and five
+alert rules: a volume over 85% full, the NAS stalled waiting on its disks,
+memory running low, a metrics target down, and a temperature sensor above
+80 °C (node-exporter's sensors; the hard disks are not among them).
 
-- **Lab — containers and drives**: how the NAS and each container are doing.
+- **Lab — containers and drives**: how the NAS and each container are doing:
+  which container burns CPU, keeps the disks spinning or slowly eats memory,
+  the NAS's load, memory and disk waits, and temperatures. *Temperatures —
+  CPU, NVMe, NIC (not the HDDs)* comes from node-exporter; *Drive temperatures
+  — the HDDs (SMART)*, beside it, comes from the
+  [SMART reader](/docs/stacks/monitoring/smartctl-exporter/).
 - **Lab — sites**: for each site behind Caddy, requests per second, the share
   answered with client errors (4xx) and server errors (5xx), and how long
   requests take (p50 and p95). A site returning errors looks different from one
   nobody is using.
+- **Docker containers (cAdvisor)**: every container's CPU, memory, network and
+  disk use, without building a query. A community dashboard, provided as
+  published.
+- **Node Exporter Full**: everything node-exporter knows about the NAS itself,
+  in detail. A community dashboard, provided as published.
+- **Lab — what this would cost on AWS**: see
+  [What this would cost on AWS](#what-this-would-cost-on-aws).
 
 ## Reach it
 
@@ -82,7 +95,8 @@ same client id and secret. Deploy `auth` after both are saved.
 
 1. Open Grafana and sign in with **Sign in with Authentik**, or with the local
    admin account above.
-2. Open **Dashboards** and then **Lab — containers and drives** or **Lab — sites**.
+2. Open **Dashboards**, the **Lab** folder, and then **Lab — containers and
+   drives** or any other dashboard there.
 3. To get alerts on your phone, route them to a Telegram inbox (or a
    Discord one, below):
    1. Make a bot with Telegram's BotFather.
@@ -139,3 +153,25 @@ from files in the stack.
   contact point at that redeploy, so Grafana never posts with the old bot.
 - Dashboards you build in the UI are kept across redeploys. The provided data
   sources and the lab dashboards are reset from the stack's files on each deploy.
+
+## What this would cost on AWS
+
+**Lab — what this would cost on AWS** answers "what would this lab's
+monitoring cost on managed cloud services?". It shows:
+
+- **Projected monthly AWS bill**: 30 days extrapolated from the last 6 days of
+  measured data, at approximate us-east-1 list prices.
+- **Projected monthly cost, per service**: CloudWatch Logs (ingest and
+  storage), Amazon Managed Prometheus (ingest and storage) and Amazon Managed
+  Grafana (seats, from Grafana's active users). Managed Prometheus bills per
+  sample, so at a 15-second scrape interval metrics outweigh logs several
+  times over.
+- **Days of data behind the projection**: how many days Prometheus holds.
+
+It is an estimate for scale, not a bill. The projections stay empty, saying
+*No projection until 6 days of data*, until Prometheus holds six days, rather
+than guessing a month from a few hours. Prometheus keeps only as much history
+as `PROMETHEUS_RETENTION_TIME` allows, so the figure follows the recent past
+and holds no lifetime total. The prices are fixed in the stack's
+files (`prometheus/rules/aws-cost.yml`) and are not kept current; the scrape
+interval is what moves the number most.

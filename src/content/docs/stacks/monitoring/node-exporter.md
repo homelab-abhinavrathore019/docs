@@ -31,4 +31,8 @@ Nothing to do.
 ## Good to know
 
 Which temperature sensors appear depends on your NAS hardware. A missing sensor
-does not trigger an alert.
+does not trigger an alert. The hard disks are not among them, because the
+NAS's kernel does not load the `drivetemp` module: their temperatures come
+from the [SMART reader](/docs/stacks/monitoring/smartctl-exporter/) instead.
+Grafana's **Node Exporter Full** dashboard shows everything node-exporter
+collects.

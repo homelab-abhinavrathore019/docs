@@ -121,9 +121,10 @@ only" means bound to `127.0.0.1`: reached through Caddy, never directly.
 | Portainer (by hand) | Portainer | `PORTAINER_HOST_PORT` `63000` | `PORTAINER_HTTPS_PORT` `63043` |
 | homepages | one per homepage | each its own `HOMEPAGE_HOST_PORT`, typed in Add homepage (NAS only, or every interface under an `http://` IP lab address), kept across renames | all through `HOMEPAGE_HTTPS_PORT` `64043` |
 
-Caddy itself holds the usual web ports. cAdvisor, node-exporter, Loki and
-Alloy publish no host port: Prometheus and Grafana reach them on the
-monitoring stack's own network.
+Caddy itself holds the usual web ports. cAdvisor, node-exporter, the SMART
+reader (smartctl-exporter, on `SMARTCTL_EXPORTER_CONTAINER_PORT`), Loki and
+Alloy publish no host port and have no Caddy site: Prometheus and Grafana
+reach them on the monitoring stack's own network.
 
 ### Growing the scheme
 
