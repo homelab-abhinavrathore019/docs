@@ -1040,6 +1040,19 @@ value it names. Each such field keeps its own **\*** and *Missing* mark.
 than the branch. While values are ticked the chip makes way for the selection's
 actions. It shows on every stack's form, stored values or not.
 
+**Addresses of other stacks.** A `*_HOST` value is the name of another
+stack's service the stack reaches, such as `POSTGRES_HOST`. Its list offers
+the services of other stacks on a network this stack's services join, by
+container name. While the stack is running, the console tests each address
+from that network, with the port read beside it, and says under the field
+*Reached `<host>:<port>`*, *`<stack>` can't reach `<host>:<port>`*, or *Can't
+test: …* with the reason (no port for the address, no shared network, the
+stack not running, and so on). A stack's **own** services are never taken as
+another stack's address: a name its own compose file gives one of its
+containers is not listed, offered or tested as an address it reads. So
+automation's own OpenClaw container is not an address it reaches, while
+`CONSOLE_HOST`, the console's container, is.
+
 **A stack with nothing stored** shows its form with every key its compose
 file reads, each one empty. A key that matches a shared value offers it, or
 links to it, as on any other stack. Type the values, then choose **Save**.
