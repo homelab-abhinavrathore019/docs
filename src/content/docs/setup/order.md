@@ -394,19 +394,21 @@ Fresh setup: set `HOMELAB_ROOT`, `CHROMIUM_ROOT` (the browser's data folder),
 the tailnet pair (`TAILSCALE_MACHINE_NAME`, `TAILSCALE_DOMAIN`), `HOST_IP`,
 `AI_PROVIDERS` (the
 subscriptions OpenClaw uses: `anthropic`, `openai`, both comma-separated, or
-blank for none; set with its switches), `CLAUDE_CODE_OAUTH_TOKEN_DATE` (the day you made the Claude token, set
-with the token in *Settings → AI sign-ins → Claude*; may be saved blank), and
-the optional agents' values: `KLING_CLI_VERSION` for `storyboard`, and
-`GOGCLI_VERSION`, `GOG_CLIENT_SECRET_JSON` and `GMAIL_ACCOUNTS` (the addresses the
-mail agent reads) for `mail`. Each may be saved blank, which turns that agent off
-(see [Optional agents](/docs/stacks/automation/openclaw/#optional-agents)). The downloaders apps' API
+blank for none; set with its switches). The optional parts' values are
+required only while their part is on, and sent blank while it is off:
+`CLAUDE_CODE_OAUTH_TOKEN` and `CLAUDE_CODE_OAUTH_TOKEN_DATE` (the day you made
+the Claude token, set with the token in *Settings → AI sign-ins → Claude*)
+while Claude is on; `KLING_CLI_VERSION`, which itself turns `storyboard` on;
+and `GOGCLI_VERSION`, `GOG_CLIENT_SECRET_JSON` and `GMAIL_ACCOUNTS` (the
+addresses the mail agent reads) while `GMAIL_DIGEST_SEND` has a route (see
+[Optional agents](/docs/stacks/automation/openclaw/#optional-agents)). The downloaders apps' API
 keys and qBittorrent's login are shared values `downloaders` uses too, and the gateway
 token is generated: **Generate** in its **⋯** menu makes it. The **Deploy missing** run waits only for these required values.
 
-The tokens may stay empty: the Claude token from
-`claude setup-token` (pasted in *Settings → AI sign-ins → Claude*) and the Google OAuth client. The stack
-deploys without them; the OpenClaw features that use them (Claude, Google)
-won't work until they are set. The coder agent's Git name and email
+So with Claude off and no route for `GMAIL_DIGEST_SEND`, the Claude token
+(from `claude setup-token`, pasted in *Settings → AI sign-ins → Claude*) and
+the Google OAuth client may stay empty, and the stack deploys without them.
+Turn the part on and they become required. The coder agent's Git name and email
 (`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`) may be saved blank too.
 
 Telegram and Discord need nothing typed on the stack. Automation reads three kinds of
