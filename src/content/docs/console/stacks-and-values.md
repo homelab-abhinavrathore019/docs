@@ -25,6 +25,19 @@ tap it (it stays open until you tap away or press Escape).
   image version, user ID and time zone. The asterisk
   says why it is required, for example when a service needs a value the stack
   could deploy without.
+- **Needed only by part `<part>`**, a puzzle mark: a value only an optional
+  part of the stack needs, while that part is off. A stack can describe
+  optional parts in *part manifests*: JSON files in a `parts/` folder inside a
+  service's build context, read from the stack's branch beside its compose
+  file (only automation has them today). Each names its switch (a route
+  picked for a kind of message, a list value holding an item, or a value
+  filled) and the values it needs. While the switch is on, those values are
+  required like any other (the asterisk names the part and its switch);
+  while it is off, they are never *Missing*, and one never saved is sent
+  blank. The page follows the switch as you change it, before **Save**. A
+  manifest that cannot be read is named at the top of the stack's page, and
+  its values are then asked for as the compose file reads them. See
+  [automation's optional agents](/docs/stacks/automation/openclaw/#optional-agents).
 - **Missing**, an amber mark: a value the compose file reads without a
   default that the console has not saved. The mark follows what you type,
   before you save. **Save** never stops on it: you can save part of a stack's

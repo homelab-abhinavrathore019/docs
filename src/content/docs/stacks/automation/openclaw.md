@@ -57,10 +57,11 @@ Core:
   A provider left out is never checked, never alerted on, and its models are not
   offered. With every switch off, **Save** stores it blank and the row shows
   *None*: OpenClaw starts with no provider and can't reply until you turn one on.
-- `CLAUDE_CODE_OAUTH_TOKEN`: your Claude subscription token. Set it in
+- `CLAUDE_CODE_OAUTH_TOKEN` (required while Claude is on, see
+  [Optional agents](#optional-agents)): your Claude subscription token. Set it in
   **Settings → AI sign-ins** (see [Sign in to Claude](#sign-in-to-claude)); it is the
   same automation value. It lasts about a year.
-- `CLAUDE_CODE_OAUTH_TOKEN_DATE` (required · may be saved blank): the day you made that
+- `CLAUDE_CODE_OAUTH_TOKEN_DATE` (required while Claude is on): the day you made that
   token. It is a date box: click it for a calendar, or type the day; it is stored as
   `YYYY-MM-DD`. `ai-auth` uses it to warn you about 30 days before the token runs out.
   Left blank, that warning cannot come.
@@ -105,42 +106,79 @@ menu opens the shared value.
 
 For the `storyboard` agent (optional):
 
-- `KLING_CLI_VERSION` (required · may be saved blank): the `@klingai/cli-global`
-  release built into the image. Leave it blank if you don't use Kling: see
+- `KLING_CLI_VERSION`: the `@klingai/cli-global` release built into the image.
+  Filling it turns the agent on; leave it blank if you don't use Kling: see
   [Optional agents](#optional-agents).
 
-For the `mail` agent (optional; any of its three values blank turns it off, see
-[Optional agents](#optional-agents)):
+For the `mail` agent (optional; on while `GMAIL_DIGEST_SEND` has a route, and
+then all three values are required, see [Optional agents](#optional-agents)):
 
-- `GOGCLI_VERSION` (required · may be saved blank): the gog CLI release built into
-  the image.
+- `GOGCLI_VERSION`: the gog CLI release built into the image.
 - `GOG_CLIENT_SECRET_JSON`: an OAuth client of your own from the Google Cloud console
   (a Desktop app with only the Gmail API turned on). Paste the JSON as it is, into its
   box of several lines. Publish its consent screen to "In production", or the sign-in
   expires every week.
-- `GMAIL_ACCOUNTS` (required · may be saved blank): the Gmail addresses to
+- `GMAIL_ACCOUNTS`: the Gmail addresses to
   summarise, one per line. Each line is checked as an email address when you save.
 
 ### Optional agents
 
-`storyboard` (Kling) and `mail` (Gmail) are optional. Leave their values blank and
-they are off; the rest of OpenClaw deploys and runs as usual.
+Some of OpenClaw is optional, in **parts**. Each part is switched on by
+something you already choose; you never pick parts in a list of their own.
+While a part is off, its values may stay blank and the rest of OpenClaw
+deploys and runs as usual.
 
-| Agent | Off when blank | What off means |
-|---|---|---|
-| `storyboard` | `KLING_CLI_VERSION` | No Kling CLI in the image, no Kling skill, no `storyboard` agent. |
-| `mail` | `GOGCLI_VERSION`, `GOG_CLIENT_SECRET_JSON` or `GMAIL_ACCOUNTS` | No `mail` agent and no daily Gmail digest; no gog CLI in the image when its version is blank. |
+| Part | On while | Needs while on | What off means |
+|---|---|---|---|
+| `anthropic` | `AI_PROVIDERS` has `anthropic` (Claude is on) | `CLAUDE_CODE_OAUTH_TOKEN`, `CLAUDE_CODE_OAUTH_TOKEN_DATE` | No Claude models. |
+| `openai` | `AI_PROVIDERS` has `openai` (ChatGPT is on) | nothing | No ChatGPT models. |
+| `storyboard` | `KLING_CLI_VERSION` is filled | `KLING_CLI_VERSION` | No Kling CLI in the image, no Kling skill, no `storyboard` agent. |
+| `mail` | `GMAIL_DIGEST_SEND` has a route | `GOGCLI_VERSION`, `GOG_CLIENT_SECRET_JSON`, `GMAIL_ACCOUNTS` | No `mail` agent and no daily Gmail digest. |
 
-- Like every value that may be blank, save each one once (blank is fine) before
-  **Redeploy**.
-- OpenClaw's log says which agent is off and why, one line each:
-  `[entrypoint] Optional part mail is off: GMAIL_ACCOUNTS is blank`.
-- Turning an agent off after using it removes it on the next start: the agent and
-  its scheduled jobs (the Gmail digest) are deleted, and its skill is turned off.
-  Your Kling and Gmail sign-ins stay in OpenClaw's data folder on the NAS, so
-  turning it back on (fill the values, **Save**, **Redeploy**) needs no new sign-in.
-- The `arr` agent's values are always filled: they are shared values the
-  `downloaders` stack holds.
+**On automation's page:**
+
+- **A part's values are required only while the part is on.** Then they show
+  `*`, count as *Missing* when empty, and hold **Redeploy**, like any required
+  value. Their ⓘ says *Required while part `<part>` is on: `<switch>`. It is on
+  now, so the deploy stops without it.*
+- **While the part is off**, they carry the mark *Needed only by part
+  `<part>`*, whose reason says what turns the part on. They are never
+  *Missing*, and a value never saved is sent **blank** at Redeploy, so
+  Redeploy goes through.
+- The page follows what you change, before **Save**: turning Claude on in
+  `AI_PROVIDERS` makes Claude's token and date required at once; turning it
+  off clears that. Picking a route for `GMAIL_DIGEST_SEND` makes the three
+  gog values required; picking **None** clears them. A route counts as on
+  only when it really sends (its bot has a token).
+- If a part's manifest (below) cannot be read, the page says *A part manifest
+  could not be read*, names the file and why, and adds: *Its keys are asked
+  for as the compose file reads them until it is fixed in git.* Other stacks
+  are not affected.
+
+**In OpenClaw:**
+
+- OpenClaw's log says which part is off and why, one line each, for example
+  `[entrypoint] Optional part mail is off: GMAIL_DIGEST_SEND has no route
+  (GMAIL_DIGEST_SEND_TOKEN is blank)`. A part that is on with a value blank
+  is skipped, and the log names the value:
+  `[entrypoint] Optional part storyboard is on but KLING_CLI_VERSION is blank:
+  skipped`.
+- Turning a part off after using it removes it on the next start: its agent
+  and scheduled jobs (the Gmail digest) are deleted, and its skill is turned
+  off. Your Kling and Gmail sign-ins stay in OpenClaw's data folder on the
+  NAS, so turning it back on needs no new sign-in.
+- The `arr` agent is not optional: its values are shared values the
+  `downloaders` stack holds, always filled.
+
+**Where parts are defined.** Each part is one small JSON file, a *manifest*,
+in automation's repository under `openclaw/parts/` (`mail.json` and so on): the
+part's name, its switch, and the values it needs. OpenClaw reads them at every
+start; the console reads the same files from the stack's branch, beside the
+compose file. A switch is one of three: a route picked for a kind of message
+(`{ "route": "GMAIL_DIGEST_SEND" }`), a list value holding an item
+(`{ "list": "AI_PROVIDERS", "has": "anthropic" }`), or a value being filled
+(`{ "filled": "KLING_CLI_VERSION" }`). Adding a part is its code and one
+manifest; the folder's `README.md` gives the format.
 
 For the `coder` agent:
 
