@@ -65,5 +65,6 @@ Nothing to do.
   not read here; its temperature is in node-exporter's panel.
 - Temperature over months is the useful view: a disk that runs steadily hotter
   than its neighbours is worth watching.
-- The alert *A temperature sensor is above 80 C* reads node-exporter's
-  sensors, not the hard disks.
+- The alert *A disk is above 55 C* reads this exporter: it fires when a hard
+  disk stays above 55 °C for 10 minutes. The alert *A temperature sensor is
+  above 80 C* reads node-exporter's sensors, not the hard disks.

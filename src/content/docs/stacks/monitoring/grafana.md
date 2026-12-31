@@ -8,10 +8,11 @@ sidebar:
 ## What it does
 
 Grafana is where you look at the lab. It comes with Prometheus (metrics) and Loki
-(logs) already connected, five dashboards in the **Lab** folder, and five
+(logs) already connected, five dashboards in the **Lab** folder, and six
 alert rules: a volume over 85% full, the NAS stalled waiting on its disks,
-memory running low, a metrics target down, and a temperature sensor above
-80 °C (node-exporter's sensors; the hard disks are not among them).
+memory running low, a metrics target down, a temperature sensor above
+80 °C (node-exporter's sensors), and a hard disk above 55 °C (read by the
+SMART reader).
 
 - **Lab — containers and drives**: how the NAS and each container are doing:
   which container burns CPU, keeps the disks spinning or slowly eats memory,
