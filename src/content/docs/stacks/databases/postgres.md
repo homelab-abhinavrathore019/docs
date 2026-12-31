@@ -28,7 +28,7 @@ at `postgres`, port `POSTGRES_CONTAINER_PORT`. To look inside, use
 | `POSTGRES_VERSION` | required | The Postgres major the lab runs, for example `17`: the base image (`<major>-bookworm`), the built image's tag, and the Postgres client auth and media-sync run. One shared value. Change it in the console, and only on purpose. |
 | `VCHORD_VERSION` | required | The VectorChord build added to the Postgres image (`pg17-v0.4.0` today), built for the same major. VectorChord must stay below 0.6 for Immich. |
 | `POSTGRES_HOST` | required | Postgres's container name, for example `postgres`. A shared value auth and media-sync connect to. |
-| `POSTGRES_CONTAINER_PORT` | required | The port Postgres listens on inside its network, for example `POSTGRES_CONTAINER_PORT` `5432`. A shared value auth and media-sync connect on. |
+| `POSTGRES_CONTAINER_PORT` | required | The port Postgres listens on inside its network, for example `POSTGRES_CONTAINER_PORT` `5432`. A shared value auth and media-sync connect on. To change it, follow [Change the Postgres port](/docs/console/stacks-and-values/#runbook-change-the-postgres-port). |
 
 **Changing `VCHORD_VERSION` alone may not rebuild the image.** The built image is
 named `homelab-postgres:<POSTGRES_VERSION>-custom-vectors` with `pull_policy: never`,

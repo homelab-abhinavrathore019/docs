@@ -573,7 +573,11 @@ Portainer*):
 2. When other running stacks use a shared value it uses and still run an
    older value, a line says so (*2 other stacks use values you changed*) and
    each is listed as an optional tick, unticked. The box on that line ticks
-   them all, or unticks them. Tick the ones to redeploy with it.
+   them all, or unticks them. Tick the ones to redeploy with it. After a
+   save that [other stacks depend on](#when-other-stacks-depend-on-a-value),
+   every stack that save reached is already ticked, in the order the run
+   takes them: the stack providing the value first, even when you pressed
+   Redeploy on a stack that reads it.
 3. If any stack you chose is missing a required value, the first row says so
    in red (*Nothing sent*, naming each stack and value) and **Start** is held.
    Untick it, or fill the value on its page.
@@ -606,6 +610,60 @@ A stack Portainer does not have stops the run at its row: one the console
 holds values for says to create it first (creating it sends the saved values);
 one neither the console nor Portainer has says *Portainer has no stack named
 …*.
+
+## When other stacks depend on a value
+
+Some values are **provided** by one stack and **read** by others. Postgres's
+port, `POSTGRES_CONTAINER_PORT`, is the usual example: `databases` provides
+it (Postgres listens on it), and `auth` and `media-sync` read it (they connect
+on it). Changing it on one side only breaks the others until each is
+redeployed, in the right order.
+
+**Before Save.** When a value you changed is one other stacks depend on,
+**Save** first asks which stacks use it (it shows busy meanwhile), then opens
+a dialog, *Other stacks depend on this*, before anything is stored:
+
+- *Redeploy the provider first; each stack reading the value breaks until it
+  is redeployed after it.*
+- One line per value, for example *POSTGRES_CONTAINER_PORT: databases provides
+  it; auth and media-sync read it and cannot reach databases until redeployed
+  after it.*
+- The order a Redeploy takes them in, for example *Redeploy order: databases,
+  then auth, then media-sync.*
+
+**Save** in the dialog stores the change; **Keep editing** closes it and
+stores nothing. A value no other stack reads saves at once, with no dialog.
+If the console cannot tell which stacks use the value, the dialog says so
+(*Could not read which stacks use these values: …*) and you may still save.
+The same check runs on a stack's page and in the *Variables* panel. A shared
+value's preview says the same on each of its rows: *Provides it: redeploy
+first*, or *Reads it: breaks until redeployed after `<provider>`*.
+
+**After Save.** Choose **Redeploy** on the stack. The
+[rollout panel](#redeploy-a-stack) opens with every stack the save reached
+already ticked, the provider first. Each stack that must wait shows *Held
+until `<provider>` is online* until the provider's containers are running and
+healthy; then it is sent. A Redeploy on a reading stack still sends the
+provider first. A shared value's **Redeploy N stacks** follows the same order.
+
+### Runbook: change the Postgres port
+
+1. Open *Variables*, kind *Shared*, and edit `POSTGRES_CONTAINER_PORT` (or
+   change it on `databases`' page). Type the new port.
+2. **Save**. Read the dialog: `databases` provides it; `auth` and
+   `media-sync` read it. Choose **Save**.
+3. **Redeploy** (on `databases`' page, or **Redeploy N stacks** on the shared
+   value). Check that `databases`, `auth` and `media-sync` are ticked, then
+   **Start**.
+4. Watch the panel: `databases` goes first; the others show *Held until
+   databases is online*, then redeploy one at a time.
+5. When every row is *Online*, sign in to Authentik and open Immich to check
+   they reach the database.
+6. In pgAdmin, a server you added keeps the port it was saved with: edit it to
+   the new port.
+
+If a step fails, the run halts there and the stacks after it wait. Fix the
+reason, then **Retry**. To go back, set the old port and run the same steps.
 
 ## Delete a stack
 
