@@ -183,8 +183,15 @@ manifest; the folder's `README.md` gives the format.
 For the `coder` agent:
 
 - **Name the repository in the message**, as `owner/repo` or its GitHub address,
-  with the task. The agent works in its own worktree and replies with the pull
-  request.
+  with the task. The agent clones it, reads the repository's own default
+  branch from GitHub, works in a worktree of its own named for the task
+  (`agent-<task>`), pushes a branch, and replies with the pull request into
+  that default branch. It never touches a worktree it did not make. There is
+  no organisation, branch or worktree name to set on the stack.
+- **It tidies up by itself**, at start and once a day: a worktree whose pull
+  request is merged or closed is removed with its local branch (one holding
+  changes never committed is kept), and a repository with no worktree left
+  that has gone 30 days unused is removed. OpenClaw's log names each one.
 - **Which credential pushes** is not a value here. The agent asks the console
   for the [Git credential set](/docs/console/credentials/#repos-the-coder-agent-works-in)
   mapped to the repository, on every clone, fetch and push. The first time, it
