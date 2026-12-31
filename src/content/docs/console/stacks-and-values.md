@@ -1128,3 +1128,33 @@ version**, which opens Homepages → Defaults on the gethomepage version, and
 **Redeploy homepages**, which sends the saved version to each homepage still
 behind, one at a time, through the rollout panel. More in
 [The gethomepage version](/docs/console/apps-and-homepages/#the-gethomepage-version).
+
+### Build bases
+
+Containers the lab builds itself (repo-sync, the provisioners, Postgres,
+OpenClaw) show as *built locally* in the list above, because no registry holds
+their image. What can go out of date is the image each build **starts from**.
+The **Build bases** section, under the containers, lists those:
+
+- one row per `*_VERSION` value a stack passes to a build's `FROM` line, such
+  as `ALPINE_VERSION`, `OPENCLAW_NODE_VERSION` or `POSTGRES_BASE_VERSION`;
+- its **Version** (a version never saved shows the compose default with a
+  *default* tag), the **Image** read from the stack's Dockerfile, and *Used by*
+  with the stacks that build from it;
+- **Newest**: the newest tag in the image's registry of the same shape as the
+  version. A later major is shown under it as *new major: `<tag>`*, a choice
+  rather than an update;
+- **Registry**: *Update available*, *Current* or *Couldn't check*. *Couldn't
+  check* says why under the newest tag: the Dockerfile could not be read, no
+  repository is stored for the stack, no version is saved, the registry did
+  not give all its tags, or it has no tag of that shape. A row is never called
+  current when it was not checked.
+
+To change one, choose **Change version** in the row's **⋯**. It opens the
+shared value's panel, which lists the stacks the change reaches; a key held by
+one stack only opens that stack's field. **Save**, then **Redeploy** the stacks
+it names: a redeploy builds the stack again from the new base.
+
+An empty section says *No build bases*: no stack passes a `*_VERSION` value to
+a build. Taking Portainer's values ([Use Portainer's](#values-differ)) reads
+the section again.
