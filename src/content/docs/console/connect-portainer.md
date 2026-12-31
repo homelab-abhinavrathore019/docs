@@ -15,7 +15,7 @@ row, under Connections, opens the **Connect to Portainer** side panel.
 
 Until every required setting is done, Settings marks the missing ones red,
 the sidebar's Settings has a red dot, and the screens that need them (Stacks,
-Variables, Networks, Updates, Apps, Homepages) and **Create stack** are held,
+Variables, Networks, Updates, Drift, Apps, Homepages) and **Create stack** are held,
 saying *Finish the required settings first*. Overview, Activity, Users,
 Groups, Settings and Documentation stay open. When the last one is done,
 everything opens without a reload.

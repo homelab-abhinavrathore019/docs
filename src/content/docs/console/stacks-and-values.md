@@ -968,7 +968,8 @@ History entry, and you can revert it like any change. Then same keys are
 linked as after a save.
 
 - A value the console already holds is never replaced. Where the two differ,
-  the difference shows as drift, with a sync you choose the direction of.
+  the difference shows as drift, with a sync you choose the direction of
+  (see [Values differ](#values-differ)).
 - Never taken: a value Portainer holds blank, a value you saved blank, a
   value you removed and saved that no **Redeploy** has removed from
   Portainer yet, a value a pick fills, or one the console sets itself.
@@ -993,6 +994,50 @@ on the repository or the branch, nothing is changed on its own:
   - **Use Portainer's** stores Portainer's repository and branch in the
     console. Nothing is sent to Portainer.
 - Every **Redeploy** sends the branch the console stores.
+
+### Values differ
+
+On every lab read the console compares each stack's values with the ones
+Portainer holds, key by key. A key can be **only in the console**, **only in
+Portainer**, or held by both with **different** values. Nothing is changed on
+its own; you choose which side to keep, per stack.
+
+Left out of the comparison: a value a pick fills (a Git credential, an alert
+route, a set), a value the console sets itself, and a key you removed and
+saved that no **Redeploy** has removed from Portainer yet. A pick is compared
+by which entry is picked, never by its value: a changed one shows its kind and
+entry name with *changed, not redeployed*, or says the entry is gone.
+
+**Where it shows:**
+
+- **Drift**, in the menu after *Updates*, lists one row per stack whose values
+  differ, with the counts (for example *2 only in the console, 1 differ*). A
+  row opens to its keys; **Open** goes to the stack's page. The menu badge
+  counts the stacks that differ. An empty page says *In step*: every stack's
+  values match Portainer's. Like *Updates*, it waits until the
+  [required settings](/docs/console/connect-portainer/) are done.
+- The *Stacks* list shows **Values differ** on the stack's row, or **Never
+  sent** for a stack whose values have never reached Portainer. Hovering it
+  gives the counts.
+- The stack's page shows *Values differ from Portainer* (or *Values never sent
+  to Portainer*) under its header: a table of **Key**, **Console** and
+  **Portainer**. A side that does not have the key says *not held*. Secrets are
+  masked; **Show** in a row reveals that one value.
+
+**Choose a side:**
+
+- **Use the console's** redeploys the stack with the console's values and
+  **drops what only Portainer holds**. It opens the rollout panel on a
+  **Redeploy**, held like any Redeploy while a value is *Missing*. Only this
+  run drops the Portainer-only keys; an ordinary Redeploy keeps them.
+- **Use Portainer's** stores Portainer's values in the console. Keys only the
+  console holds stay, and nothing is sent to Portainer. A toast says
+  *`<stack>` now stores Portainer's N values*, and History gets one entry,
+  *Taken from Portainer: KEY, …*, which you can revert like any change. It
+  never stores a picked value. When Portainer holds nothing the console lacks
+  or holds otherwise, it says so and stores nothing.
+
+Either way, the stack leaves the Drift page once it is done.
 
 ### Import from a backup
 
