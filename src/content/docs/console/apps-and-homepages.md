@@ -398,16 +398,36 @@ need it.
   asks first.
 - **Look**: the palette and light or dark side by side, then the background
   image, all on one page. Empty fields use the
-  shared defaults. The background is an `https://` image address, or a
-  picture uploaded to the console:
-  - **Uploaded pictures**, under the field, shows each one with a preview.
-    **Use** picks it; the trash button removes it after asking. With none
-    uploaded yet, a short line beside **Upload** says so.
+  shared defaults. The background always comes from the console's **picture
+  library**, a `backgrounds` folder beside the custom icons that every
+  homepage reads; there is no box to type an address into. The field shows
+  the picture itself: choose it to open **Choose a background** in a side
+  panel of its own, which offers:
+  - **Default (`<name>`)** first, naming the shared default's picture: this
+    homepage then shows whatever the shared defaults show. Only the shared
+    defaults offer **None** (no picture) in its place.
+  - **Uploaded pictures**, each with a preview. Choosing one picks it and
+    closes the panel. One that a homepage or the shared defaults show is
+    marked *In use*; hovering names them. The trash button removes a picture
+    after asking; a picture in use cannot be removed, and the message names
+    what shows it. With none uploaded yet, a short line beside **Upload** says
+    so.
   - **Upload** takes a JPG, PNG, WebP, GIF or AVIF of at most 5 MB, and picks
     it. Its name is kept in lower case (letters, digits, `-` and `_`); a name
     already uploaded is refused, so rename the file or remove the other first.
-  - Every homepage can use every uploaded picture. A picture the shared
-    defaults or any homepage shows cannot be removed; the message names them.
+  - **Add from an address**: paste a **Picture address** (`https://` only, no
+    other port, no password in it) and a name under **Save as**, then choose
+    **Add**. The console fetches it once, through the same checks as custom
+    icons, and keeps its own copy, so a visitor's browser never fetches it
+    from the internet. It is refused, saying why, when the address is not
+    `https://`, cannot be fetched, is larger than 5 MB, or is not a JPG, PNG,
+    WebP, GIF or AVIF picture (an SVG is refused).
+  - A background saved earlier as an address shows *From an address — add it
+    to the library*, with **Add**, which fetches it the same way and picks
+    the stored copy.
+  - Every homepage can use every picture in the library. Like custom icons,
+    the pictures are files in the homepages' folder, not in the console's
+    database, so the [backup](/docs/console/backups/) does not carry them.
   - After an upload the running homepages restart so they can show it.
 - **Name & icon**: the **Name**, the **Title** shown at the top of the
   homepage (empty shows its name), and the **Icon** shown on its card in the
@@ -538,7 +558,8 @@ You can merge homepages by having several groups pick one.
 three tabs. **Version** holds the
 [gethomepage version](#the-gethomepage-version). **Look** holds the default
 palette, mode and background (laid out as a homepage's Look), for any
-homepage whose own look leaves them empty. **Raw config** holds the
+homepage whose own look leaves them empty. Its background picker offers
+**None** (no picture) where a homepage's offers **Default (`<name>`)**. **Raw config** holds the
 [raw config every homepage gets](#raw-config-in-defaults). **Save defaults**
 keeps all three, from any tab, and writes every homepage again; each tab keeps its edits while you switch.
 

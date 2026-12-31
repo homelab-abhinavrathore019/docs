@@ -25,8 +25,8 @@ A backup is an encrypted copy of the **whole console database**. It holds:
 - the activity record and the sign-in log.
 
 It is pushed to a private GitHub repository of its own, so it survives losing
-the NAS. Custom icons are files in the homepage folder, not in the database,
-so a backup does not carry them.
+the NAS. Custom icons and background pictures are files in the homepage
+folder, not in the database, so a backup does not carry them.
 
 ## Set it up
 
